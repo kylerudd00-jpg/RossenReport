@@ -85,19 +85,28 @@ main:focus { outline: none; }
 @media (max-height: 500px) { .mast { position: static; } }
 @media print { .mast { position: static; } }
 
-/* ── footer ── */
-.site-foot { background: var(--brand-navy); color: var(--card); padding: var(--space-xl) 0 var(--space-xxl); }
-.site-foot .wrap { display: flex; flex-wrap: wrap; gap: var(--space-m) var(--space-xl); align-items: center; font-size: .9375rem; }
-.site-foot img { height: 40px; width: auto; display: block; }
-.site-foot nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-l); }
-.site-foot a { color: var(--card); text-decoration: none; display: inline-block; padding: var(--space-m) 0; }
-.site-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.site-foot nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.site-foot small { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-l); font-size: .875rem; color: var(--on-band); }
-.site-foot small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.site-foot small a:hover { color: var(--card); }
-.site-foot .affil { flex-basis: 100%; margin: 0; max-width: 80ch; font-size: .8125rem; line-height: 1.45; color: var(--on-band); }
-@media (max-width: 640px) { .site-foot small { margin-left: 0; } }
+/* ── footer: the call to subscribe, one divider, links, one disclosure line ── */
+.site-foot { margin-top: 48px; background: var(--brand-navy); color: var(--card); padding: var(--space-xxl) 0 var(--space-xl); }
+.foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-l) var(--space-xl); padding-bottom: var(--space-xl); border-bottom: 1px solid #ffffff40; }
+.foot-head { margin: 0; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--font-sans); }
+.foot-cta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-xs); }
+.substack-note { margin: 0; font-size: .9375rem; color: var(--on-band); }
+.foot-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-xl); padding-top: var(--space-m); }
+.foot-bottom img { height: 40px; width: auto; display: block; }
+.foot-bottom nav, .foot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-l); margin: 0; }
+.foot-meta { margin-left: auto; }
+/* one link style for the whole footer: no underline at rest, underline on hover and focus */
+.site-foot a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--card); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.site-foot a:not(.btn):hover, .site-foot a:not(.btn):focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.foot-meta > span { font-size: .9375rem; color: var(--on-band); }
+.site-foot .affil { margin: var(--space-s) 0 0; font-size: .8125rem; line-height: 1.45; color: var(--on-band); }   /* 12.6:1 on navy */
+@media (max-width: 640px) {
+    .foot-top { flex-direction: column; align-items: flex-start; }
+    .foot-cta { align-items: flex-start; }
+    .foot-bottom { flex-direction: column; align-items: flex-start; padding-top: var(--space-l); }
+    .foot-bottom img { margin-bottom: var(--space-xs); }
+    .foot-meta { margin-left: 0; }
+}
 
 /* ── affiliate disclosure beside the deal cards, and the card labels the server adds ── */
 .paid-note { margin: 0 0 var(--space-m); font-size: .875rem; line-height: 1.4; color: var(--subtext); }

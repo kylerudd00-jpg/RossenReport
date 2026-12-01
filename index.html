@@ -107,15 +107,13 @@ section:focus, ol:focus { outline: none; }
 h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 .section { padding: clamp(48px, 7vw, 96px) 0; }
-.section > .wrap > h2.head-xl, .circ-layout h2.head-xl { font-size: clamp(44px, 6vw, 80px); margin-bottom: clamp(24px, 3vw, 40px); }
+.section > .wrap > h2.head-xl { font-size: clamp(44px, 6vw, 80px); margin-bottom: clamp(24px, 3vw, 40px); }
 .mark { background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 92%, transparent 92%); padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .go { font-family: var(--f-label); font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block; padding: 8px 0; border-bottom: 3px solid currentColor; }
 .go:hover { color: var(--navy); border-bottom-width: 5px; }
 
 /* YouTube calls to action: the button, plus an optional text link beside it */
 .yt-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-.substack-note { font-family: var(--f-label); font-weight: 700; font-size: 15px; margin-top: 16px; }
-.substack-note a { color: inherit; text-underline-offset: 4px; }
 
 /* ── HERO ── */
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(32px, 6vw, 80px); padding-top: clamp(36px, 5vw, 72px); padding-bottom: clamp(48px, 7vw, 96px); align-items: center; }
@@ -130,25 +128,13 @@ p { text-wrap: pretty; }
 
 /* ── THIS WEEK'S CIRCULAR ── */
 .circular { border-top: 3px double var(--press); }
-.circ-list li { border-top: 1px solid var(--rule); }
-.circ-list li:last-child { border-bottom: 1px solid var(--rule); }
-.circ-list a { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 22px 0; text-decoration: none; }
-.circ-date { font-family: var(--f-mono); font-size: 15px; color: var(--press-2); }
-.circ-list h3 { font-family: var(--f-head); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 36px); line-height: 1; color: var(--navy); }
-.circ-list a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.circ-list .arrow { font-family: var(--f-head); font-weight: 900; font-size: 32px; color: var(--navy); }
 /* the lead pick: biggest type on the page after the hero, with the sale tag */
-.circ-list li:first-child a { padding: 30px 0 34px; }
-.circ-list li:first-child h3 { font-size: clamp(36px, 4.2vw, 60px); line-height: .98; }
-.burst { display: inline-block; margin-bottom: 14px; font-family: var(--f-head); font-weight: 900; font-size: 24px; text-transform: uppercase; color: var(--white); background: var(--tag-red); padding: 8px 16px 4px; transform: rotate(-3deg); }
-.all-deals { margin-top: 28px; color: var(--navy); }
 .shops { margin-top: 32px; font-family: var(--f-label); font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
 .shops > span { font-weight: 800; font-size: 15px; color: var(--press-2); }
 .shops ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .shops a { font-weight: 700; text-underline-offset: 4px; display: inline-block; padding: 4px 0; }
 .shops a:hover { color: var(--navy); text-decoration-thickness: 3px; }
 
-.circ-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 4vw, 56px); align-items: start; }
 
 /* ── MID-PAGE SIGNUP: full-bleed yellow ── */
 .band { background: var(--yellow); }
@@ -223,11 +209,6 @@ p { text-wrap: pretty; }
 .work a { font-size: 17px; text-underline-offset: 4px; padding: 4px 0; }
 
 /* ── CLOSER + FOOTER ── */
-.closer { background-color: var(--navy-deep); background-image: var(--tex-halftone); color: var(--white); padding: clamp(56px, 7vw, 96px) 0 40px; }
-.closer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
-.closer .head-xl { color: var(--white); font-size: clamp(46px, 6vw, 84px); }
-.closer .btn { background: var(--yellow); color: var(--navy); }
-.closer .btn:hover { background: var(--white); }
 
 /* ── PHONE BOTTOM NAV (the masthead nav takes over at 641px) ── */
 .bottom-nav { display: none; }
@@ -260,16 +241,9 @@ p { text-wrap: pretty; }
 .motion .lower-third > b { animation-delay: .5s; }
 .motion .lower-third > span { animation-delay: .65s; }
 @keyframes lt-in { from { clip-path: inset(0 100% 0 0); transform: translateX(-12px); } to { clip-path: inset(0 0 0 0); transform: none; } }
-/* the newest deal's sale tag is stamped on when it comes into view */
-.js.motion .burst.armed { opacity: 0; transform: rotate(-3deg) scale(1.6); }
-.js.motion .burst.armed.in { animation: stamp .42s cubic-bezier(.2,1.4,.4,1) forwards; }
-@keyframes stamp { 0% { opacity: 0; transform: rotate(-12deg) scale(1.6); } 100% { opacity: 1; transform: rotate(-3deg) scale(1); } }
 /* the receipt prints, top to bottom, in steps like a register */
 .motion .tape.armed { clip-path: inset(0 0 100% 0); }
 .motion .tape.armed.in { clip-path: inset(0 0 0 0); transition: clip-path 1.5s steps(14, end) .15s; }
-/* arrows lean toward where the link goes */
-.motion .circ-list .arrow { display: inline-block; transition: transform .2s ease; }
-.motion .circ-list a:hover .arrow, .motion .circ-list a:focus-visible .arrow { transform: translateX(6px); }
 /* a confirmation arrives rather than appears */
 
 /* ── TYPE: broadcast on phones, price card on desktop (owner's choice) ── */
@@ -281,16 +255,10 @@ p { text-wrap: pretty; }
     }
     /* Alfa Slab One has a single heavy weight; asking for 800/900 would make the
        browser fake-bold it. */
-    .head-xl, .lower-third > b, .circ-list h3, .burst, .week-what, .player-title, .compact h2, .work b { font-weight: 400; letter-spacing: -.01em; }
+    .head-xl, .lower-third > b, .week-what, .player-title, .compact h2, .work b { font-weight: 400; letter-spacing: -.01em; }
     .hero h1 { font-size: clamp(46px, 7vw, 104px); line-height: 1; }
     .hero .wrap { min-height: calc(100svh / .9 - 79px); }
     body { font-size: 17px; }
-    /* The slab is wide and heavy: in capitals at these sizes the deal titles read
-       as one dark block. Mixed case, a size step down and open leading. */
-    .circ-list h3 { text-transform: none; letter-spacing: 0; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.18; }
-    .circ-list li:first-child h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.1; }
-    .circ-list a { padding: 18px 0; }
-    .circ-list li:first-child a { padding: 26px 0 28px; }
 }
 
 /* ── THE CUT (jeff:cut from jeff-puppet.js) ──
@@ -306,7 +274,7 @@ p { text-wrap: pretty; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 980px) {
-    .watch-grid, .receipts .wrap, .closer-grid, .band .wrap, .compact .wrap { grid-template-columns: minmax(0, 1fr); }
+    .watch-grid, .receipts .wrap, .band .wrap, .compact .wrap { grid-template-columns: minmax(0, 1fr); }
     .work { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .tape { max-width: 420px; }
     .week { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
@@ -314,9 +282,6 @@ p { text-wrap: pretty; }
 @media (max-width: 860px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .anchor { max-width: 440px; }
-    .circ-list a { grid-template-columns: 1fr auto; gap: 6px 16px; }
-    .circ-layout { grid-template-columns: minmax(0, 1fr); }
-    .circ-date { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
     body { font-size: 17px; }
@@ -342,8 +307,8 @@ p { text-wrap: pretty; }
 .hero :focus-visible { outline-color: var(--yellow); }
 
 /* type: sans, bold, sentence case, deals-page sizes */
-.head-xl, .compact h2, .work b, .circ-list h3, .player-title, .week-what { font-family: var(--f-sans) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink); line-height: 1.2 !important; }
-.section > .wrap > h2.head-xl, .circ-layout h2.head-xl, .alerts-top h2, .band h2, .receipts .head-xl, .closer .head-xl, .compact h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem) !important; }
+.head-xl, .compact h2, .work b, .player-title, .week-what { font-family: var(--f-sans) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink); line-height: 1.2 !important; }
+.section > .wrap > h2.head-xl, .alerts-top h2, .band h2, .receipts .head-xl, .compact h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem) !important; }
 /* section titles get the deals page's yellow highlighter stroke */
 .section h2.head-xl, .band h2, .compact h2 { position: relative; display: inline-block; z-index: 0; }
 .section h2.head-xl::after, .band h2::after, .compact h2::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: .12em; height: .32em; border-radius: var(--radius-pill); background: var(--yellow); opacity: .85; transform: rotate(-1.5deg); z-index: -1; }
@@ -367,15 +332,6 @@ p { text-wrap: pretty; }
 .lower-third > span { font-family: var(--f-sans); font-weight: 600; border-radius: 0 0 var(--radius-inner) var(--radius-inner); }
 .seen { color: var(--on-band); font-weight: 600; }
 
-/* circular: each pick is a white card */
-.circ-list { display: grid; gap: 12px; }
-.circ-list li, .circ-list li:last-child { border: 0; }
-.circ-list a, .circ-list li:first-child a { padding: 18px 20px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); }
-.circ-list h3, .circ-list li:first-child h3 { font-size: clamp(1.125rem, 1.6vw, 1.375rem) !important; color: var(--ink); }
-.circ-list li:first-child h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem) !important; }
-.circ-date { font-family: var(--f-sans); font-weight: 600; font-size: .9375rem; }
-.circ-list .arrow { font-family: var(--f-sans); color: var(--brand-blue); font-size: 1.5rem; }
-.burst { font-family: var(--f-display); font-weight: 800; font-size: 1rem; border-radius: var(--radius-pill); padding: 3px 12px 2px; margin-bottom: 8px; transform: rotate(-4deg); box-shadow: 1px 3px 0 #0000002e; }
 .shops a { color: var(--brand-blue); }
 
 /* YouTube band: a white card instead of full-bleed yellow */
@@ -423,13 +379,6 @@ p { text-wrap: pretty; }
 .work b { font-size: 1.125rem !important; }
 .work a { color: var(--brand-blue); }
 
-/* closer + footer: flat brand navy, like the deals footer */
-.closer { background: var(--navy); margin-top: 32px; }
-.closer .head-xl { color: var(--card); }
-.closer .btn:hover { background: var(--yellow); }
-.closer + .site-foot { padding-top: 0; }
-.closer + .site-foot .wrap { padding-top: var(--space-xl); background: linear-gradient(var(--white-rule), var(--white-rule)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
-.substack-note { font-weight: 600; }
 .bottom-nav { background: var(--navy); }
 
 /* week strip: modern icon tiles in the deals app's tinted style, not engravings */
@@ -437,8 +386,6 @@ p { text-wrap: pretty; }
 .week li[data-day] .week-icon { background: #c41e2a14; color: var(--tag-red); }
 /* the highlighter hugs the heading text, not the whole grid cell */
 .band h2 { justify-self: start; }
-/* without the grocery art the circular runs full width */
-.circ-layout { grid-template-columns: minmax(0, 1fr); }
 
 /* ── HOME DEALS: the /deals "Biggest savings" cards, same markup and look ── */
 .home-deals { --space-xs: 4px; --space-s: 8px; --space-m: 12px; --space-l: 16px; --sale-red: var(--tag-red); --brand-navy: var(--navy); --brand-yellow: var(--yellow); margin-bottom: clamp(40px, 5vw, 56px); }
@@ -476,16 +423,17 @@ p { text-wrap: pretty; }
 /* ── FIRST SCREEN (owner, Dec 1): the hero takes the top part of a laptop screen and
    the "Top deals right now" rack shows beneath it, photos, names and prices in view
    before any scrolling. ── */
-.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 2.6vw, 32px); padding-bottom: calc(clamp(20px, 2.6vw, 32px) + var(--band-cut)); }
+.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 2.6vw, 32px); padding-bottom: calc(clamp(20px, 2.6vw, 32px) + var(--band-cut)); }
 .hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem) !important; }
 .hero-lede { margin: 12px 0 20px; max-width: 62ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .hero .yt-ctas { gap: 12px 24px; }
 /* the photo: landscape, cropped so his whole face shows */
-.anchor img { height: auto; aspect-ratio: 16 / 10; object-position: 50% 6%; }
-.lower-third { left: -10px; right: 24px; bottom: -16px; }
+.anchor img { height: auto; aspect-ratio: 16 / 10; object-position: 50% 0; }   /* hairline to collar */
+/* the name bars sit under the photo, overlapping only its bottom edge (his collar), never his face */
+.lower-third { position: relative; left: auto; right: auto; bottom: auto; margin: -12px 24px 0 -10px; }
 .lower-third > b { font-size: 22px; padding: 7px 14px 5px; }
 .lower-third > span { font-size: .8125rem; padding: 5px 14px; }
-.seen { margin-top: 26px; font-size: .9375rem; }
+.seen { margin-top: 16px; font-size: .9375rem; }
 
 .circular { padding-top: clamp(16px, 2vw, 24px) !important; }
 .home-deals { margin-bottom: clamp(32px, 4vw, 48px); }
@@ -493,12 +441,12 @@ p { text-wrap: pretty; }
 .home-deals .paid-note { margin-bottom: 8px; font-size: .8125rem; }
 /* rack cards: a shorter photo than /deals so the price is in the first screen */
 .home-deals .deal a { padding: 10px; }
-.home-deals .deal-pic { aspect-ratio: auto; height: clamp(104px, 17vh, 150px); }
+.home-deals .deal-pic { aspect-ratio: auto; height: clamp(100px, 15vh, 140px); }
 .home-deals .deal-pic img { top: 6px; left: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
 .home-deals .save { width: 56px; height: 56px; left: 0; top: 0; }
 .home-deals .save span { font-size: .6875rem; }
 .home-deals .save b { font-size: 1rem; }
-.home-deals .deal-num { margin-top: 8px; font-size: .8125rem; color: var(--navy); }
+.home-deals .deal-num { margin-top: 8px; font-size: .8125rem; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .home-deals .deal-num:empty { display: none; }
 .home-deals .badge { color: var(--tag-red); }
 .home-deals .pick + .badge::before { content: " · "; color: var(--subtext); }
@@ -508,8 +456,40 @@ p { text-wrap: pretty; }
 .home-deals .deal-price + .asof { display: block; margin-bottom: 8px; }
 .home-deals .deal-store { min-height: 40px; }
 .home-deals .paid { margin-top: 4px; text-align: center; }
-/* the store links under the circular are paid links too */
-.shops li { display: flex; align-items: baseline; gap: 6px; }
+/* the store links under the rack: one "(paid links)" label for the row */
+.shops { margin-top: 0; }
+.shops .paid-inline { font-size: .875rem; font-weight: 600; color: var(--subtext); }   /* 7.5:1 on the page gray */
+.shops li + li::before { content: "·"; margin-right: 22px; color: var(--subtext); }
+.shops ul { gap: 6px 0; }
+.shops li { display: flex; align-items: baseline; margin-right: 22px; }
+
+/* the lower third: Jeff's combined following and the platforms it's on */
+.lower-third > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.lt-icons { display: inline-flex; gap: 8px; }
+.lt-icons .ico { width: 16px; height: 16px; color: var(--card); }
+
+/* ── CONSUMER ALERTS (owner, Dec 1): a box the reader scrolls, beside the rack on
+   desktop, after it everywhere else so it never pushes the deals down ── */
+.feedbox { margin-bottom: clamp(32px, 4vw, 48px); }
+.feedbox-in { display: flex; flex-direction: column; height: 100%; padding: 12px 14px 4px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); }
+.feed-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.feed-head h2 { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.feed-head a { display: inline-block; padding: 8px 0; font-size: .875rem; font-weight: 600; color: var(--brand-blue); text-underline-offset: 3px; }
+.feed-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -8px; padding: 0 8px; }
+.feed-scroll:focus-visible { outline-offset: -3px; border-radius: var(--radius-inner); }
+#feedList li { padding: 8px 0; }
+#feedList li + li { border-top: 1px solid var(--line); }
+#feedList a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: .875rem; font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none; }
+#feedList a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.feed-meta { display: block; margin-bottom: 2px; font-size: .875rem; color: var(--subtext); }
+.feed-tag { font-weight: 700; color: var(--navy); }
+@media (min-width: 1101px) {
+    .deals-row.has-feed { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; }
+    /* the box takes the rack's height and scrolls inside it */
+    .deals-row.has-feed .feedbox { position: relative; min-height: 300px; }
+    .deals-row.has-feed .feedbox-in { position: absolute; inset: 0; }
+}
+@media (max-width: 1100px) { .feed-scroll { flex: none; height: 232px; } }
 
 /* no fresh Amazon list: one wide card that sends people to Jeff's storefront */
 .no-deals .home-deals .list { display: block; overflow: visible; padding: 0; margin: 0; }
@@ -524,7 +504,7 @@ p { text-wrap: pretty; }
     /* stacked: a square headshot with the name card beside it, so the deals start sooner */
     .anchor { max-width: 480px; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px; }
     .anchor img { width: 112px; aspect-ratio: 1; object-position: 50% 12%; border: 2px solid var(--yellow); }
-    .lower-third { position: static; }
+    .lower-third { position: static; margin: 0; }
     .seen { margin-top: 10px; }
 }
 @media (max-width: 520px) {
@@ -574,62 +554,50 @@ p { text-wrap: pretty; }
     <div class="wrap">
         <div>
             <h1 class="head-xl" id="heroTitle">Never pay <span class="mark">full price</span> again.</h1>
-            <p class="hero-lede" id="heroTagline">Jeff Rossen tracks down the deals worth your money. Every week, free.</p>
+            <p class="hero-lede" id="heroTagline">Jeff Rossen tracks down the deals worth your money, plus the recalls and scams to watch for. Free.</p>
             <p class="yt-ctas">
                 <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
                 <a class="go" href="#latest">Watch the latest episode</a>
             </p>
+            <h2 class="sr-only" id="seenLabel">As seen on</h2>
+            <ul class="seen" aria-labelledby="seenLabel"><li>NBC</li><li>TODAY</li><li>Dateline</li><li>Hearst</li></ul>
         </div>
         <div>
             <figure class="anchor">
                 <img src="jeff-rossen-headshot.jpg" alt="Jeff Rossen" width="614" height="529">
-                <figcaption class="lower-third"><b>Jeff Rossen</b><span>Consumer journalist, <b id="ltCount">773K</b> on YouTube</span></figcaption>
+                <figcaption class="lower-third"><b>Jeff Rossen</b><span><span class="lt-text">Consumer journalist, <b>4.7M+</b> followers</span><span class="sr-only"> on YouTube, Facebook, Instagram and TikTok</span><span class="lt-icons" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#facebook"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#instagram"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tiktok"/></svg></span></span></figcaption>
             </figure>
-            <h2 class="sr-only" id="seenLabel">As seen on</h2>
-            <ul class="seen" aria-labelledby="seenLabel"><li>NBC</li><li>TODAY</li><li>Dateline</li><li>Hearst</li></ul>
         </div>
     </div>
 </section>
 
 <!-- ── SECTIONS START ── -->
-<!-- ── THIS WEEK'S CIRCULAR ── -->
+<!-- ── TOP DEALS ── -->
 <section class="section circular" id="deals" tabindex="-1" aria-labelledby="dealsTitle">
     <div class="wrap">
+        <div class="deals-row" id="dealsRow">
         <div class="home-deals">
-            <div class="hd-head"><h2 class="head-xl" id="dealsTitle">Top deals right now</h2><a class="go" href="/deals">See all <!--HOME_DEAL_COUNT--> deals</a></div>
+            <div class="hd-head"><h2 class="head-xl" id="dealsTitle">Top deals right now</h2><a class="go" href="/deals">See all deals</a></div>
             <p class="paid-note">Paid links: as an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
             <ul class="list feat-list">
 <!--HOME_DEALS-->
             </ul>
         </div>
-        <div class="circ-layout">
-        <div>
-        <h2 class="head-xl" id="circTitle">This week’s circular</h2>
-        <ol class="circ-list" id="circTags">
-            <li><a href="https://rossenreports.substack.com/archive" target="_blank" rel="noopener noreferrer">
-                <span class="circ-date">This week</span>
-                <span><span class="burst">New picks</span><h3>Jeff’s latest deals and promo codes</h3></span>
-                <span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span><span class="sr-only">(opens in a new tab)</span>
-            </a></li>
-            <li><a href="https://rossenreports.substack.com/archive" target="_blank" rel="noopener noreferrer">
-                <span class="circ-date">Every week</span><h3>New Amazon promo codes</h3>
-                <span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span><span class="sr-only">(opens in a new tab)</span>
-            </a></li>
-            <li><a href="https://rossenreports.substack.com/archive" target="_blank" rel="noopener noreferrer">
-                <span class="circ-date">Shop smart</span><h3>Never pay full price for these</h3>
-                <span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span><span class="sr-only">(opens in a new tab)</span>
-            </a></li>
-        </ol>
-        <a class="go all-deals" href="/deals">See all of Jeff’s deals</a>
+        <aside class="feedbox" id="feedBox" aria-labelledby="feedTitle" hidden>
+            <div class="feedbox-in">
+                <div class="feed-head"><h2 id="feedTitle">Consumer alerts</h2><a href="#alerts">See all alerts</a></div>
+                <div class="feed-scroll" tabindex="0" role="region" aria-label="Latest consumer alerts and recalls, scrollable">
+                    <ul id="feedList"></ul>
+                </div>
+            </div>
+        </aside>
+        </div>
         <div class="shops" id="shop" tabindex="-1">
-            <span>Shop with Jeff</span>
-            <ul id="shopList">
-                <li><a href="https://www.amazon.com/shop/jeffrossen" target="_blank" rel="sponsored noopener">Amazon<span class="sr-only"> (opens in a new tab)</span></a> <span class="paid">(paid link)</span></li>
-                <li><a href="https://www.walmart.com/creator/storefront?creator=rossenreports" target="_blank" rel="sponsored noopener">Walmart<span class="sr-only"> (opens in a new tab)</span></a> <span class="paid">(paid link)</span></li>
-                <li><a href="https://dealseek.com/collections/rossen_reports" target="_blank" rel="sponsored noopener">DealSeek<span class="sr-only"> (opens in a new tab)</span></a> <span class="paid">(paid link)</span></li>
+            <span id="shopLabel">Shop with Jeff <span class="paid-inline">(paid links)</span>:</span>
+            <ul id="shopList" aria-labelledby="shopLabel">
+                <li><a href="https://www.amazon.com/shop/jeffrossen" target="_blank" rel="sponsored noopener">Amazon<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a href="https://www.walmart.com/creator/storefront?creator=rossenreports" target="_blank" rel="sponsored noopener">Walmart<span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
-        </div>
-        </div>
         </div>
     </div>
 </section>
@@ -731,19 +699,6 @@ p { text-wrap: pretty; }
 
 </main>
 
-<section class="closer on-dark" data-flap aria-labelledby="closerTitle">
-    <div class="wrap">
-        <div class="closer-grid">
-            <h2 class="head-xl" id="closerTitle">Clip this.<br>Save all year.</h2>
-            <div>
-                <p class="yt-ctas">
-                    <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
-                </p>
-                <p class="substack-note">Prefer email? <a href="https://rossenreports.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Get Jeff’s newsletter on Substack<span class="sr-only"> (opens in a new tab)</span></a></p>
-            </div>
-        </div>
-    </div>
-</section>
 <!--INCLUDE:footer-->
 
 <nav class="bottom-nav on-dark" id="bottomNav" aria-label="Primary, mobile">
@@ -790,42 +745,6 @@ function setStatus(node, msg) {
     clearTimeout(node._statusT);
     node._statusT = setTimeout(function () { node.textContent = msg; }, 120);
 }
-// ── THIS WEEK'S CIRCULAR: Jeff's newsletter deal posts ──
-(function () {
-    var list = document.getElementById('circTags');
-    function stamp(iso) {
-        var d = new Date(iso);
-        return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
-    // A sale-tag burst pulled from the headline itself, so it never claims more
-    // than the post does.
-    function burst(title) {
-        var m;
-        if ((m = title.match(/up to (\d{1,2})% off/i))) return 'Up to ' + m[1] + '% off';
-        if ((m = title.match(/\b(\d{1,2}) (?:insane |best |top )?deals\b/i))) return m[1] + ' deals';
-        if ((m = title.match(/\btop (\d{1,2})\b/i))) return 'Top ' + m[1];
-        if (/promo codes?/i.test(title)) return 'Promo codes';
-        return '';
-    }
-    fetch('/api/newsletter')
-        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (data) {
-            var deals = (data && data.deals || []).slice(0, 3);
-            if (deals.length < 3) return;        // keep the static fallback picks
-            list.innerHTML = deals.map(function (p, i) {
-                var url = safeUrl(p.url);
-                if (!url) return '';
-                var b = i === 0 ? burst(p.title) : '';
-                var h = '<h3>' + esc(p.title) + '</h3>';
-                return '<li><a href="' + url + '" target="_blank" rel="noopener noreferrer">' +
-                    '<span class="circ-date"><time datetime="' + esc(p.published) + '">' + esc(stamp(p.published)) + '</time></span>' +
-                    (b ? '<span><span class="burst">' + esc(b) + '</span>' + h + '</span>' : h) +
-                    '<span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span>' + NEW_TAB + '</a></li>';
-            }).join('');
-        })
-        .catch(function () { /* static picks stay */ });
-})();
-
 // ── WHERE JEFF SHOPS: the deal links set in the control board ──
 (function () {
     var list = document.getElementById('shopList');
@@ -833,14 +752,15 @@ function setStatus(node, msg) {
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
         .then(function (data) {
             var deals = (data && data.deals) || [];
+            // DealSeek is no longer a storefront, even if a saved list still has it.
+            deals = deals.filter(function (d) { return !/dealseek\.com/i.test(d.href || ''); });
             if (!deals.length) return;
+            // The row's "(paid links)" label covers these; store links carry rel="sponsored".
             list.innerHTML = deals.map(function (d) {
                 var url = safeUrl(d.href);
                 if (!url) return '';
-                // Store links are paid links: rel="sponsored" and a visible label.
-                var paid = /^https:\/\/([\w-]+\.)*(amazon\.com|amzn\.to|walmart\.com\/creator|dealseek\.com)\b/i.test(d.href || '');
-                return '<li><a href="' + url + '" target="_blank" rel="' + (paid ? 'sponsored noopener' : 'noopener noreferrer') + '">' + esc(d.name) + NEW_TAB + '</a>' +
-                    (paid ? ' <span class="paid">(paid link)</span>' : '') + '</li>';
+                var paid = /^https:\/\/([\w-]+\.)*(amazon\.com|amzn\.to|walmart\.com\/creator)\b/i.test(d.href || '');
+                return '<li><a href="' + url + '" target="_blank" rel="' + (paid ? 'sponsored noopener' : 'noopener noreferrer') + '">' + esc(d.name) + NEW_TAB + '</a></li>';
             }).join('');
         })
         .catch(function () { /* static storefronts stay */ });
@@ -929,7 +849,8 @@ function setStatus(node, msg) {
     var expanded = false;
     var allAlerts = [];
     var activeCat = 'All';
-    var renderSig = null, filterSig = null, footSig = null, newestUrl = null, loaded = false;
+    var renderSig = null, filterSig = null, footSig = null, newestUrl = null, loaded = false, boxSig = null;
+    var box = document.getElementById('feedBox'), boxList = document.getElementById('feedList'), row = document.getElementById('dealsRow');
 
     function shortDate(iso) {
         var d = new Date(iso);
@@ -957,7 +878,7 @@ function setStatus(node, msg) {
         // Short names keep the attribution to one line.
         var shortSrc = [], states = false;
         srcs.forEach(function (s) {
-            var n = { 'Federal Trade Commission': 'FTC', 'Consumer Financial Protection Bureau': 'CFPB', 'U.S. Department of Justice': 'DOJ' }[s];
+            var n = { 'Federal Trade Commission': 'FTC', 'Consumer Financial Protection Bureau': 'CFPB', 'U.S. Department of Justice': 'DOJ', 'U.S. Consumer Product Safety Commission': 'CPSC' }[s];
             if (n) shortSrc.push(n); else if (/Attorney General/.test(s)) states = true; else shortSrc.push(s);
         });
         if (states) shortSrc.push('state attorneys general');
@@ -1000,6 +921,32 @@ function setStatus(node, msg) {
         } else {
             more.hidden = true;
         }
+    }
+
+    // The "Consumer alerts" box beside the deals rack: every alert, newest first, in a
+    // box the reader scrolls (nothing moves on its own). Empty or failed: no box.
+    function renderBox() {
+        var sig = allAlerts.map(function (a) { return a.url + '|' + a.published; }).join('~');
+        if (sig === boxSig) return;     // rebuilding would drop focus inside the box
+        boxSig = sig;
+        // Recalls and scam alerts take turns, so both kinds show in the first rows.
+        var recalls = allAlerts.filter(function (a) { return a.category === 'Recall'; });
+        var others = allAlerts.filter(function (a) { return a.category !== 'Recall'; });
+        var mixed = [];
+        for (var k = 0; k < Math.max(recalls.length, others.length); k++) {
+            if (others[k]) mixed.push(others[k]);
+            if (recalls[k]) mixed.push(recalls[k]);
+        }
+        boxList.innerHTML = mixed.map(function (a) {
+            var url = safeUrl(a.url);
+            if (!url) return '';
+            return '<li><span class="feed-meta"><span class="feed-tag">' + esc(a.category === 'Recall' ? 'Recall' : (a.agency || 'Alert')) + '</span> · ' +
+                '<time datetime="' + esc(a.published) + '">' + esc(relative(a.published) || shortDate(a.published)) + '</time></span>' +
+                '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + (esc(a.title) || 'Read this consumer alert') + NEW_TAB + '</a></li>';
+        }).join('');
+        var on = !!boxList.children.length;
+        box.hidden = !on;
+        row.classList.toggle('has-feed', on);
     }
 
     more.addEventListener('click', function () {
@@ -1060,6 +1007,7 @@ function setStatus(node, msg) {
                 if (activeCat !== 'All' && !alerts.some(function (a) { return a.category === activeCat; })) activeCat = 'All';
                 buildFilters();
                 render();
+                renderBox();
                 renderFoot(data);
                 loaded = true;
                 var top = alerts[0].url;
@@ -1107,9 +1055,9 @@ function setStatus(node, msg) {
 
 // ── LIVE SUBSCRIBER COUNT on the receipt ──
 // YouTube publishes the count to three significant figures, so it arrives rounded.
+// (The hero's 4.7M+ is Jeff's following on every platform combined: static text.)
 function applyLiveStats() {
     var el = document.querySelector('#credsRow [data-source="youtube"]');
-    var lt = document.getElementById('ltCount');
     fetch('/api/stats')
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
@@ -1118,7 +1066,6 @@ function applyLiveStats() {
             var txt = n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M'
                 : n >= 1000 ? Math.round(n / 1000) + 'K' : String(n);
             if (el) el.textContent = txt;
-            if (lt) lt.textContent = txt;
         })
         .catch(function () {});
 }
@@ -1160,10 +1107,6 @@ setInterval(applyLiveStats, 5 * 60 * 1000);
     }, { rootMargin: '0px 0px -15% 0px' });
     function arm(el) { if (el && !el.classList.contains('armed')) { el.classList.add('armed'); io.observe(el); } }
     arm(document.querySelector('.tape'));
-    arm(document.querySelector('#circTags .burst'));
-    // The circular is rebuilt when the newsletter feed arrives; stamp the new tag too.
-    new MutationObserver(function () { arm(document.querySelector('#circTags .burst')); })
-        .observe(document.getElementById('circTags'), { childList: true });
 })();
 
 // ── THE CUT: the page splits along Jeff's line and the lower half drops ──

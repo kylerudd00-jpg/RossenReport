@@ -4,7 +4,6 @@ const fs      = require('fs');
 const crypto  = require('crypto');
 
 const { getScamFeed } = require('./lib/scamFeed');
-const { getNewsletterFeed } = require('./lib/newsletterFeed');
 const storage = require('./lib/storage');
 const amazonDeals = require('./lib/amazonDeals');
 
@@ -19,7 +18,7 @@ const PORT = process.env.PORT || 3000;
 const DEFAULT_CONTENT = {
     hero: {
         eyebrow: 'This week',
-        taglineLine1: 'Jeff Rossen tracks down the deals worth your money. Every week, free.',
+        taglineLine1: 'Jeff Rossen tracks down the deals worth your money, plus the recalls and scams to watch for. Free.',
         taglineLine2: '',
         // The stat band was cut in the Nov 2026 redesign. Kept as an empty list
         // because the control board's save endpoint still sends the field.
@@ -77,20 +76,17 @@ const DEFAULT_CONTENT = {
     shopLinks: [
         { platform: 'Amazon', name: "Jeff's Amazon Shop", desc: "Hand-picked products, deals, and recommendations straight from Jeff's consumer investigations.", url: 'https://www.amazon.com/shop/jeffrossen' },
         { platform: 'Walmart', name: 'Walmart Storefront', desc: "Jeff's curated Walmart picks — quality products at prices that actually make sense.", url: 'https://www.walmart.com/creator/storefront?creator=rossenreports' },
-        { platform: 'DealSeek', name: 'DealSeek Collection', desc: 'Exclusive deals and steals curated by the Rossen Reports team. Updated regularly.', url: 'https://dealseek.com/collections/rossen_reports' },
     ],
 };
 
 // ships hardcoded so a fresh clone (db/ is gitignored) still renders the site
 // correctly before anyone has used the admin editor to change anything.
 const DEFAULT_DEALS = [
-    // Shown as the "Shop with Jeff" line under the circular: short store names.
+    // Shown as the "Shop with Jeff" line under the deals rack: short store names.
     { icon: 'fa-amazon', category: 'Storefront', name: 'Amazon', desc: "Jeff's Amazon picks",
       href: 'https://www.amazon.com/shop/jeffrossen', cta: 'Shop' },
     { icon: 'fa-store', category: 'Storefront', name: 'Walmart', desc: "Everyday essentials",
       href: 'https://www.walmart.com/creator/storefront?creator=rossenreports', cta: 'Shop' },
-    { icon: 'fa-tag', category: 'Storefront', name: 'DealSeek', desc: "Deal collection",
-      href: 'https://dealseek.com/collections/rossen_reports', cta: 'Shop' },
 ];
 
 // Named documents, not file paths — lib/storage picks disk or Blob per environment.
@@ -116,7 +112,6 @@ const PUBLIC_API_CACHE = {
     '/api/deals': PAGE_CACHE,
     '/api/youtube': 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600',
     '/api/scams': 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600',
-    '/api/newsletter': 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600',
     '/api/stats': 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600',
 };
 app.use((req, res, next) => {
@@ -162,12 +157,17 @@ function isPublicFile(rawPath) {
     return PUBLIC_FILE.test(p) && !p.includes('..');
 }
 
+// Browsers re-check styles, scripts and images on each visit (a cheap "not
+// modified" reply); the CDN keeps them a day. Letting browsers hold them for an
+// hour meant a new page could load with the old stylesheet and break.
+const STATIC_CACHE = 'public, max-age=0, s-maxage=86400, stale-while-revalidate=86400';
+
 // ── public/: shared CSS, icons and scripts ──
 // On Vercel the CDN serves this folder itself, before any request reaches this
 // function. This line is what serves it in local development.
 app.use(express.static(path.join(__dirname, 'public'), {
     index: false, dotfiles: 'deny',
-    setHeaders: res => res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400'),
+    setHeaders: res => res.setHeader('Cache-Control', STATIC_CACHE),
 }));
 
 // ── robots.txt, sitemap, favicon ──
@@ -380,7 +380,7 @@ app.get(['/', '/index.html'], async (req, res, next) => {
             let t;
             try { t = renderDealsPage(doc, { topOnly: true }); }
             catch (e) { console.error('home deals:', e.message); t = renderDealsPage(null, { topOnly: true }); }
-            return html.replace('<!--HOME_DEALS-->', t.cards).replace(/<!--HOME_DEAL_COUNT-->/g, t.total)
+            return html.replace('<!--HOME_DEALS-->', t.cards)
                 .replace('<!--BODY_CLASS-->', doc ? '' : 'no-deals');
         }, doc ? doc.fetchedAt : 'none'));
     } catch (e) {
@@ -391,10 +391,9 @@ app.get(['/', '/index.html'], async (req, res, next) => {
 
 const serveStatic = express.static(__dirname, {
     index: 'index.html', dotfiles: 'deny',
-    // Images, scripts and styles: browsers keep them an hour, the CDN a day.
     setHeaders: (res, file) => res.setHeader('Cache-Control', /\.html$/.test(file)
         ? PAGE_CACHE
-        : 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400'),
+        : STATIC_CACHE),
 });
 // Only allowlisted paths reach the file server; everything else carries on to
 // the API routes below and, failing those, the 404 page.
@@ -529,16 +528,6 @@ app.get('/api/scams', async (req, res) => {
     } catch (err) {
         // An empty list renders as "check back soon" rather than a broken section.
         res.json({ alerts: [], updatedAt: null, sources: [] });
-    }
-});
-
-// ── API: Jeff's newsletter deal posts (the homepage circular) ──
-app.get('/api/newsletter', async (req, res) => {
-    try {
-        res.json(await getNewsletterFeed());
-    } catch (err) {
-        // The page keeps its static fallback picks when this is empty.
-        res.json({ deals: [], updatedAt: null });
     }
 });
 

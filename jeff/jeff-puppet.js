@@ -4,25 +4,25 @@
  * head, torso, two arms, two legs, each turning on its own pivot; see art/jeff.json). Every pose is drawn
  * live on a canvas, so the art stays crisp at any size and the whole thing weighs ~55 KB.
  *
- * Four gags, each one explains or confirms something (the site's motion rule):
- *   1. ZIP LINE  - Jeff rides a double rule above the circular, once, when it scrolls into view.
+ * Three gags, each one explains or confirms something (the site's motion rule). (The zip line ride
+ * went with the newsletter list it rode above, Dec 1.)
  *   2. RECEIPT   - after the receipt prints, Jeff pops up with a giant pencil and circles "25+". He stays.
- *   3. CLIP THIS - Jeff walks a dashed coupon line above "Clip this. Save all year." and cuts it. He stays.
+ *   3. CLIP THIS - Jeff walks a dashed coupon line along the top of the footer and cuts it. He stays.
  *   4. YOU'RE IN - when a signup succeeds, Jeff pops up next to the confirmation with a thumbs up.
  *
  * Motion only runs when <html> has the site's `motion` class (prefers-reduced-motion: no-preference).
- * Without it, gags 2-4 are drawn in their final, still state and the zip line is skipped.
+ * Without it, the gags are drawn in their final, still state.
  * Every canvas is aria-hidden and ignores the pointer; nothing on the page depends on this script.
  * Every automatic animation finishes within 5 seconds (WCAG 2.2.2), and none passes over a link or control.
  *
  * Usage: <script defer src="jeff/jeff-puppet.js" data-art="jeff/"></script>  plus jeff/jeff-puppet.css
- * Turn a gag off: data-gags="zip,receipt,cut,thumb" (list only the ones you want).
+ * Turn a gag off: data-gags="receipt,cut,thumb" (list only the ones you want).
  */
 (function () {
   'use strict';
   var script = document.currentScript;
   var ART = (script && script.getAttribute('data-art')) || 'jeff/';
-  var GAGS = ((script && script.getAttribute('data-gags')) || 'zip,receipt,cut,thumb').split(/[\s,]+/);
+  var GAGS = ((script && script.getAttribute('data-gags')) || 'receipt,cut,thumb').split(/[\s,]+/);
   var MOTION = document.documentElement.classList.contains('motion');
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   var TAU = Math.PI * 2;
@@ -343,111 +343,6 @@
   })();
   var rT; window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(function () { resizers.forEach(function (f) { f(); }); }, 120); });
 
-  // ================= 1. ZIP LINE across the rule under the hero (and he can be grabbed) =================
-  // Owner, Nov 23: visitors can grab Jeff off the line mid-ride and toss him around the whole screen,
-  // ragdoll style, with no damage. When he comes to rest he stands up, dusts himself off and hops back
-  // on the trolley, and the ride carries on. Only Jeff himself catches the pointer.
-  // The cable runs along the top of the circular, in a strip kept free for him (jeff-puppet.css
-  // .jeff-zip-line), so he never passes over the deals rack, its links or anything else you can press.
-  function gagZip() {
-    var host = document.querySelector('.circular'), cableEl = host && host.querySelector('.circ-layout');
-    if (!cableEl || !MOTION) return;
-    cableEl.classList.add('jeff-zip-line');
-    var ABOVE = 40, BELOW = 150;
-    var st = new Stage(host, function (h) { return { left: 0, top: cableEl.offsetTop - ABOVE, width: h.clientWidth, height: ABOVE + BELOW }; }, 'jeff-zip');
-    var sk = new Sticker(430), done = false;
-    resizers.push(function () { st.resize(); if (done) st.clear(); });
-    whenVisible(cableEl, '0px 0px -10% 0px', function () {
-      var wait = Math.max(0, 1400 - performance.now());   // let the hero's own entrance finish first
-      setTimeout(function () { load().then(run); }, wait + 350);
-    });
-
-    function run() {
-      var s = st.w < 600 ? .2 : .26, W = st.w, strap = 70 * s;
-      // the ride: left to right, a short turnaround past the right edge, then back right to left, coasting
-      // to a stop near the left edge, where he stays parked (and grabbable) for the rest of the visit.
-      // Parked, he goes still and nothing runs in the background until someone grabs him.
-      // the whole ride, there and back plus settling, stays under 5 seconds (WCAG 2.2.2)
-      var LEG = W < 600 ? 1.7 : 2, TURN = .3, M = W < 600 ? 80 : 110, END = 2 * LEG + TURN, SETTLE = .6;
-      var X0 = -M, X1 = W + M, PARK = W < 600 ? 52 : 90, armR = -2.5, CORE = Toss.CORE;
-      var rideT = 0, settle = 0, phi = 0, dphi = 0, xPrev = null, vPrev = 0, last = null, running = true, away = false;
-      function along(u) { return .88 * u + .12 * easeInOut(u); }
-      function coast(u) { return 1 - Math.pow(1 - u, 2.2); }   // decelerates into the parking spot
-      function rideX(t) {
-        if (t < LEG) return [X0 + (X1 - X0) * along(t / LEG), 1];
-        if (t < LEG + TURN) return [X1, -1];
-        return [X1 - (X1 - PARK) * coast(Math.min(1, (t - LEG - TURN) / LEG)), -1];
-      }
-      function rideOpts(x, dir, ph, t) {
-        var cable = st.rectOf(cableEl).y + 1.5, hand = [x - Math.sin(ph) * strap, cable + 6 + Math.cos(ph) * strap], kick = Math.sin(t * 9);
-        return { cable: cable, hand: hand, o: { s: s, at: hand, anchor: handAt(armR), rot: dir * -.32 + ph, flip: dir < 0,
-          pose: { armR: armR, armL: 1.55 + .28 * Math.sin(t * 10), legL: .45 + .3 * kick, legR: .25 - .3 * kick, head: -.06 + .05 * Math.sin(t * 5) } } };
-      }
-      function trolley(c, x, cable, dir, v, hand) {
-        if (hand) {   // speed lines trail behind him (only while moving), then the strap down to his fist
-          var sp = Math.abs(v);
-          if (sp > 20) { c.save(); c.strokeStyle = 'rgba(22,24,29,.28)'; c.lineCap = 'round'; c.lineWidth = 2;
-            [[26, 70], [52, 48], [78, 60]].forEach(function (q, i) { var y = hand[1] + q[0] * s * 2.2, x0 = hand[0] - dir * (70 * s * 2 + i * 6), l = q[1] * Math.min(1, sp / 500); c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 - dir * l, y); c.stroke(); });
-            c.restore(); }
-          c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, cable + 4); c.lineTo(hand[0], hand[1]); c.stroke();
-        } else {      // empty strap, swinging a little
-          c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, cable + 4); c.lineTo(x + Math.sin(performance.now() / 300) * 4, cable + 4 + strap * .6); c.stroke();
-        }
-        c.lineWidth = 3; c.beginPath(); c.moveTo(x, cable - 6); c.lineTo(x, cable + 5); c.stroke();
-        c.fillStyle = INK; c.beginPath(); c.arc(x, cable - 6, 7, 0, TAU); c.fill();
-        c.strokeStyle = YEL; c.lineWidth = 1.6; var spin = x / 7;
-        for (var i = 0; i < 3; i++) { var a = spin + i * TAU / 3; c.beginPath(); c.moveTo(x, cable - 6); c.lineTo(x + Math.cos(a) * 5, cable - 6 + Math.sin(a) * 5); c.stroke(); }
-      }
-      function wake() { if (!running) { running = true; tPrev = null; requestAnimationFrame(frame); } }
-      function wire(c, cable) {   // the double rule he rides on, edge to edge
-        c.save(); c.strokeStyle = 'rgba(10,15,26,.35)'; c.lineWidth = 1;
-        [-1.5, 1.5].forEach(function (d) { c.beginPath(); c.moveTo(0, cable + d); c.lineTo(W, cable + d); c.stroke(); });
-        c.restore();
-      }
-
-      var handle = Toss.register({
-        home: function () {
-          if (!last) return null;
-          // while he's away, home is the strap at rest; while riding, wherever he is right now
-          var o = away ? rideOpts(last.x, last.dir, 0, rideT >= END ? END : rideT).o : last.o, c = st.toView(toStage(o, CORE));
-          return { x: c[0], y: c[1], s: s * c[2], a: o.rot, flip: o.flip, pose: o.pose, vx: away ? 0 : last.v * c[2] };
-        },
-        away: function (isAway) { away = isAway; if (!isAway) { phi = 0; dphi = 0; xPrev = null; vPrev = 0; } wake(); }
-      });
-      resizers.push(wake);
-
-      var tPrev = null;
-      function frame(now) {
-        var dt = tPrev === null ? 0 : Math.min(.05, (now - tPrev) / 1000); tPrev = now;
-        st.clear(); var c = st.ctx;
-        if (away) {   // the empty trolley waits on the line where he left it
-          var cb = st.rectOf(cableEl).y + 1.5; wire(c, cb);
-          trolley(c, last.x, cb, last.dir, 0, null);
-          requestAnimationFrame(frame); return;
-        }
-        var parked = rideT >= END;
-        if (!parked) rideT = Math.min(END, rideT + dt); else settle += dt;
-        var rx = rideX(rideT), x = rx[0], dir = rx[1];
-        var v = (xPrev === null || !dt) ? 0 : (x - xPrev) / dt; xPrev = x;
-        var acc = dt ? (v - vPrev) / dt : 0; vPrev = v;
-        // parked, the swing is damped hard so it dies away within SETTLE seconds
-        var w0 = 3.4, zeta = parked ? .9 : .18; dphi += (-w0 * w0 * phi - 2 * zeta * w0 * dphi + acc / 520) * dt; phi += dphi * dt; phi = clamp(phi, -.6, .6);
-        if (parked && settle >= SETTLE) { phi = 0; dphi = 0; }
-        var R0 = rideOpts(x, dir, phi, parked ? END : rideT);   // parked: legs and mic stop wiggling
-        wire(c, R0.cable);
-        trolley(c, x, R0.cable, dir, v, R0.hand);
-        sk.draw(c, R0.o);
-        var bd = rot([1, 0], phi); c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(R0.hand[0] - bd[0] * 9, R0.hand[1] - bd[1] * 9); c.lineTo(R0.hand[0] + bd[0] * 9, R0.hand[1] + bd[1] * 9); c.stroke();
-        last = { o: R0.o, x: x, dir: dir, v: v };
-        handle.place();
-        // parked and the swing has died away: draw nothing more until he is grabbed
-        if (parked && Math.abs(phi) < .003 && Math.abs(dphi) < .003) { running = false; return; }
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-  }
-
   // ================= 2. RECEIPT: Jeff circles the total with a giant pencil =================
   function gagReceipt() {
     var host = document.querySelector('.receipts'), tape = host && host.querySelector('.tape'), tot = tape && tape.querySelector('.tot');
@@ -640,7 +535,6 @@
   function init() {
     if (!window.CanvasRenderingContext2D || !window.fetch) return;
     var on = function (k) { return GAGS.indexOf(k) >= 0; };
-    try { if (on('zip')) gagZip(); } catch (e) { console.warn('jeff zip', e); }
     try { if (on('receipt')) gagReceipt(); } catch (e) { console.warn('jeff receipt', e); }
     try { if (on('cut')) gagCut(); } catch (e) { console.warn('jeff cut', e); }
     try { if (on('thumb')) gagThumb(); } catch (e) { console.warn('jeff thumb', e); }

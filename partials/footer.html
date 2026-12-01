@@ -1,22 +1,31 @@
-<footer class="site-foot on-dark">
+<footer class="site-foot closer on-dark" data-flap>
     <div class="wrap">
-        <img src="/rossenlogo-trim.png" alt="Rossen Reports" width="67" height="40">
-        <nav aria-label="Footer">
-            <a href="/">Home</a>
-            <a href="/deals">Deals</a>
-            <a href="/#latest">Watch</a>
-            <a href="/#alerts">Scam Alerts</a>
-            <a href="/#about">About</a>
-        </nav>
-        <small><span>© <span class="year">2026</span> Rossen Reports</span><a href="https://www.linkedin.com/in/jeffrossen/" target="_blank" rel="noopener noreferrer">Work with Jeff<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a><a href="/privacy">Privacy</a></small>
-        <p class="affil">Some links on this site are paid links: Rossen Reports may earn a commission when you buy, at no extra cost to you. As an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
+        <div class="foot-top">
+            <h2 class="foot-head">Never miss a deal.</h2>
+            <div class="foot-cta">
+                <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+                <p class="substack-note">Prefer email? <a href="https://rossenreports.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Get Jeff’s newsletter on Substack<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+        </div>
+        <div class="foot-bottom">
+            <img src="/rossenlogo-trim.png" alt="Rossen Reports" width="67" height="40">
+            <nav aria-label="Footer">
+                <a href="/">Home</a>
+                <a href="/deals">Deals</a>
+                <a href="/#latest">Watch</a>
+                <a href="/#alerts">Scam Alerts</a>
+                <a href="/#about">About</a>
+            </nav>
+            <p class="foot-meta"><a href="https://www.linkedin.com/in/jeffrossen/" target="_blank" rel="noopener noreferrer">Work with Jeff<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a><a href="/privacy">Privacy</a><span>© <span class="year">2026</span> Rossen Reports</span></p>
+        </div>
+        <p class="affil">Some links are paid links. As an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
     </div>
 </footer>
 <script>
-// The current page's links get aria-current (the header and footer are shared by every page).
+// The current page's header link gets aria-current (the header and footer are shared by every page).
 (function () {
     var here = location.pathname.replace(/(.)\/$/, '$1');
-    Array.prototype.forEach.call(document.querySelectorAll('.mast nav a, .site-foot nav a, .site-foot small a'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('.mast nav a'), function (a) {
         if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
     });
     Array.prototype.forEach.call(document.querySelectorAll('.site-foot .year'), function (y) { y.textContent = new Date().getFullYear(); });
