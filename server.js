@@ -263,7 +263,7 @@ ${amazonDeals.CATEGORIES.map(c => `                <li>${shop(escHtml(c.name))}<
             </ul>
         </section>`;
     return fillDealsPage({
-        CAT_OPTIONS: '', DEALS: section, DEAL_COUNT: '', PICK_COUNT: '0',
+        CAT_OPTIONS: '', DEALS: section, DEAL_COUNT: '',
         PRICES_AT: '', ASOF: '', VERIFIED: '', UPDATED_ISO: '', UPDATED: 'recently', BODY_CLASS: 'no-deals',
     });
 }
@@ -324,7 +324,6 @@ ${all.map((x, n) => card(x, '', n < 10)).join('\n')}
     return fillDealsPage({
         CAT_OPTIONS: catOptions, DEALS: grid,
         DEAL_COUNT: String(total),
-        PICK_COUNT: String(all.filter(x => x.d.top).length),
         PRICES_AT: `Prices and availability are accurate as of ${asOf} and are subject to change. Any price and availability information displayed on Amazon.com at the time of purchase will apply to the purchase of this product. `,
         ASOF: asOf,
         VERIFIED: `<p class="verified">${icon('check')}Prices checked ${asOf}</p>`,
