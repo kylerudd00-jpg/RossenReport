@@ -5,7 +5,7 @@
  * live on a canvas, so the art stays crisp at any size and the whole thing weighs ~55 KB.
  *
  * Four gags, each one explains or confirms something (the site's motion rule):
- *   1. ZIP LINE  - Jeff rides the double rule under the hero, once, when it scrolls into view.
+ *   1. ZIP LINE  - Jeff rides a double rule above the circular, once, when it scrolls into view.
  *   2. RECEIPT   - after the receipt prints, Jeff pops up with a giant pencil and circles "25+". He stays.
  *   3. CLIP THIS - Jeff walks a dashed coupon line above "Clip this. Save all year." and cuts it. He stays.
  *   4. YOU'RE IN - when a signup succeeds, Jeff pops up next to the confirmation with a thumbs up.
@@ -13,6 +13,7 @@
  * Motion only runs when <html> has the site's `motion` class (prefers-reduced-motion: no-preference).
  * Without it, gags 2-4 are drawn in their final, still state and the zip line is skipped.
  * Every canvas is aria-hidden and ignores the pointer; nothing on the page depends on this script.
+ * Every automatic animation finishes within 5 seconds (WCAG 2.2.2), and none passes over a link or control.
  *
  * Usage: <script defer src="jeff/jeff-puppet.js" data-art="jeff/"></script>  plus jeff/jeff-puppet.css
  * Turn a gag off: data-gags="zip,receipt,cut,thumb" (list only the ones you want).
@@ -346,25 +347,30 @@
   // Owner, Nov 23: visitors can grab Jeff off the line mid-ride and toss him around the whole screen,
   // ragdoll style, with no damage. When he comes to rest he stands up, dusts himself off and hops back
   // on the trolley, and the ride carries on. Only Jeff himself catches the pointer.
+  // The cable runs along the top of the circular, in a strip kept free for him (jeff-puppet.css
+  // .jeff-zip-line), so he never passes over the deals rack, its links or anything else you can press.
   function gagZip() {
-    var host = document.querySelector('.circular'); if (!host || !MOTION) return;
-    var ABOVE = 40, BELOW = 170;
-    var st = new Stage(host, function (h) { return { left: 0, top: -ABOVE, width: h.clientWidth, height: ABOVE + BELOW }; }, 'jeff-zip');
+    var host = document.querySelector('.circular'), cableEl = host && host.querySelector('.circ-layout');
+    if (!cableEl || !MOTION) return;
+    cableEl.classList.add('jeff-zip-line');
+    var ABOVE = 40, BELOW = 150;
+    var st = new Stage(host, function (h) { return { left: 0, top: cableEl.offsetTop - ABOVE, width: h.clientWidth, height: ABOVE + BELOW }; }, 'jeff-zip');
     var sk = new Sticker(430), done = false;
     resizers.push(function () { st.resize(); if (done) st.clear(); });
-    whenVisible(host, '0px 0px -10% 0px', function () {
+    whenVisible(cableEl, '0px 0px -10% 0px', function () {
       var wait = Math.max(0, 1400 - performance.now());   // let the hero's own entrance finish first
       setTimeout(function () { load().then(run); }, wait + 350);
     });
 
     function run() {
-      var s = st.w < 600 ? .25 : .34, W = st.w, strap = 70 * s;
+      var s = st.w < 600 ? .2 : .26, W = st.w, strap = 70 * s;
       // the ride: left to right, a short turnaround past the right edge, then back right to left, coasting
       // to a stop near the left edge, where he stays parked (and grabbable) for the rest of the visit.
       // Parked, he goes still and nothing runs in the background until someone grabs him.
-      var LEG = W < 600 ? 3.6 : 4.8, TURN = .45, M = W < 600 ? 95 : 130, END = 2 * LEG + TURN;
+      // the whole ride, there and back plus settling, stays under 5 seconds (WCAG 2.2.2)
+      var LEG = W < 600 ? 1.7 : 2, TURN = .3, M = W < 600 ? 80 : 110, END = 2 * LEG + TURN, SETTLE = .6;
       var X0 = -M, X1 = W + M, PARK = W < 600 ? 52 : 90, armR = -2.5, CORE = Toss.CORE;
-      var rideT = 0, phi = 0, dphi = 0, xPrev = null, vPrev = 0, last = null, running = true, away = false;
+      var rideT = 0, settle = 0, phi = 0, dphi = 0, xPrev = null, vPrev = 0, last = null, running = true, away = false;
       function along(u) { return .88 * u + .12 * easeInOut(u); }
       function coast(u) { return 1 - Math.pow(1 - u, 2.2); }   // decelerates into the parking spot
       function rideX(t) {
@@ -373,7 +379,7 @@
         return [X1 - (X1 - PARK) * coast(Math.min(1, (t - LEG - TURN) / LEG)), -1];
       }
       function rideOpts(x, dir, ph, t) {
-        var cable = st.rectOf(host).y + 1.5, hand = [x - Math.sin(ph) * strap, cable + 6 + Math.cos(ph) * strap], kick = Math.sin(t * 9);
+        var cable = st.rectOf(cableEl).y + 1.5, hand = [x - Math.sin(ph) * strap, cable + 6 + Math.cos(ph) * strap], kick = Math.sin(t * 9);
         return { cable: cable, hand: hand, o: { s: s, at: hand, anchor: handAt(armR), rot: dir * -.32 + ph, flip: dir < 0,
           pose: { armR: armR, armL: 1.55 + .28 * Math.sin(t * 10), legL: .45 + .3 * kick, legR: .25 - .3 * kick, head: -.06 + .05 * Math.sin(t * 5) } } };
       }
@@ -393,6 +399,11 @@
         for (var i = 0; i < 3; i++) { var a = spin + i * TAU / 3; c.beginPath(); c.moveTo(x, cable - 6); c.lineTo(x + Math.cos(a) * 5, cable - 6 + Math.sin(a) * 5); c.stroke(); }
       }
       function wake() { if (!running) { running = true; tPrev = null; requestAnimationFrame(frame); } }
+      function wire(c, cable) {   // the double rule he rides on, edge to edge
+        c.save(); c.strokeStyle = 'rgba(10,15,26,.35)'; c.lineWidth = 1;
+        [-1.5, 1.5].forEach(function (d) { c.beginPath(); c.moveTo(0, cable + d); c.lineTo(W, cable + d); c.stroke(); });
+        c.restore();
+      }
 
       var handle = Toss.register({
         home: function () {
@@ -410,16 +421,20 @@
         var dt = tPrev === null ? 0 : Math.min(.05, (now - tPrev) / 1000); tPrev = now;
         st.clear(); var c = st.ctx;
         if (away) {   // the empty trolley waits on the line where he left it
-          trolley(c, last.x, st.rectOf(host).y + 1.5, last.dir, 0, null);
+          var cb = st.rectOf(cableEl).y + 1.5; wire(c, cb);
+          trolley(c, last.x, cb, last.dir, 0, null);
           requestAnimationFrame(frame); return;
         }
         var parked = rideT >= END;
-        if (!parked) rideT = Math.min(END, rideT + dt);
+        if (!parked) rideT = Math.min(END, rideT + dt); else settle += dt;
         var rx = rideX(rideT), x = rx[0], dir = rx[1];
         var v = (xPrev === null || !dt) ? 0 : (x - xPrev) / dt; xPrev = x;
         var acc = dt ? (v - vPrev) / dt : 0; vPrev = v;
-        var w0 = 3.4; dphi += (-w0 * w0 * phi - 2 * .18 * w0 * dphi + acc / 520) * dt; phi += dphi * dt; phi = clamp(phi, -.6, .6);
+        // parked, the swing is damped hard so it dies away within SETTLE seconds
+        var w0 = 3.4, zeta = parked ? .9 : .18; dphi += (-w0 * w0 * phi - 2 * zeta * w0 * dphi + acc / 520) * dt; phi += dphi * dt; phi = clamp(phi, -.6, .6);
+        if (parked && settle >= SETTLE) { phi = 0; dphi = 0; }
         var R0 = rideOpts(x, dir, phi, parked ? END : rideT);   // parked: legs and mic stop wiggling
+        wire(c, R0.cable);
         trolley(c, x, R0.cable, dir, v, R0.hand);
         sk.draw(c, R0.o);
         var bd = rot([1, 0], phi); c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(R0.hand[0] - bd[0] * 9, R0.hand[1] - bd[1] * 9); c.lineTo(R0.hand[0] + bd[0] * 9, R0.hand[1] + bd[1] * 9); c.stroke();
@@ -576,7 +591,8 @@
     whenVisible(strip, '0px 0px -18% 0px', function () { load().then(run); });
     function run() {
       state = 'run';
-      var G = geom(), speed = G.s * 900, T = (G.x1 - G.x0 + 120) / speed;
+      // walks at his own pace, but faster on wide screens so the whole cut stays under 5 seconds (WCAG 2.2.2)
+      var G = geom(), speed = Math.max(G.s * 900, (G.x1 - G.x0 + 120) / 4.2), T = (G.x1 - G.x0 + 120) / speed;
       play(function (t) {
         G = geom();
         var X = lerp(G.x0 - 120, G.x1, Math.min(1, t / T)), walking = t < T, snip = .5 + .5 * Math.cos(t * TAU * 3.4);

@@ -1,0 +1,161 @@
+{
+  "searchResult": {
+    "items": [
+      {
+        "asin": "0545162076",
+        "parentASIN": "P000000001",
+        "detailPageURL": "https://www.amazon.com/dp/0545162076?tag=test-20&linkCode=osi",
+        "images": { "primary": { "large": { "height": 500, "url": "https://m.media-amazon.com/images/I/51BBTJaU6QL.jpg", "width": 500 } } },
+        "browseNodeInfo": { "websiteSalesRank": { "salesRank": 12 } },
+        "itemInfo": {
+          "byLineInfo": { "brand": { "displayValue": "Scholastic", "label": "Brand", "locale": "en_US" }, "manufacturer": { "displayValue": "Scholastic", "label": "Manufacturer", "locale": "en_US" } },
+          "title": { "displayValue": "Harry Potter Paperback Box Set (Books 1-7)", "label": "title", "locale": "en_US" }
+        },
+        "offersV2": { "listings": [{
+          "availability": { "maxOrderQuantity": 1, "minOrderQuantity": 1, "type": "IN_STOCK" },
+          "condition": { "conditionNote": "", "subCondition": "Unknown", "value": "New" },
+          "dealDetails": { "accessType": "ALL", "badge": "Limited time deal", "endTime": "2026-12-06T05:35Z", "startTime": "2026-11-30T18:05Z" },
+          "isBuyBoxWinner": true,
+          "merchantInfo": { "name": "Amazon.com" },
+          "price": {
+            "money": { "amount": 59.49, "currency": "USD", "displayAmount": "$59.49" },
+            "pricePerUnit": { "amount": 29.75, "currency": "USD", "displayAmount": "$29.75 / Count" },
+            "savingBasis": { "money": { "amount": 69.99, "currency": "USD", "displayAmount": "$69.99" }, "savingBasisType": "LIST_PRICE", "savingBasisTypeLabel": "List Price" },
+            "savings": { "money": { "amount": 10.5, "currency": "USD", "displayAmount": "$10.50" }, "percentage": 15 }
+          },
+          "type": "LIGHTNING_DEAL",
+          "violatesMAP": false
+        }] }
+      },
+      {
+        "asin": "B0VARIANT1",
+        "parentASIN": "P000000001",
+        "detailPageURL": "https://www.amazon.com/dp/B0VARIANT1?tag=test-20&linkCode=osi",
+        "images": { "primary": { "large": { "height": 500, "url": "https://m.media-amazon.com/images/I/variant.jpg", "width": 500 } } },
+        "browseNodeInfo": { "websiteSalesRank": { "salesRank": 40 } },
+        "itemInfo": {
+          "byLineInfo": { "brand": { "displayValue": "Scholastic", "label": "Brand", "locale": "en_US" }, "manufacturer": { "displayValue": "Scholastic", "label": "Manufacturer", "locale": "en_US" } },
+          "title": { "displayValue": "Harry Potter Hardcover Box Set", "label": "title", "locale": "en_US" }
+        },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true, "violatesMAP": false,
+          "price": {
+            "money": { "amount": 40, "currency": "USD", "displayAmount": "$40.00" },
+            "savingBasis": { "money": { "amount": 100, "currency": "USD", "displayAmount": "$100.00" }, "savingBasisType": "LIST_PRICE", "savingBasisTypeLabel": "List Price" },
+            "savings": { "money": { "amount": 60, "currency": "USD", "displayAmount": "$60.00" }, "percentage": 60 }
+          }
+        }] }
+      },
+      {
+        "asin": "B0BIGSAVE1",
+        "parentASIN": "P000000002",
+        "detailPageURL": "https://www.amazon.com/dp/B0BIGSAVE1?tag=test-20&linkCode=osi",
+        "images": { "primary": { "large": { "height": 375, "url": "https://m.media-amazon.com/images/I/tv.jpg", "width": 500 } } },
+        "browseNodeInfo": { "websiteSalesRank": { "salesRank": 19 } },
+        "itemInfo": {
+          "byLineInfo": { "brand": { "displayValue": "INSIGNIA", "label": "Brand", "locale": "en_US" }, "manufacturer": { "displayValue": "Insignia", "label": "Manufacturer", "locale": "en_US" } },
+          "title": { "displayValue": "Big <TV> & \"Sound\" 65\" 4K", "label": "title", "locale": "en_US" }
+        },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK_SCARCE" }, "condition": { "value": "New" }, "isBuyBoxWinner": true, "violatesMAP": false,
+          "price": {
+            "money": { "amount": 399.99, "currency": "USD", "displayAmount": "$399.99" },
+            "savingBasis": { "money": { "amount": 699.99, "currency": "USD", "displayAmount": "$699.99" }, "savingBasisType": "WAS_PRICE", "savingBasisTypeLabel": "Was" },
+            "savings": { "money": { "amount": 300, "currency": "USD", "displayAmount": "$300.00" }, "percentage": 43 }
+          }
+        }] }
+      },
+      {
+        "asin": "B0OUTSTOCK",
+        "detailPageURL": "https://www.amazon.com/dp/B0OUTSTOCK?tag=test-20",
+        "itemInfo": { "title": { "displayValue": "Out of stock thing" } },
+        "offersV2": { "listings": [{
+          "availability": { "type": "OUT_OF_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true,
+          "price": { "money": { "amount": 10, "currency": "USD" }, "savingBasis": { "money": { "amount": 20, "currency": "USD" } }, "savings": { "money": { "amount": 10, "currency": "USD" }, "percentage": 50 } }
+        }] }
+      },
+      {
+        "asin": "B0NOSAVING",
+        "detailPageURL": "https://www.amazon.com/dp/B0NOSAVING?tag=test-20",
+        "itemInfo": { "title": { "displayValue": "Full price thing" } },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true,
+          "price": { "money": { "amount": 10, "currency": "USD" } }
+        }] }
+      },
+      {
+        "asin": "B0USEDITEM",
+        "detailPageURL": "https://www.amazon.com/dp/B0USEDITEM?tag=test-20",
+        "itemInfo": { "title": { "displayValue": "Used thing" } },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "Used" }, "isBuyBoxWinner": true,
+          "price": { "money": { "amount": 10, "currency": "USD" }, "savingBasis": { "money": { "amount": 20, "currency": "USD" } }, "savings": { "money": { "amount": 10, "currency": "USD" }, "percentage": 50 } }
+        }] }
+      },
+      {
+        "asin": "B0BADHOSTS",
+        "detailPageURL": "https://evil.example.com/dp/B0BADHOSTS",
+        "itemInfo": { "title": { "displayValue": "Wrong link host" } },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true,
+          "price": { "money": { "amount": 10, "currency": "USD" }, "savingBasis": { "money": { "amount": 20, "currency": "USD" } }, "savings": { "money": { "amount": 10, "currency": "USD" }, "percentage": 50 } }
+        }] }
+      },
+      {
+        "asin": "B0BADIMAGE",
+        "detailPageURL": "https://www.amazon.com/dp/B0BADIMAGE?tag=test-20",
+        "images": { "primary": { "large": { "height": 500, "url": "http://tracker.example.com/pixel.jpg", "width": 500 } } },
+        "browseNodeInfo": { "websiteSalesRank": { "salesRank": 900 } },
+        "itemInfo": {
+          "byLineInfo": { "brand": { "displayValue": "Brightech", "label": "Brand", "locale": "en_US" }, "manufacturer": { "displayValue": "Brightech", "label": "Manufacturer", "locale": "en_US" } },
+          "title": { "displayValue": "Desk lamp with odd image" }
+        },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true, "violatesMAP": false,
+          "price": { "money": { "amount": 20, "currency": "USD" }, "savingBasis": { "money": { "amount": 25, "currency": "USD" }, "savingBasisTypeLabel": "List Price" }, "savings": { "money": { "amount": 5, "currency": "USD" }, "percentage": 20 } }
+        }] }
+      },
+      {
+        "asin": "B0NOMAKER1",
+        "detailPageURL": "https://www.amazon.com/dp/B0NOMAKER1?tag=test-20",
+        "browseNodeInfo": { "websiteSalesRank": { "salesRank": 594 } },
+        "itemInfo": {
+          "byLineInfo": { "brand": { "displayValue": "ZITY", "label": "Brand", "locale": "en_US" } },
+          "title": { "displayValue": "ZITY 3 Pack Men's Flannel Hoodie Shirts" }
+        },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true, "violatesMAP": false,
+          "price": { "money": { "amount": 43, "currency": "USD" }, "savingBasis": { "money": { "amount": 96, "currency": "USD" }, "savingBasisType": "LIST_PRICE", "savingBasisTypeLabel": "List Price:" }, "savings": { "money": { "amount": 53, "currency": "USD" }, "percentage": 55 } }
+        }] }
+      },
+      {
+        "asin": "B0LOWRANK1",
+        "detailPageURL": "https://www.amazon.com/dp/B0LOWRANK1?tag=test-20",
+        "browseNodeInfo": { "websiteSalesRank": { "salesRank": 5338 } },
+        "itemInfo": {
+          "byLineInfo": { "brand": { "displayValue": "DMOAO", "label": "Brand", "locale": "en_US" }, "manufacturer": { "displayValue": "DMOAO", "label": "Manufacturer", "locale": "en_US" } },
+          "title": { "displayValue": "DMOAO 10.1 Inch Android Tablet with Keyboard" }
+        },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true, "violatesMAP": false,
+          "price": { "money": { "amount": 90, "currency": "USD" }, "savingBasis": { "money": { "amount": 180, "currency": "USD" }, "savingBasisType": "WAS_PRICE", "savingBasisTypeLabel": "Typical price:" }, "savings": { "money": { "amount": 90, "currency": "USD" }, "percentage": 50 } }
+        }] }
+      },
+      {
+        "asin": "B0SMALLOFF",
+        "detailPageURL": "https://www.amazon.com/dp/B0SMALLOFF?tag=test-20",
+        "browseNodeInfo": { "websiteSalesRank": { "salesRank": 440 } },
+        "itemInfo": {
+          "byLineInfo": { "brand": { "displayValue": "Lenovo", "label": "Brand", "locale": "en_US" }, "manufacturer": { "displayValue": "Lenovo", "label": "Manufacturer", "locale": "en_US" } },
+          "title": { "displayValue": "Lenovo Idea Tab Plus" }
+        },
+        "offersV2": { "listings": [{
+          "availability": { "type": "IN_STOCK" }, "condition": { "value": "New" }, "isBuyBoxWinner": true, "violatesMAP": false,
+          "price": { "money": { "amount": 285, "currency": "USD" }, "savingBasis": { "money": { "amount": 300, "currency": "USD" }, "savingBasisType": "WAS_PRICE", "savingBasisTypeLabel": "Typical price:" }, "savings": { "money": { "amount": 15, "currency": "USD" }, "percentage": 5 } }
+        }] }
+      }
+    ],
+    "searchURL": "https://www.amazon.com/s/?field-keywords=test&tag=test-20&linkCode=osi",
+    "totalResultCount": 8
+  }
+}

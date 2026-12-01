@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeff's 75 Black Friday Deals | Rossen Reports</title>
-    <meta name="description" content="Every deal Jeff Rossen is recommending right now, by category: tech, TVs, kitchen, home, beauty, clothing and more, at Amazon and Walmart.">
+    <title>Today’s Best Amazon Deals from Jeff Rossen | Rossen Reports</title>
+    <meta name="description" content="Today’s best Amazon deals from consumer journalist Jeff Rossen’s site, updated every day, by category: tech, home, kitchen, beauty and more.">
     <link rel="canonical" href="https://www.rossenreports.com/deals">
-    <meta property="og:title" content="Jeff's 75 best Black Friday deals">
-    <meta property="og:description" content="Every deal Jeff Rossen is recommending right now, by category.">
+    <meta property="og:title" content="Today’s best Amazon deals from Jeff Rossen">
+    <meta property="og:description" content="The day’s biggest Amazon price drops, updated every day, by category.">
     <meta property="og:image" content="https://www.rossenreports.com/og-image.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.rossenreports.com/deals">
@@ -15,102 +15,45 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" sizes="32x32" href="/rossenlogo.png">
-    <link rel="apple-touch-icon" href="/rossenlogo.png">
+<!--INCLUDE:head-->
 <style>
 /* Hallmark · checked: 2026-11-25 · genre: editorial (inferred) · job: buy
- * system: Rossen Reports Style Guide (the Deals app), tokens verbatim · built: the project · v2.0.0 */
+ * system: Rossen Reports Style Guide (the Deals app), tokens in /assets/site.css · built: the project · v2.0.0 */
 /* The /deals page, in the Deals app's look: quiet gray frame, white cards,
    brand-blue header band, and colour only where it means something. */
-:root {
-    --brand-blue: #0a58c1;
-    --brand-navy: #0b2c6b;
-    --brand-yellow: #ffd100;
-    --ink: #0a0f1a;
-    --subtext: #4a4f58;
-    --page: #f2f2f5;
-    --card: #ffffff;
-    --chip: #e6e7ec;
-    --line: #00000014;
-    --sale-red: #c41e2a;
-    --blue-tint: #0a58c11a;      /* brand-blue at 10%: chips off, missing-photo tiles */
-    --on-band: #ffffffeb;        /* white text on the band, secondary */
-    --stripe: #ffffff12;         /* the band's diagonal line texture */
-    --card-edge: #0b2c6b12;      /* 0.5px navy border at 7% */
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
-    --space-xs: 4px;
-    --space-s: 8px;
-    --space-m: 12px;
-    --space-l: 16px;
-    --space-xl: 24px;
-    --space-xxl: 32px;
-    --radius-card: 16px;
-    --radius-inner: 10px;
-    --radius-pill: 999px;
-    --shadow-card: 0 1px 1px #0b2c6b0d, 0 6px 12px #0b2c6b12;
-    --shadow-sticker: 1px 3px 0 #0000002e;
-    --tap-min: 44px;
-    --button-height: 52px;
-    --band-cut: 16px;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html, body { overflow-x: clip; }
 html { scroll-padding-top: var(--stick, 200px); }
-body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; }
 h1, h2, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
-a { color: inherit; }
-main:focus { outline: none; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-l); }
-.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
-.band :focus-visible, .foot :focus-visible { outline-color: var(--brand-yellow); }
-.skip { position: absolute; left: var(--space-m); top: -60px; z-index: 200; background: var(--brand-navy); color: var(--card); padding: var(--space-m) var(--space-l); border-radius: var(--radius-inner); font-weight: 600; text-decoration: none; }
-.skip:focus { top: var(--space-m); }
-
-/* buttons: primary is yellow with navy text, one per page */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-s); min-height: var(--button-height); padding: 0 var(--space-xl); border-radius: var(--radius-card); background: var(--brand-yellow); color: var(--brand-navy); font: 600 1.0625rem/1.3 var(--font-sans); text-decoration: none; }
-.btn-2 { min-height: var(--tap-min); padding: 0 var(--space-l); background: #0b2c6b14; font-size: 1rem; }
-.btn, .deal a, .cats button { transition: transform .12s ease-out, opacity .12s ease-out; }
-.btn:active, .deal a:active, .cats button:active { transform: scale(.98); opacity: .85; }
-
-/* masthead: white, quiet */
-.mast { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); }
-.mast .wrap { display: flex; align-items: center; gap: var(--space-xl); min-height: 64px; }
-.mast-logo img { display: block; height: 44px; width: auto; }
-.mast nav { margin-left: auto; display: flex; gap: var(--space-xl); }
-.mast nav a { font-weight: 600; font-size: 1rem; text-decoration: none; padding: var(--space-m) 0; }
-.mast nav a:hover { color: var(--brand-blue); }
-.mast nav a[aria-current] { color: var(--brand-blue); text-decoration: underline; text-underline-offset: 6px; }
+.band :focus-visible { outline-color: var(--brand-yellow); }
+.deal a, .cats button { transition: transform .12s ease-out, opacity .12s ease-out; }
+.deal a:active, .cats button:active { transform: scale(.98); opacity: .85; }
 
 /* header band: Deals → brand-blue, diagonal lines, bottom edge cut at an angle */
 .band { background: var(--brand-blue) repeating-linear-gradient(135deg, var(--stripe) 0 1.5px, transparent 1.5px 22px); color: var(--card); padding: var(--space-xxl) 0 calc(var(--space-xxl) + var(--band-cut)); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--band-cut)), 0 100%); }
 .band h1 { font: 700 2.125rem/1.2 var(--font-sans); }
 .band .sub { margin-top: var(--space-s); font-size: 1.0625rem; color: var(--on-band); }
-.band .disclose { margin-top: var(--space-m); max-width: 72ch; font-size: .9375rem; line-height: 1.35; color: var(--on-band); }
+.band .disclose { margin-top: var(--space-m); max-width: 72ch; font-size: .9375rem; line-height: 1.4; color: var(--on-band); }
 
-/* Black Friday sticker: 14-point yellow starburst, navy text, tilted (style guide) */
+/* "Today's deals" sticker: 14-point yellow starburst, navy text, tilted (style guide) */
 .band .wrap { position: relative; }
-.sticker { position: absolute; right: var(--space-l); top: -8px; width: 132px; height: 132px; display: grid; place-items: center; transform: rotate(-10deg); filter: drop-shadow(1px 3px 0 #0000002e); }
+.sticker { position: absolute; right: var(--gutter); top: -8px; width: 132px; height: 132px; display: grid; place-items: center; transform: rotate(-10deg); filter: drop-shadow(1px 3px 0 #0000002e); }
 .sticker::before { content: ""; position: absolute; inset: 0; background: var(--brand-yellow); clip-path: polygon(50% 0%, 58.7% 11.9%, 71.7% 4.9%, 74.9% 19.3%, 89.6% 18.5%, 86.8% 32.9%, 100% 39.5%, 90.1% 50%, 100% 60.5%, 86.8% 67.1%, 89.6% 81.5%, 74.9% 80.7%, 71.7% 95.1%, 58.7% 88.1%, 50% 100%, 41.3% 88.1%, 28.3% 95.1%, 25.1% 80.7%, 10.4% 81.5%, 13.2% 67.1%, 0% 60.5%, 9.9% 50%, 0% 39.5%, 13.2% 32.9%, 10.4% 18.5%, 25.1% 19.3%, 28.3% 4.9%, 41.3% 11.9%); }
 .sticker span { position: relative; font: 800 1.5rem/0.95 var(--font-display); text-transform: uppercase; color: var(--brand-navy); text-align: center; }
-.band h1 { max-width: calc(100% - 160px); }
-.watch { display: inline-flex; align-items: center; min-height: var(--tap-min); margin-top: var(--space-m); padding: 0 var(--space-l); border-radius: var(--radius-card); background: var(--card); color: var(--brand-navy); font-weight: 600; text-decoration: none; }
-.watch::before { content: ""; width: 0; height: 0; margin-right: var(--space-s); border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent var(--sale-red); }
+.band h1, .band .verified, .band .sub { max-width: calc(100% - 160px); }
 
 /* the finder: search and category chips, stuck under the masthead */
 .finder { position: sticky; top: 64px; z-index: 40; background: var(--page); padding: var(--space-m) 0; border-bottom: 1px solid var(--line); }
-.finder .wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--space-m) var(--space-xl); align-items: center; }
+.finder .wrap { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: var(--space-m) var(--space-xl); align-items: center; }
 .search { position: relative; }
 .search input { width: 100%; min-height: var(--tap-min); padding: 0 var(--tap-min) 0 var(--space-l); font: 400 1.0625rem var(--font-sans); color: var(--ink); background: var(--card); border: 1px solid var(--subtext); border-radius: var(--radius-pill); }
 .search input::placeholder { color: var(--subtext); }
 .search input::-webkit-search-cancel-button { display: none; }
-.search button { position: absolute; right: 0; top: 0; width: var(--tap-min); height: var(--tap-min); border: 0; background: none; border-radius: var(--radius-pill); font: 400 1.5rem/1 var(--font-sans); color: var(--ink); cursor: pointer; }
-.cats { display: flex; gap: var(--space-s); overflow-x: auto; padding: var(--space-xs) 40px var(--space-xs) var(--space-xs); scroll-padding-inline: 48px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - 40px), transparent); mask-image: linear-gradient(to right, var(--ink) calc(100% - 40px), transparent); }
+.search button { position: absolute; right: 0; top: 0; width: var(--tap-min); height: var(--tap-min); display: grid; place-items: center; border: 0; background: none; border-radius: var(--radius-pill); color: var(--ink); cursor: pointer; }
+.search button .ico { width: 18px; height: 18px; }
+.cats { display: flex; gap: var(--space-s); overflow-x: auto; padding: 6px 40px 6px 6px; scroll-padding-inline: 48px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - 40px), transparent); mask-image: linear-gradient(to right, var(--ink) calc(100% - 40px), transparent); }
 .cats::-webkit-scrollbar { display: none; }
+/* desktop: every chip in view (a hidden scrollbar can't be reached with a mouse) */
+@media (min-width: 861px) { .cats { flex-wrap: wrap; overflow: visible; padding-right: var(--space-xs); -webkit-mask-image: none; mask-image: none; } }
 /* chips: off = section colour at 10% with coloured text; on = solid with white */
 .cats button { flex: none; min-height: var(--tap-min); padding: 0 var(--space-l); border: 0; border-radius: var(--radius-pill); background: var(--blue-tint); color: var(--brand-blue); font: 600 .9375rem/1 var(--font-sans); white-space: nowrap; cursor: pointer; }
 .cats button[aria-pressed="true"] { background: var(--brand-blue); color: var(--card); }
@@ -119,8 +62,8 @@ main:focus { outline: none; }
 /* a category: title-3 heading with the yellow highlighter, then a grid of cards */
 .cat { padding-top: var(--space-xxl); }
 .cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-l); margin-bottom: var(--space-m); }
-.cat h2 { position: relative; display: inline-block; z-index: 0; font: 600 1.25rem/1.25 var(--font-sans); }
-.cat h2::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 3px; height: 11px; border-radius: var(--radius-pill); background: var(--brand-yellow); opacity: .85; transform: rotate(-1.5deg); z-index: -1; }
+.cat h2, .featured h2 { position: relative; display: inline-block; z-index: 0; font: 600 1.25rem/1.25 var(--font-sans); }
+.cat h2::after, .featured h2::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 3px; height: 11px; border-radius: var(--radius-pill); background: var(--brand-yellow); opacity: .85; transform: rotate(-1.5deg); z-index: -1; }
 .cat-count { flex: none; font-size: .9375rem; color: var(--subtext); }
 .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: var(--space-m); }
 
@@ -145,29 +88,31 @@ main:focus { outline: none; }
 
 /* toolbar above the grid */
 .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-m); padding-top: var(--space-xl); }
-.price-chips { display: flex; gap: var(--space-s); }
+.price-chips { display: flex; flex-wrap: wrap; gap: var(--space-s); }
 .price-chips button { min-height: var(--tap-min); padding: 0 var(--space-l); border: 0; border-radius: var(--radius-pill); background: #0a6e381a; color: #0a6e38; font: 600 .9375rem/1 var(--font-sans); cursor: pointer; }
 .price-chips button[aria-pressed="true"] { background: #0a6e38; color: var(--card); }
 .price-chips button:active { transform: scale(.98); opacity: .85; }
-/* quick filters: Jeff's picks (yellow) and store (navy), beside the price chips */
+/* quick filters: top picks (yellow) and store (navy), beside the price chips */
 .quick { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-l); }
 .pick-chips { display: flex; flex-wrap: wrap; gap: var(--space-s); }
-.pick-chips button { min-height: var(--tap-min); padding: 0 var(--space-l); border: 0; border-radius: var(--radius-pill); background: #0b2c6b14; color: var(--brand-navy); font: 600 .9375rem/1 var(--font-sans); cursor: pointer; }
+.pick-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap-min); padding: 0 var(--space-l); border: 0; border-radius: var(--radius-pill); background: #0b2c6b14; color: var(--brand-navy); font: 600 .9375rem/1 var(--font-sans); cursor: pointer; }
 .pick-chips button span { font-weight: 400; font-variant-numeric: tabular-nums; }
 .pick-chips button[aria-pressed="true"] { background: var(--brand-navy); color: var(--card); }
 #pickChip { background: #ffd10059; }
 #pickChip[aria-pressed="true"] { background: var(--brand-yellow); color: var(--brand-navy); box-shadow: inset 0 0 0 2px var(--brand-navy); }
 .pick-chips button:active { transform: scale(.98); opacity: .85; }
-.price-chips { flex-wrap: wrap; }
 .shown { margin-top: var(--space-m); font-size: .9375rem; color: var(--subtext); font-variant-numeric: tabular-nums; }
+.dealsnote { margin-top: var(--space-l); }
 .pick { color: var(--brand-navy); }
+.badge { color: var(--sale-red); }
+.pick + .badge::before { content: " · "; color: var(--subtext); }
 /* heart: sits over the photo's top-right corner, outside the card link */
 .deal { position: relative; }
 .fav { position: absolute; top: 18px; right: 18px; z-index: 2; width: var(--tap-min); height: var(--tap-min); display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px #0b2c6b33; color: var(--subtext); cursor: pointer; }
-.fav svg path { fill: none; stroke: currentColor; stroke-width: 2; }
+.fav .ico { width: 20px; height: 20px; fill: none; }
 .fav:hover { color: var(--sale-red); }
 .fav[aria-pressed="true"] { color: var(--sale-red); }
-.fav[aria-pressed="true"] svg path { fill: currentColor; }
+.fav[aria-pressed="true"] .ico { fill: currentColor; }
 .fav:active { transform: scale(.92); }
 #savedChip { background: #c41e2a1a; color: #b3141f; }
 #savedChip[aria-pressed="true"] { background: var(--sale-red); color: var(--card); }
@@ -177,7 +122,7 @@ main:focus { outline: none; }
 /* phones: all quick filters in one swipeable row, like the category chips */
 @media (max-width: 640px) {
     .tools { flex-direction: column; align-items: stretch; }
-    .quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--space-l)); padding: var(--space-xs) var(--space-l); }
+    .quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 6px var(--gutter); }
     .quick::-webkit-scrollbar { display: none; }
     .pick-chips, .price-chips { flex-wrap: nowrap; }
     .pick-chips button, .price-chips button { flex: none; white-space: nowrap; }
@@ -193,7 +138,8 @@ main:focus { outline: none; }
 /* deal tag: sale-red pill, white heavy caps, tilted, top-left of the photo */
 .tag { position: absolute; left: var(--space-s); top: var(--space-s); padding: 3px var(--space-m) 2px; border-radius: var(--radius-pill); background: var(--sale-red); color: var(--card); font: 800 1rem/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .02em; transform: rotate(-4deg); box-shadow: var(--shadow-sticker); }
 .deal-num { margin-top: var(--space-m); font-size: .875rem; font-weight: 600; color: var(--subtext); font-variant-numeric: tabular-nums; }
-.deal-name { margin-top: var(--space-xs); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
+.deal-num:empty { display: none; }
+.deal-name { margin-top: var(--space-xs); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 /* price line: new price big, old price with a red marker slash, then -NN% */
 .deal-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-s); margin-top: var(--space-s); font-variant-numeric: tabular-nums; }
 .deal-price .now { flex-basis: 100%; font-size: 1.5rem; line-height: 1.2; font-weight: 700; }
@@ -205,25 +151,29 @@ main:focus { outline: none; }
 .deal a { gap: 0; }
 .deal a > .deal-store { margin-top: auto; }
 .deal-price { margin-bottom: var(--space-m); }
+.deal-price + .asof { margin: calc(-1 * var(--space-s)) 0 var(--space-m); }
 .deal-name { margin-bottom: var(--space-m); }
+.deal .paid { margin-top: 6px; text-align: center; }
 .deal a:hover .deal-name { text-decoration: underline; text-underline-offset: 3px; }
 .deal a:hover .deal-store { background: var(--brand-navy); color: var(--card); }
 
 .empty { padding: var(--space-xxl) 0; font-size: 1.125rem; }
 .empty .btn { margin-top: var(--space-l); }
 
+/* no fresh Amazon list: no finder, no featured row, just the server's way to the storefront */
+.no-deals .finder, .no-deals .tools, .no-deals .shown, .no-deals .featured, .no-deals .sticker, .no-deals .jeff, .no-deals .band .sub { display: none; }
+.no-deals .band h1, .no-deals .band .sub { max-width: none; }
+.deals-fallback > p { max-width: 60ch; }
+.fallback-cats { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-m); margin-top: var(--space-l); }
+.fallback-cats li { display: flex; align-items: center; gap: 6px; }
+.fallback-cats a { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 var(--space-l); border-radius: var(--radius-pill); background: var(--card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); color: var(--brand-navy); font-weight: 600; text-decoration: none; }
+.fallback-cats a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 /* closer: the one primary button */
-.closer { margin-top: 64px; }
+.closer { margin-top: 64px; margin-bottom: var(--space-xxl); }
 .closer-card { padding: var(--space-xxl) var(--space-xl); background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-l) var(--space-xl); }
 .closer h2 { font: 700 1.75rem/1.2 var(--font-sans); }
 .closer p { margin-top: var(--space-xs); color: var(--subtext); }
-.foot { margin-top: var(--space-xxl); background: var(--brand-navy); color: var(--card); padding: var(--space-xl) 0; }
-.foot .wrap { display: flex; flex-wrap: wrap; gap: var(--space-m) var(--space-xl); align-items: center; font-size: .9375rem; }
-.foot img { height: 40px; width: auto; display: block; }
-.foot nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l); }
-.foot a { text-decoration: none; display: inline-block; padding: var(--space-m) 0; }
-.foot a:hover { text-decoration: underline; }
-.foot small { margin-left: auto; font-size: .875rem; color: var(--on-band); }
 
 @media (prefers-reduced-motion: no-preference) {
     .deal a { transition: transform .2s ease-out, box-shadow .2s ease-out, opacity .12s ease-out; }
@@ -231,40 +181,31 @@ main:focus { outline: none; }
     .js .save.pop { animation: pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
     @keyframes pop { from { transform: rotate(-30deg) scale(.2); opacity: 0; } to { transform: rotate(-10deg) scale(1); opacity: 1; } }
 }
-@media (prefers-reduced-motion: reduce) { .btn, .deal a, .cats button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .deal a, .cats button { transition: none; } }
 @media (max-width: 1100px) {
-    .feat-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 42%); overflow-x: auto; padding: var(--space-s); margin: 0 calc(-1 * var(--space-s)); scroll-snap-type: x mandatory; }
+    .feat-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 42%); overflow-x: auto; padding: var(--space-s); margin: 0 calc(-1 * var(--space-s)); scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-s); }
     .feat-list .deal { scroll-snap-align: start; }
 }
-@media (max-width: 860px) {
-    .mast nav { display: none; }
-    .mast .btn-2 { margin-left: auto; }
-    .finder .wrap { grid-template-columns: minmax(0, 1fr); }
-}
-@media (min-width: 861px) { .mast .btn-2 { display: none; } }
-/* YouTube subscribe in the masthead, same as the home page */
-.mast .btn-yt { min-height: var(--tap-min); padding: 0 var(--space-l); font-size: 1rem; }
-@media (max-width: 860px) { .mast .btn-2 { margin-left: auto; } }
-@media (max-width: 400px) { .mast .btn-2 { display: none; } .mast .btn-yt { margin-left: auto; } }
-.foot small a { color: inherit; }
+@media (max-width: 860px) { .finder .wrap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) {
     .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .deal a { padding: var(--space-s); }
     .deal-name { font-size: 1rem; }
     .tag { font-size: .875rem; }
-    .band h1 { font-size: 1.75rem; max-width: calc(100% - 96px); }
+    .band h1 { font-size: 1.75rem; }
+    /* the sticker sits top-right: everything beside it keeps clear of it */
+    .band h1, .band .verified, .band .sub { max-width: calc(100% - 100px); }
     .feat-list { grid-template-columns: none; grid-auto-columns: 66%; }
     .save { width: 60px; height: 60px; }
     .save b { font-size: 1rem; }
     .jeff img { width: 60px; height: 60px; }
     .jeff blockquote { font-size: .9375rem; }
-    .sticker { width: 88px; height: 88px; right: 0; top: -12px; }
+    .sticker { width: 88px; height: 88px; right: 4px; top: -16px; }
     .sticker span { font-size: 1.0625rem; }
     .deal-price .now { font-size: 1.3125rem; }
-    .foot small { margin-left: 0; }
 }
-@media (max-height: 500px) { .mast, .finder { position: static; } }
-@media print { .finder { display: none; } .mast { position: static; } }
+@media (max-height: 500px) { .finder { position: static; } }
+@media print { .finder { display: none; } }
 /* Page-to-page slide: this page comes in from the right (the home page
    mirrors it). Browsers without view transitions just navigate as before. */
 @media (prefers-reduced-motion: no-preference) {
@@ -275,39 +216,22 @@ main:focus { outline: none; }
     @keyframes vt-in { from { transform: translateX(100%); } }
 }
 </style>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to the deals</a>
-
-<header class="mast">
-    <div class="wrap">
-        <a class="mast-logo" href="/"><img src="/rossenlogo-trim.png" alt="Rossen Reports home" width="73" height="44"></a>
-        <nav aria-label="Primary">
-            <a href="/deals" aria-current="page">Deals</a>
-            <a href="/#latest">Watch</a>
-            <a href="/#alerts">Scam Alerts</a>
-            <a href="/#about">About</a>
-        </nav>
-        <a class="btn btn-2" href="/">Home</a>
-        <a class="btn btn-yt" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#c41e2a" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 15.6 6.2-3.6-6.2-3.6z"/></svg>Subscribe<span class="sr-only"> on YouTube (opens in a new tab)</span></a>
-    </div>
-</header>
+<body class="<!--BODY_CLASS-->">
+<!--INCLUDE:header-->
 
 <main id="main" tabindex="-1">
     <div class="band">
         <div class="wrap">
-            <p class="sticker" aria-hidden="true"><span>Black<br>Friday</span></p>
+            <p class="sticker" aria-hidden="true"><span>Today’s<br>deals</span></p>
             <!--VERIFIED-->
-            <h1>Jeff’s <!--DEAL_COUNT--> best Black Friday deals</h1>
-            <p class="sub">Every deal from the video, at Amazon and Walmart. Tap a deal to shop it.</p>
+            <h1>Today’s <!--DEAL_COUNT--> best Amazon deals</h1>
+            <p class="sub">Updated <!--UPDATED-->. Tap a deal to see it on Amazon.</p>
             <figure class="jeff">
                 <img src="/jeff-rossen-headshot.jpg" alt="Jeff Rossen" width="72" height="72">
-                <blockquote>These are my <!--DEAL_COUNT--> favorite deals this Black Friday. Grab them before they’re gone!</blockquote>
+                <blockquote>Amazon prices change all the time, so this list is rebuilt every day. If you see one you like, don’t wait too long!</blockquote>
             </figure>
-            <!--VIDEO-->
-            <p class="disclose"><!--PRICES_AT-->Black Friday prices change fast, so check the price at the store. These are affiliate links: Rossen Reports may earn a commission when you buy, at no extra cost to you. As an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
+            <p class="disclose">These are paid links: Rossen Reports may earn a commission when you buy, at no extra cost to you. As an Amazon Associate, Rossen Reports earns from qualifying purchases. <!--PRICES_AT--></p>
         </div>
     </div>
 
@@ -316,7 +240,7 @@ main:focus { outline: none; }
             <div class="search">
                 <label class="sr-only" for="q">Search the deals</label>
                 <input type="search" id="q" placeholder="Search the deals" autocomplete="off" aria-describedby="dealStatus">
-                <button type="button" id="qClear" aria-label="Clear search" hidden>×</button>
+                <button type="button" id="qClear" aria-label="Clear search" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button>
             </div>
             <div class="cats" id="cats" role="group" aria-label="Filter by category"><!--CHIPS--></div>
         </div>
@@ -326,11 +250,10 @@ main:focus { outline: none; }
     <div class="wrap" id="dealList">
         <div class="tools">
             <div class="quick">
-                <div class="pick-chips" role="group" aria-label="Filter by Jeff's picks and store">
-                    <button type="button" id="pickChip" aria-pressed="false">★ Jeff’s top picks <span><!--PICK_COUNT--></span></button>
+                <div class="pick-chips" role="group" aria-label="Filter by top picks and store">
+                    <button type="button" id="pickChip" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#star"/></svg>Top picks <span><!--PICK_COUNT--></span></button>
                     <button type="button" data-store="Amazon" aria-pressed="false">Amazon <span><!--AMAZON_COUNT--></span></button>
-                    <button type="button" data-store="Walmart" aria-pressed="false">Walmart <span><!--WALMART_COUNT--></span></button>
-                    <button type="button" id="savedChip" aria-pressed="false" hidden>♥ Saved <span id="savedCount">0</span></button>
+                    <button type="button" id="savedChip" aria-pressed="false" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"/></svg>Saved <span id="savedCount">0</span></button>
                 </div>
                 <div class="price-chips" role="group" aria-label="Filter by price">
                     <button type="button" data-max="25" aria-pressed="false">Under $25</button>
@@ -340,7 +263,7 @@ main:focus { outline: none; }
             </div>
             <div class="sort"><label for="sort">Sort by</label>
                 <select id="sort">
-                    <option value="num">Video order</option>
+                    <option value="num">Best deals first</option>
                     <option value="off">Biggest % off</option>
                     <option value="saved">Most $ saved</option>
                     <option value="price">Lowest price</option>
@@ -348,6 +271,7 @@ main:focus { outline: none; }
             </div>
         </div>
         <p class="shown" id="shown" aria-hidden="true"></p>
+        <p class="paid-note dealsnote">Paid links: as an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
 <!--FEATURED-->
         <section class="cat flat" id="flat" aria-labelledby="flat-h" hidden>
             <div class="cat-head"><h2 id="flat-h">All deals</h2><span class="cat-count"></span></div>
@@ -366,30 +290,19 @@ main:focus { outline: none; }
                 <h2>Get new deals every week</h2>
                 <p>Jeff shares new picks in every episode on YouTube.</p>
             </div>
-            <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
     </div>
 </main>
 
-<footer class="foot">
-    <div class="wrap">
-        <img src="/rossenlogo-trim.png" alt="Rossen Reports" width="67" height="40">
-        <nav aria-label="Footer">
-            <a href="/">Home</a>
-            <a href="/#latest">Watch</a>
-            <a href="/#alerts">Scam Alerts</a>
-            <a href="/#about">About</a>
-        </nav>
-        <small>© 2026 Rossen Reports · <a href="https://www.linkedin.com/in/jeffrossen/" target="_blank" rel="noopener noreferrer">Work with Jeff<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a> · <a href="/privacy">Privacy</a></small>
-    </div>
-</footer>
+<!--INCLUDE:footer-->
 
 <script>
 (function () {
     var q = document.getElementById('q');
     var clear = document.getElementById('qClear');
     var chips = Array.prototype.slice.call(document.querySelectorAll('#cats button'));
-    var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+    var cats = Array.prototype.slice.call(document.querySelectorAll('.cat:not(.deals-fallback)'));
     var empty = document.getElementById('empty');
     var status = document.getElementById('dealStatus');
     var active = 'all', statusT = null, maxPrice = 0, sortBy = 'num', onlyPicks = false, store = '', onlySaved = false;
@@ -400,6 +313,8 @@ main:focus { outline: none; }
     var flat = document.getElementById('flat'), flatList = document.getElementById('flatList');
     var gridDeals = [];
     cats.forEach(function (c) { Array.prototype.forEach.call(c.querySelectorAll('.deal'), function (d) { d._home = d.parentNode; gridDeals.push(d); }); });
+    // No fresh list: the server shows its fallback and nothing here needs to run.
+    if (!gridDeals.length) return;
     var sortSel = document.getElementById('sort');
     var priceBtns = Array.prototype.slice.call(document.querySelectorAll('.price-chips button'));
 
@@ -414,7 +329,7 @@ main:focus { outline: none; }
         var terms = norm(q.value.trim()).split(/\s+/).filter(Boolean);
         var total = 0;
         var flatMode = sortBy !== 'num';
-        // Sorted: every deal in one list. Video order: back in their categories.
+        // Sorted: every deal in one list. Best first: back in their categories.
         if (flatMode) {
             gridDeals.slice().sort(function (a, b) {
                 return sortBy === 'off' ? (b.dataset.off - a.dataset.off) || (a.dataset.num - b.dataset.num)
@@ -429,7 +344,7 @@ main:focus { outline: none; }
             var okPrice = !maxPrice || Number(d.dataset.price) < maxPrice;
             var okPick = !onlyPicks || d.dataset.top === '1';
             var okStore = !store || d.dataset.store === store;
-            var okSaved = !onlySaved || !!savedSet[d.dataset.num];
+            var okSaved = !onlySaved || !!savedSet[d.dataset.asin];
             return inCat && okPrice && okPick && okStore && okSaved && terms.every(function (t) { return d._text.indexOf(t) !== -1; });
         }
         cats.forEach(function (c) {
@@ -498,9 +413,10 @@ main:focus { outline: none; }
         });
     });
     // ── SAVED DEALS (idea from Brad's Deals and DealNews): a heart on every card,
-    // kept in this browser only, with a Saved chip once anything is saved. ──
+    // kept in this browser only, with a Saved chip once anything is saved. Keyed
+    // on the ASIN: data-num is only today's position. ──
     var SAVE_KEY = 'rrSavedDeals', savedSet = {};
-    try { (JSON.parse(localStorage.getItem(SAVE_KEY) || '[]') || []).forEach(function (n) { savedSet[n] = true; }); } catch (_) {}
+    try { (JSON.parse(localStorage.getItem(SAVE_KEY) || '[]') || []).forEach(function (n) { if (!/^\d{1,4}$/.test(n)) savedSet[n] = true; }); } catch (_) {}   // older numeric entries are dropped
     var savedChip = document.getElementById('savedChip'), savedCount = document.getElementById('savedCount');
     function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(Object.keys(savedSet))); } catch (_) {} }
     function syncSaved() {
@@ -508,17 +424,17 @@ main:focus { outline: none; }
         savedCount.textContent = n;
         savedChip.hidden = n === 0 && !onlySaved;
         Array.prototype.forEach.call(document.querySelectorAll('.fav'), function (b) {
-            b.setAttribute('aria-pressed', String(!!savedSet[b.dataset.num]));
+            b.setAttribute('aria-pressed', String(!!savedSet[b.dataset.asin]));
         });
     }
     Array.prototype.forEach.call(document.querySelectorAll('.deal'), function (li) {
         var name = li.querySelector('.deal-name').textContent;
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'fav'; b.dataset.num = li.dataset.num;
+        b.type = 'button'; b.className = 'fav'; b.dataset.asin = li.dataset.asin;
         b.setAttribute('aria-label', 'Save ' + name);
-        b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21Z"/></svg>';
+        b.innerHTML = '<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"/></svg>';
         b.addEventListener('click', function () {
-            var n = b.dataset.num;
+            var n = b.dataset.asin;
             if (savedSet[n]) delete savedSet[n]; else savedSet[n] = true;
             persist(); syncSaved();
             if (onlySaved) apply(true);
@@ -554,6 +470,7 @@ main:focus { outline: none; }
     if ('ResizeObserver' in window) { var ro = new ResizeObserver(stick); ro.observe(mast); ro.observe(finder); }
     window.addEventListener('resize', stick);
     stick();
+    // "Show all deals" in the empty state resets everything; Clear search and Esc only clear the text.
     function reset() {
         q.value = ''; maxPrice = 0; sortBy = 'num'; sortSel.value = 'num'; onlyPicks = false; store = ''; onlySaved = false;
         savedChip.setAttribute('aria-pressed', 'false'); syncSaved();
@@ -562,9 +479,10 @@ main:focus { outline: none; }
         priceBtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         pick('all'); q.focus();
     }
-    clear.addEventListener('click', reset);
+    function clearSearch() { q.value = ''; apply(true); q.focus(); }
+    clear.addEventListener('click', clearSearch);
     document.getElementById('emptyClear').addEventListener('click', reset);
-    q.addEventListener('keydown', function (e) { if (e.key === 'Escape' && q.value) { e.preventDefault(); reset(); } });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape' && q.value) { e.preventDefault(); clearSearch(); } });
 })();
 </script>
 </body>

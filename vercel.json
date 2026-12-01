@@ -2,9 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{*.html,*.png,*.jpg,db/**,jeff/**}"
+      "includeFiles": "{*.html,*.png,*.jpg,jeff/**,partials/**,public/favicon-32.png}",
+      "maxDuration": 60
     }
   },
+  "crons": [
+    { "path": "/api/cron/amazon-deals", "schedule": "7 * * * *" }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/api" }
   ]

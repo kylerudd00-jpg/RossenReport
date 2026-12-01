@@ -1,10 +1,12 @@
 const express = require('express');
 const path    = require('path');
 const fs      = require('fs');
+const crypto  = require('crypto');
 
 const { getScamFeed } = require('./lib/scamFeed');
 const { getNewsletterFeed } = require('./lib/newsletterFeed');
 const storage = require('./lib/storage');
+const amazonDeals = require('./lib/amazonDeals');
 
 const app  = express();
 app.disable('x-powered-by');   // don't advertise the framework
@@ -92,7 +94,7 @@ const DEFAULT_DEALS = [
 ];
 
 // Named documents, not file paths — lib/storage picks disk or Blob per environment.
-const DOC = { deals: 'deals', content: 'content' };
+const DOC = { deals: 'deals', content: 'content', amazonDeals: 'amazon-deals' };
 
 const readDB  = (doc, fallback) => storage.read(doc, fallback !== undefined ? fallback : []);
 
@@ -128,8 +130,8 @@ app.use((req, res, next) => {
 const CSP = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline'",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
-    "font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
     "img-src 'self' data: https:",
     "frame-src https://www.youtube-nocookie.com",
     "connect-src 'self'",
@@ -160,6 +162,14 @@ function isPublicFile(rawPath) {
     return PUBLIC_FILE.test(p) && !p.includes('..');
 }
 
+// ── public/: shared CSS, icons and scripts ──
+// On Vercel the CDN serves this folder itself, before any request reaches this
+// function. This line is what serves it in local development.
+app.use(express.static(path.join(__dirname, 'public'), {
+    index: false, dotfiles: 'deny',
+    setHeaders: res => res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400'),
+}));
+
 // ── robots.txt, sitemap, favicon ──
 // Served from code because the function bundle only includes html/png/jpg.
 const SITE = 'https://www.rossenreports.com';
@@ -173,13 +183,13 @@ app.get('/sitemap.xml', (req, res) => {
 });
 // Browsers ask for /favicon.ico on their own; without this every visit 404s through the function.
 app.get('/favicon.ico', (req, res) => {
-    res.set('Cache-Control', 'public, max-age=86400, s-maxage=604800').type('image/png').sendFile(path.join(__dirname, 'rossenlogo.png'));
+    res.set('Cache-Control', 'public, max-age=86400, s-maxage=604800').type('image/png').sendFile(path.join(__dirname, 'public', 'favicon-32.png'));
 });
 
 // Friendly 404 in the site's look, pointing people at the deals. Cached
 // briefly so scanners probing random paths mostly hit the CDN.
 function notFound(req, res) {
-    res.status(404).set('Cache-Control', 'public, max-age=0, s-maxage=300').type('html').send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Rossen Reports</title><meta name="robots" content="noindex"><link rel="icon" href="/rossenlogo.png"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2f2f5;color:#0a0f1a;font:400 1.0625rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:16px}main{max-width:440px;background:#fff;border-radius:16px;padding:32px 24px;text-align:center;box-shadow:0 1px 1px #0b2c6b0d,0 6px 12px #0b2c6b12}img{height:44px;width:auto}h1{font-size:1.75rem;margin:16px 0 8px}p{margin:0 0 24px;color:#4a4f58}a.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:16px;background:#ffd100;color:#0b2c6b;font-weight:600;text-decoration:none}a.home{display:block;margin-top:16px;color:#0a58c1}:focus-visible{outline:3px solid #0a58c1;outline-offset:2px}</style></head><body><main><img src="/rossenlogo-trim.png" alt="Rossen Reports" width="73" height="44"><h1>Page not found</h1><p>That page doesn’t exist, but Jeff’s deals do.</p><a class="btn" href="/deals">See Jeff’s deals</a><a class="home" href="/">Go to the home page</a></main></body></html>`);
+    res.status(404).set('Cache-Control', 'public, max-age=0, s-maxage=300').type('html').send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Rossen Reports</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2f2f5;color:#0a0f1a;font:400 1.0625rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:16px}main{max-width:440px;background:#fff;border-radius:16px;padding:32px 24px;text-align:center;box-shadow:0 1px 1px #0b2c6b0d,0 6px 12px #0b2c6b12}img{height:44px;width:auto}h1{font-size:1.75rem;margin:16px 0 8px}p{margin:0 0 24px;color:#4a4f58}a.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:16px;background:#ffd100;color:#0b2c6b;font-weight:600;text-decoration:none}a.home{display:block;margin-top:16px;color:#0a58c1}:focus-visible{outline:3px solid #0a58c1;outline-offset:2px}</style></head><body><main><img src="/rossenlogo-trim.png" alt="Rossen Reports" width="73" height="44"><h1>Page not found</h1><p>That page doesn’t exist, but Jeff’s deals do.</p><a class="btn" href="/deals">See Jeff’s deals</a><a class="home" href="/">Go to the home page</a></main></body></html>`);
 }
 
 // ── HOMEPAGE: sections reordered server-side ──
@@ -210,117 +220,149 @@ function reorderSections(html, order) {
     return html.slice(0, i) + ids.map(id => byId[id]).join('\n\n') + '\n' + html.slice(j);
 }
 
-// ── /deals: Jeff's full deal list ──
-// The list lives in db/deal-list.json (edited by hand for now) and is rendered
-// into deals.html here, so the page works and is indexable without scripts.
+// ── Shared page parts ──
+// Every page is read through readPage, which swaps <!--INCLUDE:name--> for
+// partials/name.html, so the header and footer exist once.
+const PARTIALS = path.join(__dirname, 'partials');
+const partialFiles = () => (fs.existsSync(PARTIALS) ? fs.readdirSync(PARTIALS).map(f => path.join(PARTIALS, f)) : []);
+function readPage(file) {
+    return fs.readFileSync(file, 'utf8').replace(/<!--INCLUDE:([\w-]+)-->/g,
+        (m, name) => fs.readFileSync(path.join(PARTIALS, name + '.html'), 'utf8'));
+}
+
+// ── /deals: today's Amazon deals ──
+// The list is rebuilt hourly from Amazon's Creators API by the cron route below
+// and saved as one document; it is rendered into deals.html here, so the page
+// works and is indexable without scripts. Amazon is never called from a page.
 const DEALS_PAGE = path.join(__dirname, 'deals.html');
-const DEAL_LIST  = path.join(__dirname, 'db', 'deal-list.json');
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-function renderDealsPage(opts) {
-    const data = JSON.parse(fs.readFileSync(DEAL_LIST, 'utf8'));
-    const cats = (data.categories || []).filter(c => c.deals && c.deals.length);
-    const total = cats.reduce((n, c) => n + c.deals.length, 0);
-    // Numbered in the video's order, so "deal 12" in the video is #12 here.
-    let num = 0;
-    cats.forEach(c => c.deals.forEach(d => { d.num = ++num; }));
-    // Always with cents: "$8" beside "$12.99" read as two different formats.
-    const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const priceLine = d => {
-        const p = Number(d.price), w = Number(d.was);
-        if (!(p > 0)) return '';
-        const off = w > p ? Math.round((w - p) / w * 100) : 0;
-        return `<span class="deal-price"><span class="now">${money(p)}</span>` +
-            (off >= 5 ? `<span class="was"><span class="sr-only">was </span>${money(w)}</span><span class="off">-${off}%</span>` : '') + '</span>';
-    };
-    const safe = u => (/^https:\/\//.test(u) ? u : '#');
-    const chips = ['<button type="button" data-cat="all" aria-pressed="true">All <span>' + total + '</span></button>']
-        .concat(cats.map(c => `<button type="button" data-cat="cat-${slug(c.name)}" aria-pressed="false">${escHtml(c.name)} <span>${c.deals.length}</span></button>`))
-        .join('');
-    // Missing photo: a light brand-blue tile with a tag icon (style guide), never a broken image.
-    const NOPIC = '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .53.21 1.04.59 1.41l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82ZM6.5 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>';
-    // Walmart only resizes to sizes it knows: 500 isn't one, so ?odnHeight=500
-    // returned the original (up to 3.5MB a photo). 640 comes back around 40KB.
-    const sized = u => u.replace(/odnHeight=\d+&odnWidth=\d+/, 'odnHeight=640&odnWidth=640');
-    const pic = (d, eager) => (/^https:\/\/(m\.media-amazon\.com|i5\.walmartimages\.com)\//.test(d.image || '')
-        ? `<img src="${escHtml(sized(d.image))}" alt="" width="250" height="250"${eager ? '' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`
-        : `<span class="nopic">${NOPIC}</span>`);
-    const saved = d => { const p = Number(d.price), w = Number(d.was); return w > p && p > 0 ? Math.round(w - p) : 0; };
-    const offPct = d => { const p = Number(d.price), w = Number(d.was); return w > p && p > 0 ? Math.round((w - p) / w * 100) : 0; };
-    // SAVE sticker (style guide): whole dollars, only when the saving is real money.
-    const sticker = d => saved(d) >= 5 ? `<span class="save" aria-hidden="true"><span>Save<br><b>$${saved(d).toLocaleString('en-US')}</b></span></span>` : '';
-    const card = (d, catId, cls, eager) => `            <li class="deal${cls || ''}" data-num="${d.num}" data-price="${Number(d.price) || 0}" data-off="${offPct(d)}" data-saved="${saved(d)}" data-store="${escHtml(d.store)}"${d.top ? ' data-top="1"' : ''} data-cat="${catId}"><a href="${escHtml(safe(d.url))}" target="_blank" rel="sponsored noopener">
-                <span class="deal-pic">${pic(d, eager)}${sticker(d)}</span>
-                <span class="deal-num">#${d.num}${d.top ? '<span class="pick"> · ★ Jeff’s top pick</span>' : ''}</span>
-                <span class="deal-name">${escHtml(d.name)}</span>
-                ${priceLine(d)}${saved(d) >= 5 ? `<span class="sr-only">, you save $${saved(d)}</span>` : ''}
-                <span class="deal-store">Buy at ${escHtml(d.store)}<span class="sr-only"> (opens in a new tab)</span></span>
-            </a></li>`;
-    const all = [];
-    const sections = cats.map(c => {
-        const id = 'cat-' + slug(c.name);
-        c.deals.forEach(d => all.push({ d, id }));
-        const rows = c.deals.map(d => card(d, id)).join('\n');   // Jeff's order, as in the video
-        return `        <section class="cat" id="${id}" data-name="${escHtml(c.name)}" aria-labelledby="${id}-h">
-            <div class="cat-head"><h2 id="${id}-h">${escHtml(c.name)}</h2><span class="cat-count">${c.deals.length} deals</span></div>
-            <ul class="list">
-${rows}
+// Always with cents: "$8" beside "$12.99" read as two different formats.
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Missing photo: a light brand-blue tile with a tag icon (style guide), never a broken image.
+const NOPIC = '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .53.21 1.04.59 1.41l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82ZM6.5 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>';
+const icon = id => `<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${id}"/></svg>`;
+const NEW_TAB = '<span class="sr-only"> (opens in a new tab)</span>';
+const PAID = '<span class="paid">paid link</span>';
+
+// No fresh list (no credentials yet, API down, or the copy is over 24 hours
+// old): no prices and no product photos, just a way to Jeff's Amazon picks.
+function renderNoDeals(opts) {
+    const shop = (text, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${amazonDeals.STOREFRONT}" target="_blank" rel="sponsored noopener">${text}${NEW_TAB}</a>`;
+    if (opts && opts.topOnly) {
+        return { total: '', cards: `            <li class="deal deal-fallback">${shop(`<span class="deal-name">Shop Jeff’s picks on Amazon</span><span class="deal-store">Amazon storefront</span>${PAID}`)}</li>` };
+    }
+    const section = `        <section class="cat deals-fallback" id="shop-amazon" aria-labelledby="shop-amazon-h">
+            <div class="cat-head"><h2 id="shop-amazon-h">Today’s deals are on the way</h2></div>
+            <p>We’re refreshing today’s list. In the meantime, browse Jeff’s picks on Amazon.</p>
+            <ul class="fallback-cats">
+${amazonDeals.CATEGORIES.map(c => `                <li>${shop(escHtml(c.name))} ${PAID}</li>`).join('\n')}
             </ul>
         </section>`;
-    }).join('\n');
-    // Biggest savings: the five deepest discounts, shown big before the grid.
-    const top = all.filter(x => offPct(x.d) > 0).sort((a, b) => offPct(b.d) - offPct(a.d)).slice(0, 5);
-    const featured = top.length ? `        <section class="featured" id="biggest" aria-labelledby="biggest-h">
-            <div class="cat-head"><h2 id="biggest-h">Biggest savings</h2><span class="cat-count">Up to ${offPct(top[0].d)}% off</span></div>
-            <ul class="list feat-list">
-${top.map(x => card(x.d, x.id, ' feat', true)).join('\n')}
-            </ul>
-        </section>` : '';
-    // The home page shows the same top cards, linking through to /deals.
-    if (opts && opts.topOnly) return { cards: top.map(x => card(x.d, x.id, ' feat')).join('\n'), total, maxOff: top.length ? offPct(top[0].d) : 0 };
-    const updated = new Date((data.updated || '') + 'T12:00:00Z');
-    const valid = !isNaN(updated);
-    return fs.readFileSync(DEALS_PAGE, 'utf8')
-        .replace('<!--CHIPS-->', chips)
-        .replace('<!--DEALS-->', sections)
-        .replace('<!--FEATURED-->', featured)
-        .replace(/<!--DEAL_COUNT-->/g, String(total))
-        .replace('<!--PICK_COUNT-->', String(all.filter(x => x.d.top).length))
-        .replace('<!--AMAZON_COUNT-->', String(all.filter(x => x.d.store === 'Amazon').length))
-        .replace('<!--WALMART_COUNT-->', String(all.filter(x => x.d.store === 'Walmart').length))
-        .replace('<!--PRICES_AT-->', data.pricesAt ? 'Prices checked ' + escHtml(data.pricesAt) + '. ' : '')
-        .replace('<!--VERIFIED-->', data.pricesAt ? `<p class="verified"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Prices checked ${escHtml(data.pricesAt)}</p>` : '')
-        .replace('<!--VIDEO-->', /^[\w-]{6,20}$/.test(data.video || '') ? `<a class="watch" href="https://www.youtube.com/watch?v=${data.video}" target="_blank" rel="noopener">Watch Jeff’s video<span class="sr-only"> (opens in a new tab)</span></a>` : '')
-        .replace('<!--UPDATED_ISO-->', valid ? data.updated : '')
-        .replace('<!--UPDATED-->', valid ? updated.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }) : 'recently');
+    return fillDealsPage({
+        CHIPS: '', DEALS: section, FEATURED: '', DEAL_COUNT: '', PICK_COUNT: '0', AMAZON_COUNT: '0',
+        PRICES_AT: '', VERIFIED: '', UPDATED_ISO: '', UPDATED: 'recently', BODY_CLASS: 'no-deals',
+    });
 }
-// Built pages are kept until a source file changes. Links shared on social
-// carry a unique ?fbclid, which misses the CDN, so on launch day most page
-// views reach this code; rebuilding 75 cards from disk each time capped it at
-// a few hundred pages a second.
+function fillDealsPage(values) {
+    return readPage(DEALS_PAGE).replace(/<!--([A-Z_]+)-->/g, (m, name) => (name in values ? values[name] : m));
+}
+
+// doc: the saved Amazon list, already checked fresh; null renders the fallback.
+function renderDealsPage(doc, opts) {
+    if (!doc) return renderNoDeals(opts);
+    const asOf = amazonDeals.formatAsOf(doc.fetchedAt);
+    // Links and photos are checked again here: only Amazon's own reach the page.
+    const cats = doc.categories
+        .map(c => ({ name: c.name, id: 'cat-' + slug(c.name), deals: (c.deals || []).filter(d => amazonDeals.AMAZON_URL.test(d.url)) }))
+        .filter(c => c.deals.length);
+    // data-num is a stable index in ranked order (filters and sort use it as a tie-break).
+    const all = [];
+    cats.forEach(c => c.deals.forEach(d => all.push({ d, id: c.id, num: all.length + 1 })));
+    const total = all.length;
+    const chips = ['<button type="button" data-cat="all" aria-pressed="true">All <span>' + total + '</span></button>']
+        .concat(cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="false">${escHtml(c.name)} <span>${c.deals.length}</span></button>`))
+        .join('');
+    const pic = (d, eager) => (d.image && amazonDeals.AMAZON_IMG.test(d.image.url)
+        ? `<img src="${escHtml(d.image.url)}" alt="" width="${Number(d.image.width) || 500}" height="${Number(d.image.height) || 500}"${eager ? '' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`
+        : `<span class="nopic">${NOPIC}</span>`);
+    const saved = d => Math.round(d.saved);
+    // SAVE sticker (style guide): whole dollars, only when the saving is real money.
+    const sticker = d => saved(d) >= 5 ? `<span class="save" aria-hidden="true"><span>Save<br><b>$${saved(d).toLocaleString('en-US')}</b></span></span>` : '';
+    // Amazon requires the time the price was checked right beside it.
+    const card = (x, cls, eager) => { const d = x.d; return `            <li class="deal${cls || ''}" data-num="${x.num}" data-asin="${escHtml(d.asin)}" data-price="${Number(d.price)}" data-off="${Number(d.off)}" data-saved="${saved(d)}" data-store="Amazon"${d.top ? ' data-top="1"' : ''} data-cat="${x.id}"><a href="${escHtml(d.url)}" target="_blank" rel="sponsored noopener">
+                <span class="deal-pic">${pic(d, eager)}${sticker(d)}</span>
+                <span class="deal-num">${d.top ? `<span class="pick">${icon('star')}Top pick</span>` : ''}${d.badge ? `<span class="badge">${escHtml(d.badge)}</span>` : ''}</span>
+                <span class="deal-name">${escHtml(d.name)}</span>
+                <span class="deal-price"><span class="now">${money(d.price)}</span><span class="was"><span class="sr-only">${escHtml(d.wasLabel || 'was')} </span>${money(d.was)}</span><span class="off">-${Number(d.off)}%</span></span><span class="asof">as of ${asOf}</span><span class="sr-only">, you save ${money(d.saved)}</span>
+                <span class="deal-store">Buy at Amazon${NEW_TAB}</span>
+                ${PAID}
+            </a></li>`; };
+    const sections = cats.map(c => `        <section class="cat" id="${c.id}" data-name="${escHtml(c.name)}" aria-labelledby="${c.id}-h">
+            <div class="cat-head"><h2 id="${c.id}-h">${escHtml(c.name)}</h2><span class="cat-count">${c.deals.length} deals</span></div>
+            <ul class="list">
+${all.filter(x => x.id === c.id).map(x => card(x)).join('\n')}
+            </ul>
+        </section>`).join('\n');
+    // Biggest savings: the five deepest discounts, shown big before the grid.
+    const top = all.slice().sort((a, b) => b.d.off - a.d.off || a.num - b.num).slice(0, 5);
+    const featured = `        <section class="featured" id="biggest" aria-labelledby="biggest-h">
+            <div class="cat-head"><h2 id="biggest-h">Biggest savings</h2><span class="cat-count">Up to ${Number(top[0].d.off)}% off</span></div>
+            <ul class="list feat-list">
+${top.map(x => card(x, ' feat', true)).join('\n')}
+            </ul>
+        </section>`;
+    // The home page shows the same top cards, linking through to /deals.
+    if (opts && opts.topOnly) return { cards: top.map(x => card(x, ' feat')).join('\n'), total: String(total) };
+    return fillDealsPage({
+        CHIPS: chips, DEALS: sections, FEATURED: featured,
+        DEAL_COUNT: String(total),
+        PICK_COUNT: String(all.filter(x => x.d.top).length),
+        AMAZON_COUNT: String(total),
+        PRICES_AT: `Prices and availability are accurate as of ${asOf} and are subject to change. Any price and availability information displayed on Amazon.com at the time of purchase will apply to the purchase of this product. `,
+        VERIFIED: `<p class="verified">${icon('check')}Prices checked ${asOf}</p>`,
+        UPDATED_ISO: escHtml(doc.fetchedAt),
+        UPDATED: amazonDeals.formatDay(doc.fetchedAt),
+        BODY_CLASS: '',
+    });
+}
+// The saved list, or null when there is none under 24 hours old.
+async function freshDeals() {
+    const doc = await storage.read(DOC.amazonDeals, null);
+    return amazonDeals.isFresh(doc) ? doc : null;
+}
+// Built pages are kept until a source file or the deals list changes. Links
+// shared on social carry a unique ?fbclid, which misses the CDN, so on launch
+// day most page views reach this code; rebuilding 75 cards each time capped it
+// at a few hundred pages a second.
 const built = new Map();    // key -> { stamp, html }
-function memo(key, files, build) {
-    const stamp = files.map(f => fs.statSync(f).mtimeMs).join();
+function memo(key, files, build, version) {
+    const stamp = files.concat(partialFiles()).map(f => fs.statSync(f).mtimeMs).join() + '|' + (version || '');
     const hit = built.get(key);
     if (hit && hit.stamp === stamp) return hit.html;
     const html = build();
     built.set(key, { stamp, html });
     return html;
 }
-app.get(['/deals', '/deals/'], (req, res, next) => {
+app.get(['/deals', '/deals/'], wrap(async (req, res) => {
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    res.set('Cache-Control', PAGE_CACHE);
+    const doc = await freshDeals();
+    let html;
     try {
-        res.set('Content-Type', 'text/html; charset=utf-8');
-        res.set('Cache-Control', PAGE_CACHE);
-        res.send(memo('deals', [DEALS_PAGE, DEAL_LIST], () => renderDealsPage()));
+        html = memo('deals', [DEALS_PAGE], () => renderDealsPage(doc), doc ? doc.fetchedAt : 'none');
     } catch (e) {
+        // A malformed list must not take the page down: show the no-prices version.
         console.error('deals page:', e.message);
-        next();
+        html = renderDealsPage(null);
     }
-});
+    res.send(html);
+}));
 app.get('/deals.html', (req, res) => res.redirect(301, '/deals'));
 // Privacy and affiliate disclosures, linked from every footer.
 app.get(['/privacy', '/privacy/'], (req, res) => {
-    res.set('Cache-Control', PAGE_CACHE).sendFile(path.join(__dirname, 'privacy.html'));
+    const file = path.join(__dirname, 'privacy.html');
+    res.set('Cache-Control', PAGE_CACHE).type('html').send(memo('privacy', [file], () => readPage(file)));
 });
 app.get('/privacy.html', (req, res) => res.redirect(301, '/privacy'));
 
@@ -332,16 +374,18 @@ app.get(['/', '/index.html'], async (req, res, next) => {
             : DEFAULT_CONTENT.sectionOrder;
         res.set('Content-Type', 'text/html; charset=utf-8');
         res.set('Cache-Control', PAGE_CACHE);
-        res.send(memo('home:' + order.join(','), [INDEX_PATH, DEAL_LIST], () => {
-            let html = reorderSections(fs.readFileSync(INDEX_PATH, 'utf8'), order);
-            try {
-                const t = renderDealsPage({ topOnly: true });
-                html = html.replace('<!--HOME_DEALS-->', t.cards).replace(/<!--HOME_DEAL_COUNT-->/g, String(t.total));
-            } catch (e) { console.error('home deals:', e.message); }
-            return html;
-        }));
+        const doc = await freshDeals();
+        res.send(memo('home:' + order.join(','), [INDEX_PATH], () => {
+            let html = reorderSections(readPage(INDEX_PATH), order);
+            let t;
+            try { t = renderDealsPage(doc, { topOnly: true }); }
+            catch (e) { console.error('home deals:', e.message); t = renderDealsPage(null, { topOnly: true }); }
+            return html.replace('<!--HOME_DEALS-->', t.cards).replace(/<!--HOME_DEAL_COUNT-->/g, t.total)
+                .replace('<!--BODY_CLASS-->', doc ? '' : 'no-deals');
+        }, doc ? doc.fetchedAt : 'none'));
     } catch (e) {
-        next();     // fall through to the static handler below
+        // Still expand the shared header and footer; the raw file has neither.
+        res.send(readPage(INDEX_PATH).replace('<!--BODY_CLASS-->', 'no-deals'));
     }
 });
 
@@ -527,6 +571,29 @@ app.get('/api/deals', wrap(async (req, res) => {
     res.json({ deals: await readDB(DOC.deals, DEFAULT_DEALS) });
 }));
 
+// ── CRON: rebuild today's Amazon deals (hourly, see vercel.json) ──
+// Vercel sends CRON_SECRET as a bearer token; anyone else is turned away, so
+// the API quota can't be burned from outside. On failure the saved list is
+// left alone: it stays on the page until it is 24 hours old.
+function isCron(req) {
+    const secret = process.env.CRON_SECRET;
+    if (!secret) return false;
+    const got = Buffer.from(req.get('authorization') || ''), want = Buffer.from('Bearer ' + secret);
+    return got.length === want.length && crypto.timingSafeEqual(got, want);
+}
+app.get('/api/cron/amazon-deals', wrap(async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    if (!isCron(req)) return res.status(401).json({ error: 'unauthorized' });
+    try {
+        const doc = await amazonDeals.refresh();
+        await storage.write(DOC.amazonDeals, doc);
+        res.json({ ok: true, fetchedAt: doc.fetchedAt, deals: doc.categories.reduce((n, c) => n + c.deals.length, 0) });
+    } catch (e) {
+        console.error('amazon deals refresh:', e.message);
+        res.status(e.code === 'not_configured' ? 503 : 502).json({ error: e.message });
+    }
+}));
+
 // Anything no route or file matched.
 app.use(notFound);
 
@@ -539,3 +606,4 @@ if (require.main === module) {
 }
 
 module.exports = app;
+module.exports.renderDealsPage = renderDealsPage;     // for the tests

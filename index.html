@@ -10,12 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!--INCLUDE:head-->
     <link rel="stylesheet" href="jeff/jeff-puppet.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="rossenlogo.png">
-    <link rel="apple-touch-icon" href="rossenlogo.png">
-    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-    <script defer src="/_vercel/insights/script.js"></script>
     <meta property="og:title" content="Never pay full price again: Jeff Rossen's weekly deals">
     <meta property="og:description" content="Consumer journalist Jeff Rossen finds the deals worth your money. Promo codes, price drops and shopping tricks, free every week.">
     <meta property="og:image" content="https://www.rossenreports.com/og-image.jpg">
@@ -100,23 +96,12 @@ if (!location.hash) window.addEventListener('load', function () { window.scrollT
     --tex-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff' fill-opacity='.07'/%3E%3Ccircle cx='6' cy='6' r='1' fill='%23ffffff' fill-opacity='.07'/%3E%3C/svg%3E");
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
+/* base, header, footer, buttons and icons: /assets/site.css */
 html { scroll-behavior: smooth; scroll-padding-top: 90px; scroll-padding-bottom: 84px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-html, body { overflow-x: clip; }
-body { margin: 0; background-color: var(--newsprint); background-image: var(--tex-paper); color: var(--press); font-family: var(--f-body); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; }
-a { color: inherit; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
-.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; } /* 10:1 on newsprint, 10.6:1 on yellow */
-.on-dark :focus-visible { outline-color: var(--yellow); }
-main:focus, section:focus, ol:focus { outline: none; }
-.skip { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--navy); color: var(--white); padding: 10px 16px; font-family: var(--f-label); font-weight: 800; text-decoration: none; }
-.skip:focus { top: 12px; }
+section:focus, ol:focus { outline: none; }
 
 .head-xl { font-family: var(--f-head); font-weight: 900; text-transform: uppercase; line-height: 1; color: var(--navy); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 h3 { text-wrap: balance; }
@@ -127,28 +112,10 @@ p { text-wrap: pretty; }
 .go { font-family: var(--f-label); font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block; padding: 8px 0; border-bottom: 3px solid currentColor; }
 .go:hover { color: var(--navy); border-bottom-width: 5px; }
 
-/* the one solid button style on the page */
-.btn { display: inline-flex; align-items: center; justify-content: center; font-family: var(--f-label); font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; padding: 16px 24px; min-height: 50px; border: 0; background: var(--navy); color: var(--white); text-decoration: none; cursor: pointer; line-height: 1.1; }
-.btn:hover { background: var(--press); }
-.btn:active { transform: translateY(1px); }
-.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-
 /* YouTube calls to action: the button, plus an optional text link beside it */
 .yt-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-.btn .fa-youtube { font-size: 1.3em; margin-right: 10px; }
 .substack-note { font-family: var(--f-label); font-weight: 700; font-size: 15px; margin-top: 16px; }
 .substack-note a { color: inherit; text-underline-offset: 4px; }
-
-/* ── MASTHEAD ── */
-.mast { position: sticky; top: 0; z-index: 50; background-color: var(--newsprint); background-image: var(--tex-paper); border-bottom: 3px double var(--press); }
-.mast .wrap { display: flex; align-items: center; gap: 28px; min-height: 76px; }
-/* rossenlogo-trim.png is the logo without the square file's empty margins */
-.mast-logo img { display: block; height: 52px; width: auto; }
-.mast nav { margin-left: auto; display: flex; gap: 24px; }
-.mast nav a { font-family: var(--f-label); font-weight: 700; font-size: 15px; text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; }
-.mast nav a:hover { border-bottom-color: var(--rule); }
-.mast nav a[aria-current] { border-bottom-color: var(--navy); }
-.mast .btn { padding: 12px 16px; font-size: 14px; min-height: 48px; }
 
 /* ── HERO ── */
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(32px, 6vw, 80px); padding-top: clamp(36px, 5vw, 72px); padding-bottom: clamp(48px, 7vw, 96px); align-items: center; }
@@ -248,7 +215,6 @@ p { text-wrap: pretty; }
 .link-list, .work { display: flex; flex-wrap: wrap; gap: 4px 28px; font-family: var(--f-label); font-weight: 700; font-size: 17px; }
 .link-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 0 28px; font-size: 20px; }
 .link-list li { border-top: 1px solid var(--rule); }
-.link-list i { width: 24px; text-align: center; color: var(--navy); }
 .link-list a { display: flex; align-items: center; gap: 12px; padding: 16px 0; text-decoration: none; }
 .link-list a:hover, .work a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
 .work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 48px); }
@@ -262,21 +228,15 @@ p { text-wrap: pretty; }
 .closer .head-xl { color: var(--white); font-size: clamp(46px, 6vw, 84px); }
 .closer .btn { background: var(--yellow); color: var(--navy); }
 .closer .btn:hover { background: var(--white); }
-.foot { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--white-rule); display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; font-family: var(--f-label); font-size: 14px; color: var(--white-2); }
-.foot img { height: 42px; width: auto; display: block; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.foot a { color: var(--white); text-decoration: none; padding: 4px 0; display: inline-block; }
-.foot a:hover { text-decoration: underline; }
-.foot small { margin-left: auto; font-size: 13px; }
 
-/* ── PHONE BOTTOM NAV ── */
+/* ── PHONE BOTTOM NAV (the masthead nav takes over at 641px) ── */
 .bottom-nav { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 640px) {
     html { scroll-padding-bottom: 150px; }
     body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
     .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--navy-deep); border-top: 3px solid var(--yellow); padding-bottom: env(safe-area-inset-bottom); }
     .bnav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; color: var(--white-2); text-decoration: none; font-family: var(--f-label); font-weight: 700; font-size: 12px; }
-    .bnav-item i { font-size: 18px; }
+    .bnav-item .ico { width: 20px; height: 20px; }
     .bnav-item.active { color: var(--yellow); box-shadow: inset 0 3px 0 var(--yellow); }
 }
 
@@ -333,13 +293,6 @@ p { text-wrap: pretty; }
     .circ-list li:first-child a { padding: 26px 0 28px; }
 }
 
-/* Owner preferred the desktop layout at 90% browser zoom, so desktop renders at
-   that scale by default. Phones stay at full size: iOS zooms into fields below
-   16px. CSS zoom scales layout the same way browser zoom does. */
-@media (min-width: 861px) {
-    body { zoom: .9; }
-}
-
 /* ── THE CUT (jeff:cut from jeff-puppet.js) ──
    Jeff's scissors slice the page edge to edge. Everything below the cut drops
    a little, and bare white paper shows in the gap, with sloppy, cartoon-inked
@@ -359,8 +312,6 @@ p { text-wrap: pretty; }
     .week { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 }
 @media (max-width: 860px) {
-    .mast nav { display: none; }
-    .mast .btn { margin-left: auto; }
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .anchor { max-width: 440px; }
     .circ-list a { grid-template-columns: 1fr auto; gap: 6px 16px; }
@@ -375,10 +326,6 @@ p { text-wrap: pretty; }
     .alert-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
     .tape { font-size: 13px; padding: 22px 16px 30px; }
     .tape dt { white-space: normal; }
-    .mast .btn { padding: 10px 12px; font-size: 13px; }
-    .mast .wrap { min-height: 64px; }
-    .mast-logo img { height: 42px; }
-    .foot small { margin-left: 0; }
 }
 
 /* ══ DEALS LOOK (Nov 25) ══
@@ -386,18 +333,12 @@ p { text-wrap: pretty; }
    system: quiet gray page, white rounded cards, the brand-blue striped band,
    yellow buttons with navy text, and system sans type. Tokens match deals.html. */
 :root, :root * {
-    --page: #f2f2f5; --card: #ffffff; --ink: #0a0f1a; --subtext: #4a4f58;
-    --brand-blue: #0a58c1; --line: #00000014; --blue-tint: #0a58c11a;
-    --stripe: #ffffff12; --card-edge: #0b2c6b12; --on-band: #ffffffeb;
-    --shadow-card: 0 1px 1px #0b2c6b0d, 0 6px 12px #0b2c6b12;
-    --radius-card: 16px; --radius-inner: 10px; --radius-pill: 999px; --band-cut: 16px;
-    --f-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* the shared tokens are in /assets/site.css; these map the older names onto them */
+    --f-sans: var(--font-sans);
     --f-head: var(--f-sans); --f-label: var(--f-sans); --f-body: var(--f-sans);
-    --f-display: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+    --f-display: var(--font-display);
     --press: var(--ink); --press-2: var(--subtext); --rule: var(--line);
 }
-body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 var(--f-sans); }
-:focus-visible { outline-color: var(--brand-blue); }
 .hero :focus-visible { outline-color: var(--yellow); }
 
 /* type: sans, bold, sentence case, deals-page sizes */
@@ -408,21 +349,9 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 .section h2.head-xl::after, .band h2::after, .compact h2::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: .12em; height: .32em; border-radius: var(--radius-pill); background: var(--yellow); opacity: .85; transform: rotate(-1.5deg); z-index: -1; }
 .section, .compact { padding: clamp(32px, 4vw, 48px) 0; border: 0 !important; }
 
-/* buttons and links */
-.btn { border-radius: var(--radius-card); background: var(--yellow); color: var(--navy); font: 600 1.0625rem/1.3 var(--f-sans); text-transform: none; letter-spacing: 0; min-height: 52px; padding: 0 24px; }
-.btn:hover { background: var(--yellow); filter: brightness(.95); }
-.btn .fa-youtube { color: var(--tag-red); }
+/* links */
 .go { font-weight: 600; font-size: 1rem; border-bottom-width: 2px; color: var(--brand-blue); }
 .go:hover { color: var(--navy); border-bottom-width: 2px; }
-
-/* masthead: white, quiet */
-.mast { background: var(--card); border-bottom: 1px solid var(--line); }
-.mast .wrap { min-height: 64px; }
-.mast-logo img { height: 44px; }
-.mast nav a { font-weight: 600; font-size: 1rem; border-bottom: 0; padding: 12px 0; }
-.mast nav a:hover, .mast nav a[aria-current] { color: var(--brand-blue); }
-.mast nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
-.mast .btn { min-height: 44px; padding: 0 16px; font-size: 1rem; }
 
 /* hero: the brand-blue striped band with the angled bottom edge */
 .hero { background: var(--brand-blue) repeating-linear-gradient(135deg, var(--stripe) 0 1.5px, transparent 1.5px 22px); color: var(--card); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--band-cut)), 0 100%); }
@@ -432,7 +361,7 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 .hero .mark { color: var(--navy); background: var(--yellow) !important; animation: none !important; border-radius: 6px; }
 .hero-lede { color: var(--on-band); margin: 16px 0 24px; }
 .hero .go { color: var(--card); }
-.hero .go:hover { color: var(--yellow); }
+.hero .go:hover { color: var(--card); border-bottom-width: 4px; }
 .anchor img { border-radius: var(--radius-card); }
 .lower-third > b { font-family: var(--f-display); font-weight: 800; border-radius: var(--radius-inner) var(--radius-inner) 0 0; }
 .lower-third > span { font-family: var(--f-sans); font-weight: 600; border-radius: 0 0 var(--radius-inner) var(--radius-inner); }
@@ -460,7 +389,7 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 /* watch, receipts, follow, work: light sections with white cards */
 .watch, .receipts { background: none; color: var(--ink); }
 .watch .head-xl, .receipts .head-xl { color: var(--ink); }
-.player, .player-thumb, .player-thumb img { border-radius: var(--radius-card); overflow: hidden; }
+.player, .player-thumb, .player-thumb img, .player iframe { border-radius: var(--radius-card); }
 .player-thumb .play { border-radius: 14px; }
 .player-title { font-size: 1.25rem !important; }
 .guide { background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); padding: 8px 16px 16px; }
@@ -489,7 +418,7 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 .link-list { gap: 12px; font-size: 1.0625rem; }
 .link-list li { border: 0; }
 .link-list a { padding: 14px 16px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); }
-.link-list i { color: var(--brand-blue); }
+.link-list .ico { width: 22px; height: 22px; color: var(--brand-blue); }
 .work li { padding: 16px 20px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); }
 .work b { font-size: 1.125rem !important; }
 .work a { color: var(--brand-blue); }
@@ -498,6 +427,8 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 .closer { background: var(--navy); margin-top: 32px; }
 .closer .head-xl { color: var(--card); }
 .closer .btn:hover { background: var(--yellow); }
+.closer + .site-foot { padding-top: 0; }
+.closer + .site-foot .wrap { padding-top: var(--space-xl); background: linear-gradient(var(--white-rule), var(--white-rule)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
 .substack-note { font-weight: 600; }
 .bottom-nav { background: var(--navy); }
 
@@ -523,7 +454,7 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 .home-deals .save span { position: relative; font: 800 .8125rem/1 var(--f-display); text-transform: uppercase; color: var(--navy); text-align: center; }
 .home-deals .save b { font-size: 1.1875rem; font-weight: 800; }
 .home-deals .deal-num { margin-top: 12px; font-size: .875rem; font-weight: 600; color: var(--subtext); font-variant-numeric: tabular-nums; }
-.home-deals .deal-name { margin: 4px 0 12px; font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
+.home-deals .deal-name { margin: 4px 0 12px; font-weight: 600; font-size: 1.0625rem; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .home-deals .deal-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
 .home-deals .deal-price .now { flex-basis: 100%; font-size: 1.75rem; line-height: 1.2; font-weight: 700; }
 .home-deals .deal-price .was { position: relative; font-size: .9375rem; color: var(--subtext); }
@@ -538,16 +469,90 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 }
 /* narrower screens: the row scrolls sideways and snaps, like on /deals */
 @media (max-width: 1100px) {
-    .home-deals .list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 42%); overflow-x: auto; padding: 8px; margin: 0 -8px; scroll-snap-type: x mandatory; }
+    .home-deals .list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 42%); overflow-x: auto; padding: 8px; margin: 0 -8px; scroll-snap-type: x mandatory; scroll-padding-inline: 8px; }
     .home-deals .deal { scroll-snap-align: start; }
 }
 
+/* ── FIRST SCREEN (owner, Dec 1): the hero takes the top part of a laptop screen and
+   the "Top deals right now" rack shows beneath it, photos, names and prices in view
+   before any scrolling. ── */
+.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 2.6vw, 32px); padding-bottom: calc(clamp(20px, 2.6vw, 32px) + var(--band-cut)); }
+.hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem) !important; }
+.hero-lede { margin: 12px 0 20px; max-width: 62ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.hero .yt-ctas { gap: 12px 24px; }
+/* the photo: landscape, cropped so his whole face shows */
+.anchor img { height: auto; aspect-ratio: 16 / 10; object-position: 50% 6%; }
+.lower-third { left: -10px; right: 24px; bottom: -16px; }
+.lower-third > b { font-size: 22px; padding: 7px 14px 5px; }
+.lower-third > span { font-size: .8125rem; padding: 5px 14px; }
+.seen { margin-top: 26px; font-size: .9375rem; }
 
-/* footer line: copyright and the small Work with Jeff link, spaced */
-.foot small { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.foot small a { color: var(--white-2); text-decoration: underline; text-underline-offset: 3px; }
-.foot small a:hover { color: var(--white); }
-.affil { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.45; color: var(--white-2); max-width: 80ch; }
+.circular { padding-top: clamp(16px, 2vw, 24px) !important; }
+.home-deals { margin-bottom: clamp(32px, 4vw, 48px); }
+.hd-head { margin-bottom: 2px; }
+.home-deals .paid-note { margin-bottom: 8px; font-size: .8125rem; }
+/* rack cards: a shorter photo than /deals so the price is in the first screen */
+.home-deals .deal a { padding: 10px; }
+.home-deals .deal-pic { aspect-ratio: auto; height: clamp(104px, 17vh, 150px); }
+.home-deals .deal-pic img { top: 6px; left: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.home-deals .save { width: 56px; height: 56px; left: 0; top: 0; }
+.home-deals .save span { font-size: .6875rem; }
+.home-deals .save b { font-size: 1rem; }
+.home-deals .deal-num { margin-top: 8px; font-size: .8125rem; color: var(--navy); }
+.home-deals .deal-num:empty { display: none; }
+.home-deals .badge { color: var(--tag-red); }
+.home-deals .pick + .badge::before { content: " · "; color: var(--subtext); }
+.home-deals .deal-name { margin: 2px 0 6px; font-size: 1rem; -webkit-line-clamp: 2; line-clamp: 2; }
+.home-deals .deal-price { margin-bottom: 2px; }
+.home-deals .deal-price .now { font-size: 1.375rem; }
+.home-deals .deal-price + .asof { display: block; margin-bottom: 8px; }
+.home-deals .deal-store { min-height: 40px; }
+.home-deals .paid { margin-top: 4px; text-align: center; }
+/* the store links under the circular are paid links too */
+.shops li { display: flex; align-items: baseline; gap: 6px; }
+
+/* no fresh Amazon list: one wide card that sends people to Jeff's storefront */
+.no-deals .home-deals .list { display: block; overflow: visible; padding: 0; margin: 0; }
+.home-deals .deal-fallback a { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 20px 24px; background: var(--brand-blue) repeating-linear-gradient(135deg, var(--stripe) 0 1.5px, transparent 1.5px 22px); color: var(--card); }
+.home-deals .deal-fallback .deal-name { flex: 1 1 260px; margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; -webkit-line-clamp: unset; line-clamp: none; }
+.home-deals .deal-fallback .deal-store { margin: 0; padding: 0 24px; min-height: 52px; border-radius: var(--radius-card); background: var(--yellow); color: var(--navy); font-size: 1.0625rem; }
+.home-deals .deal-fallback .paid { flex-basis: 100%; margin: 0; text-align: left; color: var(--on-band); }
+.home-deals .deal-fallback a:hover .deal-store { background: var(--yellow); color: var(--navy); filter: brightness(.95); }
+
+@media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    /* stacked: a square headshot with the name card beside it, so the deals start sooner */
+    .anchor { max-width: 480px; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px; }
+    .anchor img { width: 112px; aspect-ratio: 1; object-position: 50% 12%; border: 2px solid var(--yellow); }
+    .lower-third { position: static; }
+    .seen { margin-top: 10px; }
+}
+@media (max-width: 520px) {
+    .hero h1 { font-size: 2.125rem !important; }
+    .hero-lede { margin: 8px 0 16px; }
+    .hero .wrap { padding-top: 20px; gap: 16px; }
+    .anchor { grid-template-columns: 92px minmax(0, 1fr); }
+    .anchor img { width: 92px; }
+    .lower-third > b { font-size: 20px; padding: 6px 12px 4px; }
+    .lower-third > span { font-size: .8125rem; padding: 5px 12px; }
+    .home-deals .list { grid-auto-columns: 62%; }
+}
+
+/* ── ABOUT: the quote is the pull quote beside the receipt, filling its column ── */
+.receipts blockquote { margin-top: 20px; max-width: 24ch; font-style: normal; font-weight: 600; font-size: clamp(1.375rem, 2.5vw, 2rem); line-height: 1.3; color: var(--ink); }
+.receipts blockquote::before { content: ""; display: block; width: 56px; height: 6px; margin-bottom: 16px; border-radius: var(--radius-pill); background: var(--yellow); }
+@media (min-width: 981px) {
+    /* room on the right for Jeff, who stands beside the receipt */
+    .receipts .wrap { grid-template-columns: minmax(0, 1fr) 360px; padding-right: calc(var(--gutter) + 130px); }
+}
+
+/* short landscape screens: nothing fixed or sticky eats the height */
+@media (max-height: 500px) {
+    .bottom-nav { position: static; }
+    body { padding-bottom: 0; }
+}
+
+
 /* Page-to-page slide. Coming home slides the other way from going out to
    /deals or /privacy, so it reads as going back. Browsers without view
    transitions just navigate as before. */
@@ -560,21 +565,8 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 }
 </style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="mast" id="siteHeader">
-    <div class="wrap">
-        <a class="mast-logo" href="#main"><img src="rossenlogo-trim.png" alt="Rossen Reports, back to top" width="87" height="52"></a>
-        <nav aria-label="Primary">
-            <a href="/deals">Deals</a>
-            <a href="#latest" data-section="latest">Watch</a>
-            <a href="#alerts" data-section="alerts">Scam Alerts</a>
-            <a href="#about" data-section="about">About</a>
-        </nav>
-        <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i>Subscribe<span class="sr-only"> on YouTube (opens in a new tab)</span></a>
-    </div>
-</header>
+<body class="page-home <!--BODY_CLASS-->">
+<!--INCLUDE:header-->
 
 <main id="main" tabindex="-1">
 
@@ -584,7 +576,7 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
             <h1 class="head-xl" id="heroTitle">Never pay <span class="mark">full price</span> again.</h1>
             <p class="hero-lede" id="heroTagline">Jeff Rossen tracks down the deals worth your money. Every week, free.</p>
             <p class="yt-ctas">
-                <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+                <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
                 <a class="go" href="#latest">Watch the latest episode</a>
             </p>
         </div>
@@ -593,7 +585,8 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
                 <img src="jeff-rossen-headshot.jpg" alt="Jeff Rossen" width="614" height="529">
                 <figcaption class="lower-third"><b>Jeff Rossen</b><span>Consumer journalist, <b id="ltCount">773K</b> on YouTube</span></figcaption>
             </figure>
-            <ul class="seen" aria-label="As seen on"><li>NBC</li><li>TODAY</li><li>Dateline</li><li>Hearst</li></ul>
+            <h2 class="sr-only" id="seenLabel">As seen on</h2>
+            <ul class="seen" aria-labelledby="seenLabel"><li>NBC</li><li>TODAY</li><li>Dateline</li><li>Hearst</li></ul>
         </div>
     </div>
 </section>
@@ -603,7 +596,8 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
 <section class="section circular" id="deals" tabindex="-1" aria-labelledby="dealsTitle">
     <div class="wrap">
         <div class="home-deals">
-            <div class="hd-head"><h2 class="head-xl" id="dealsTitle">Jeff’s biggest savings right now</h2><a class="go" href="/deals">See all <!--HOME_DEAL_COUNT--> deals</a></div>
+            <div class="hd-head"><h2 class="head-xl" id="dealsTitle">Top deals right now</h2><a class="go" href="/deals">See all <!--HOME_DEAL_COUNT--> deals</a></div>
+            <p class="paid-note">Paid links: as an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
             <ul class="list feat-list">
 <!--HOME_DEALS-->
             </ul>
@@ -615,24 +609,24 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
             <li><a href="https://rossenreports.substack.com/archive" target="_blank" rel="noopener noreferrer">
                 <span class="circ-date">This week</span>
                 <span><span class="burst">New picks</span><h3>Jeff’s latest deals and promo codes</h3></span>
-                <span class="arrow" aria-hidden="true">→</span><span class="sr-only">(opens in a new tab)</span>
+                <span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span><span class="sr-only">(opens in a new tab)</span>
             </a></li>
             <li><a href="https://rossenreports.substack.com/archive" target="_blank" rel="noopener noreferrer">
                 <span class="circ-date">Every week</span><h3>New Amazon promo codes</h3>
-                <span class="arrow" aria-hidden="true">→</span><span class="sr-only">(opens in a new tab)</span>
+                <span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span><span class="sr-only">(opens in a new tab)</span>
             </a></li>
             <li><a href="https://rossenreports.substack.com/archive" target="_blank" rel="noopener noreferrer">
                 <span class="circ-date">Shop smart</span><h3>Never pay full price for these</h3>
-                <span class="arrow" aria-hidden="true">→</span><span class="sr-only">(opens in a new tab)</span>
+                <span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span><span class="sr-only">(opens in a new tab)</span>
             </a></li>
         </ol>
         <a class="go all-deals" href="/deals">See all of Jeff’s deals</a>
         <div class="shops" id="shop" tabindex="-1">
             <span>Shop with Jeff</span>
             <ul id="shopList">
-                <li><a href="https://www.amazon.com/shop/jeffrossen" target="_blank" rel="noopener noreferrer">Amazon<span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a href="https://www.walmart.com/creator/storefront?creator=rossenreports" target="_blank" rel="noopener noreferrer">Walmart<span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a href="https://dealseek.com/collections/rossen_reports" target="_blank" rel="noopener noreferrer">DealSeek<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a href="https://www.amazon.com/shop/jeffrossen" target="_blank" rel="sponsored noopener">Amazon<span class="sr-only"> (opens in a new tab)</span></a> <span class="paid">(paid link)</span></li>
+                <li><a href="https://www.walmart.com/creator/storefront?creator=rossenreports" target="_blank" rel="sponsored noopener">Walmart<span class="sr-only"> (opens in a new tab)</span></a> <span class="paid">(paid link)</span></li>
+                <li><a href="https://dealseek.com/collections/rossen_reports" target="_blank" rel="sponsored noopener">DealSeek<span class="sr-only"> (opens in a new tab)</span></a> <span class="paid">(paid link)</span></li>
             </ul>
         </div>
         </div>
@@ -646,14 +640,14 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
         <h2 class="head-xl" id="bandTitle">New episodes every week</h2>
         <div>
             <p class="yt-ctas">
-                <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+                <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
             </p>
         </div>
         <ul class="week" id="week" aria-label="What you get each week">
-            <li><span class="week-icon" aria-hidden="true"><i class="fa-solid fa-tag"></i></span><span class="week-when">Every week</span><span class="week-what">New deals</span></li>
-            <li data-day="3"><span class="week-icon" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></span><span class="week-when">Wednesday</span><span class="week-what">New episode</span></li>
-            <li data-day="5"><span class="week-icon" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></span><span class="week-when">Friday</span><span class="week-what">New episode</span></li>
-            <li><span class="week-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><span class="week-when">Every day</span><span class="week-what">Scam alerts, updated</span></li>
+            <li><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tag"/></svg></span><span class="week-when">Every week</span><span class="week-what">New deals</span></li>
+            <li data-day="3"><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span><span class="week-when">Wednesday</span><span class="week-what">New episode</span></li>
+            <li data-day="5"><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span><span class="week-when">Friday</span><span class="week-what">New episode</span></li>
+            <li><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#alert"/></svg></span><span class="week-when">Every day</span><span class="week-what">Scam alerts, updated</span></li>
         </ul>
     </div>
 </section>
@@ -667,7 +661,7 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
                 <div class="player" id="videoWrap">
                     <button type="button" class="player-thumb" id="videoThumb" aria-describedby="thumbTitle">
                         <img id="thumbImg" src="https://img.youtube.com/vi/pVH0evvebRw/maxresdefault.jpg" alt="">
-                        <span class="play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        <span class="play" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
                         <span class="sr-only">Play video</span>
                     </button>
                     <iframe id="latestVideo" title="Rossen Reports video player" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -724,49 +718,39 @@ body { zoom: 1 !important; background: var(--page); color: var(--ink); font: 400
     <div class="wrap">
         <h2 id="followTitle">Follow Jeff</h2>
         <ul class="link-list">
-                    <li><a href="https://www.youtube.com/@RossenReports" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i>YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.instagram.com/jeffrossen/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i>Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.tiktok.com/@rossen.reports" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok" aria-hidden="true"></i>TikTok<span class="sr-only"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://www.facebook.com/rossenreports" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i>Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://x.com/jeffrossen" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter" aria-hidden="true"></i>X<span class="sr-only"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://podcasts.apple.com/us/podcast/rossen-reports/id1861532501" target="_blank" rel="noopener noreferrer"><i class="fas fa-podcast" aria-hidden="true"></i>Podcast<span class="sr-only"> (opens in a new tab)</span></a></li>
-                    <li><a href="https://rossenreports.substack.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-newspaper" aria-hidden="true"></i>Substack<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.youtube.com/@RossenReports" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/jeffrossen/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#instagram"/></svg>Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.tiktok.com/@rossen.reports" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tiktok"/></svg>TikTok<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.facebook.com/rossenreports" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#facebook"/></svg>Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://x.com/jeffrossen" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x"/></svg>X<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://podcasts.apple.com/us/podcast/rossen-reports/id1861532501" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#podcast"/></svg>Podcast<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://rossenreports.substack.com/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#substack"/></svg>Substack<span class="sr-only"> (opens in a new tab)</span></a></li>
                 </ul>
     </div>
 </section>
 
 </main>
 
-<footer class="closer on-dark" data-flap>
+<section class="closer on-dark" data-flap aria-labelledby="closerTitle">
     <div class="wrap">
         <div class="closer-grid">
-            <h2 class="head-xl">Clip this.<br>Save all year.</h2>
+            <h2 class="head-xl" id="closerTitle">Clip this.<br>Save all year.</h2>
             <div>
                 <p class="yt-ctas">
-                    <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+                    <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
                 </p>
                 <p class="substack-note">Prefer email? <a href="https://rossenreports.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Get Jeff’s newsletter on Substack<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
         </div>
-        <div class="foot">
-            <img src="rossenlogo-trim.png" alt="Rossen Reports" width="70" height="42">
-            <nav aria-label="Footer">
-                <a href="/deals">Deals</a>
-                <a href="#latest">Watch</a>
-                <a href="#alerts">Scam Alerts</a>
-                <a href="#about">About</a>
-            </nav>
-            <small><span>© <span id="year">2026</span> Rossen Reports</span><a href="https://www.linkedin.com/in/jeffrossen/" target="_blank" rel="noopener noreferrer">Work with Jeff<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a><a href="/privacy">Privacy</a></small>
-            <p class="affil">Some links on this site are affiliate links: Rossen Reports may earn a commission when you buy, at no extra cost to you. As an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
-        </div>
     </div>
-</footer>
+</section>
+<!--INCLUDE:footer-->
 
 <nav class="bottom-nav on-dark" id="bottomNav" aria-label="Primary, mobile">
-    <a href="/deals" class="bnav-item"><i class="fas fa-tag" aria-hidden="true"></i><span>Deals</span></a>
-    <a href="#latest" class="bnav-item" data-section="latest"><i class="fab fa-youtube" aria-hidden="true"></i><span>Watch</span></a>
-    <a href="#alerts" class="bnav-item" data-section="alerts"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Alerts</span></a>
-    <a href="#about" class="bnav-item" data-section="about"><i class="fas fa-receipt" aria-hidden="true"></i><span>About</span></a>
+    <a href="/deals" class="bnav-item"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tag"/></svg><span>Deals</span></a>
+    <a href="#latest" class="bnav-item" data-section="latest"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg><span>Watch</span></a>
+    <a href="#alerts" class="bnav-item" data-section="alerts"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#alert"/></svg><span>Alerts</span></a>
+    <a href="#about" class="bnav-item" data-section="about"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#receipt"/></svg><span>About</span></a>
 </nav>
 
 <script>
@@ -785,7 +769,6 @@ function onReady(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
 }
-document.getElementById('year').textContent = new Date().getFullYear();
 
 // ── YOUR WEEK: mark today if it's an episode day ──
 (function () {
@@ -837,7 +820,7 @@ function setStatus(node, msg) {
                 return '<li><a href="' + url + '" target="_blank" rel="noopener noreferrer">' +
                     '<span class="circ-date"><time datetime="' + esc(p.published) + '">' + esc(stamp(p.published)) + '</time></span>' +
                     (b ? '<span><span class="burst">' + esc(b) + '</span>' + h + '</span>' : h) +
-                    '<span class="arrow" aria-hidden="true">→</span>' + NEW_TAB + '</a></li>';
+                    '<span class="arrow" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg></span>' + NEW_TAB + '</a></li>';
             }).join('');
         })
         .catch(function () { /* static picks stay */ });
@@ -854,7 +837,10 @@ function setStatus(node, msg) {
             list.innerHTML = deals.map(function (d) {
                 var url = safeUrl(d.href);
                 if (!url) return '';
-                return '<li><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(d.name) + NEW_TAB + '</a></li>';
+                // Store links are paid links: rel="sponsored" and a visible label.
+                var paid = /^https:\/\/([\w-]+\.)*(amazon\.com|amzn\.to|walmart\.com\/creator|dealseek\.com)\b/i.test(d.href || '');
+                return '<li><a href="' + url + '" target="_blank" rel="' + (paid ? 'sponsored noopener' : 'noopener noreferrer') + '">' + esc(d.name) + NEW_TAB + '</a>' +
+                    (paid ? ' <span class="paid">(paid link)</span>' : '') + '</li>';
             }).join('');
         })
         .catch(function () { /* static storefronts stay */ });
@@ -898,6 +884,7 @@ function setStatus(node, msg) {
 
     thumbBtn.addEventListener('click', function () {
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(latestId) + '?autoplay=1&rel=0';
+        iframe.title = title.textContent ? 'Video: ' + title.textContent : 'Rossen Reports video player';
         iframe.hidden = false;
         thumbBtn.hidden = true;
         iframe.focus();

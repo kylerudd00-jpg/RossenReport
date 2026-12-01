@@ -1,0 +1,107 @@
+/* Rossen Reports: shared styles for every page (tokens, base, header, footer, buttons, icons).
+   Page-specific styles stay inline in each page. Tokens are the Deals app style guide's. */
+:root {
+    --brand-blue: #0a58c1;
+    --brand-navy: #0b2c6b;
+    --brand-yellow: #ffd100;
+    --ink: #0a0f1a;
+    --subtext: #4a4f58;          /* on white 8.3:1, on the page gray 7.5:1 */
+    --page: #f2f2f5;
+    --card: #ffffff;
+    --chip: #e6e7ec;
+    --line: #00000014;
+    --sale-red: #c41e2a;
+    --blue-tint: #0a58c11a;      /* brand-blue at 10%: chips off, missing-photo tiles */
+    --on-band: #ffffffeb;        /* white text on the band, secondary */
+    --stripe: #ffffff12;         /* the band's diagonal line texture */
+    --card-edge: #0b2c6b12;      /* 0.5px navy border at 7% */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+    --space-xs: 4px;
+    --space-s: 8px;
+    --space-m: 12px;
+    --space-l: 16px;
+    --space-xl: 24px;
+    --space-xxl: 32px;
+    --gutter: clamp(16px, 4vw, 32px);
+    --radius-card: 16px;
+    --radius-inner: 10px;
+    --radius-pill: 999px;
+    --shadow-card: 0 1px 1px #0b2c6b0d, 0 6px 12px #0b2c6b12;
+    --shadow-sticker: 1px 3px 0 #0000002e;
+    --tap-min: 44px;
+    --button-height: 52px;
+    --band-cut: 16px;
+}
+
+/* ── base ── */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; }
+main:focus { outline: none; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: var(--brand-yellow); }
+.skip { position: absolute; left: var(--space-m); top: -60px; z-index: 200; background: var(--brand-navy); color: var(--card); padding: var(--space-m) var(--space-l); border-radius: var(--radius-inner); font-weight: 600; text-decoration: none; }
+.skip:focus { top: var(--space-m); }
+
+/* ── icons: one sprite, /assets/icons.svg ── */
+.ico { width: 1em; height: 1em; flex: none; fill: currentColor; vertical-align: -.125em; overflow: visible; }
+
+/* ── buttons: primary is yellow with navy text ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-s); min-height: var(--button-height); padding: 0 var(--space-xl); border: 0; border-radius: var(--radius-card); background: var(--brand-yellow); color: var(--brand-navy); font: 600 1.0625rem/1.3 var(--font-sans); text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(.95); }
+.btn .ico-yt { width: 1.35em; height: 1.35em; color: var(--sale-red); }
+.btn-2 { min-height: var(--tap-min); padding: 0 var(--space-l); background: #0b2c6b14; font-size: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .btn { transition: transform .12s ease-out, opacity .12s ease-out; }
+    .btn:active { transform: scale(.98); opacity: .85; }
+}
+
+/* ── header ── */
+.mast { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--line); }
+.mast .wrap { display: flex; align-items: center; gap: var(--space-xl); min-height: 64px; }
+.mast-logo { margin-right: auto; }
+.mast-logo img { display: block; height: 44px; width: auto; }
+.mast nav { display: flex; gap: var(--space-xl); }
+.mast nav a { font-weight: 600; font-size: 1rem; text-decoration: none; padding: var(--space-m) 0; }
+.mast nav a:hover, .mast nav a[aria-current] { color: var(--brand-blue); }
+.mast nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.mast .btn { min-height: var(--tap-min); padding: 0 var(--space-l); font-size: 1rem; }
+/* phones: the masthead keeps the logo and Subscribe; home has its bottom nav,
+   the other pages a Home button */
+@media (max-width: 640px) { .mast nav { display: none; } }
+@media (min-width: 641px) { .mast .btn-2 { display: none; } }
+.page-home .mast .btn-2 { display: none; }
+@media (max-width: 400px) {
+    .mast .wrap { gap: var(--space-m); }
+    .mast-logo img { height: 40px; }
+    .mast .btn { padding: 0 var(--space-m); }
+}
+@media (max-height: 500px) { .mast { position: static; } }
+@media print { .mast { position: static; } }
+
+/* ── footer ── */
+.site-foot { background: var(--brand-navy); color: var(--card); padding: var(--space-xl) 0 var(--space-xxl); }
+.site-foot .wrap { display: flex; flex-wrap: wrap; gap: var(--space-m) var(--space-xl); align-items: center; font-size: .9375rem; }
+.site-foot img { height: 40px; width: auto; display: block; }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-l); }
+.site-foot a { color: var(--card); text-decoration: none; display: inline-block; padding: var(--space-m) 0; }
+.site-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.site-foot nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.site-foot small { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-l); font-size: .875rem; color: var(--on-band); }
+.site-foot small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.site-foot small a:hover { color: var(--card); }
+.site-foot .affil { flex-basis: 100%; margin: 0; max-width: 80ch; font-size: .8125rem; line-height: 1.45; color: var(--on-band); }
+@media (max-width: 640px) { .site-foot small { margin-left: 0; } }
+
+/* ── affiliate disclosure beside the deal cards, and the card labels the server adds ── */
+.paid-note { margin: 0 0 var(--space-m); font-size: .875rem; line-height: 1.4; color: var(--subtext); }
+.paid { display: inline-block; font-size: .75rem; font-weight: 600; line-height: 1.3; color: var(--subtext); }   /* 8.3:1 on white */
+.asof { font-size: .75rem; font-weight: 400; line-height: 1.3; color: var(--subtext); font-variant-numeric: tabular-nums; }
+.deal-price .asof { flex-basis: 100%; }
+.deal-num .ico { width: .95em; height: .95em; margin-right: 2px; vertical-align: -.12em; }

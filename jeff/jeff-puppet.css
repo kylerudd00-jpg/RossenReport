@@ -1,6 +1,10 @@
 /* Cartoon Jeff (jeff-puppet.js). Every canvas is decoration: no pointer, no screen reader. */
 .jeff-stage { position: absolute; pointer-events: none; z-index: 3; }
 .jeff-zip { z-index: 4; }
+/* zip line: the cable runs along the top of the circular, and the strip under it is kept
+   clear for Jeff to hang in, so he never passes over a link or button */
+.jeff-zip-line { padding-top: 132px; }
+@media (max-width: 599px) { .jeff-zip-line { padding-top: 108px; } }
 
 /* receipt: on phones Jeff stands under the receipt, so give him room */
 @media (max-width: 860px) { .receipts.jeff-receipt-on .wrap { padding-bottom: 104px; } }

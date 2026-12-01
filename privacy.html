@@ -4,39 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy and Disclosures | Rossen Reports</title>
-    <meta name="description" content="How rossenreports.com handles your privacy, and how affiliate links on the site work.">
+    <meta name="description" content="How rossenreports.com handles your privacy, and how paid links on the site work.">
     <link rel="canonical" href="https://www.rossenreports.com/privacy">
-    <link rel="icon" type="image/png" sizes="32x32" href="/rossenlogo.png">
-    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-    <script defer src="/_vercel/insights/script.js"></script>
+<!--INCLUDE:head-->
 <style>
-/* Same tokens as /deals: gray page, white card, brand blue links. */
-:root { --brand-blue: #0a58c1; --brand-navy: #0b2c6b; --ink: #0a0f1a; --subtext: #4a4f58; --page: #f2f2f5; --card: #ffffff; --line: #00000014;
-        --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
-a { color: var(--brand-blue); text-underline-offset: 3px; }
-:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
-.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip { position: absolute; left: 12px; top: -60px; background: var(--brand-navy); color: var(--card); padding: 12px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
-.skip:focus { top: 12px; }
-.mast { background: var(--card); border-bottom: 1px solid var(--line); }
-.mast .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
-.mast img { display: block; height: 44px; width: auto; }
-.mast nav { margin-left: auto; display: flex; gap: 24px; }
-.mast nav a { color: var(--ink); font-weight: 600; text-decoration: none; padding: 12px 0; }
-.mast nav a:hover { color: var(--brand-blue); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-main { padding: 32px 0 64px; }
-article { background: var(--card); border-radius: 16px; padding: 32px 24px; box-shadow: 0 1px 1px #0b2c6b0d, 0 6px 12px #0b2c6b12; }
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
-.updated { margin: 0 0 24px; color: var(--subtext); font-size: .9375rem; }
-h2 { font-size: 1.25rem; line-height: 1.3; margin: 32px 0 8px; }
-p, ul { margin: 0 0 12px; }
-ul { padding-left: 1.25em; }
-li { margin-bottom: 6px; }
-footer { padding: 0 0 48px; color: var(--subtext); font-size: .9375rem; text-align: center; }
-@media (max-width: 600px) { .mast nav { display: none; } article { padding: 24px 16px; } h1 { font-size: 1.625rem; } }
+/* Privacy: one white card on the gray page. Shared styles are in /assets/site.css. */
+body { line-height: 1.6; }
+main a { color: var(--brand-blue); text-underline-offset: 3px; }
+main .wrap { max-width: 760px; }
+main { padding: var(--space-xxl) 0 64px; }
+article { background: var(--card); border-radius: var(--radius-card); padding: var(--space-xxl) var(--space-xl); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); }
+h1 { font-size: 2.125rem; line-height: 1.2; margin: 0 0 var(--space-s); }
+.updated { margin: 0 0 var(--space-xl); color: var(--subtext); font-size: .9375rem; }
+h2 { font-size: 1.25rem; line-height: 1.3; margin: var(--space-xxl) 0 var(--space-s); }
+p, ul { margin: 0 0 var(--space-m); }
+article ul { padding-left: 1.25em; }
+article li { margin-bottom: 6px; }
+@media (max-width: 600px) { article { padding: var(--space-xl) var(--space-l); } h1 { font-size: 1.75rem; } }
 /* Page-to-page slide: this page comes in from the right (the home page
    mirrors it). Browsers without view transitions just navigate as before. */
 @media (prefers-reduced-motion: no-preference) {
@@ -48,30 +32,20 @@ footer { padding: 0 0 48px; color: var(--subtext); font-size: .9375rem; text-ali
 }
 </style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast">
-    <div class="wrap">
-        <a href="/"><img src="/rossenlogo-trim.png" alt="Rossen Reports home" width="73" height="44"></a>
-        <nav aria-label="Primary">
-            <a href="/deals">Deals</a>
-            <a href="/#latest">Watch</a>
-            <a href="/#alerts">Scam Alerts</a>
-        </nav>
-    </div>
-</header>
+<body class="page-privacy">
+<!--INCLUDE:header-->
 
-<main id="main">
+<main id="main" tabindex="-1">
     <div class="wrap">
         <article>
             <h1>Privacy and disclosures</h1>
-            <p class="updated">Last updated November 25, 2026</p>
+            <p class="updated">Last updated December 1, 2026</p>
 
             <p>Rossen Reports (rossenreports.com) shares Jeff Rossen’s deals, videos and scam alerts. You can use the whole site without an account, and we don’t ask for your name, email or any other personal details.</p>
 
-            <h2>Affiliate links</h2>
-            <p>Many deal and store links on this site are affiliate links. When you buy something through one, Rossen Reports may earn a commission from the store, at no extra cost to you. <strong>As an Amazon Associate, Rossen Reports earns from qualifying purchases.</strong> We also earn from purchases made through our Walmart creator links.</p>
-            <p>Prices and availability come from the stores and can change at any time, especially during sales. The price you see at the store when you check out is the one that applies.</p>
+            <h2>Paid links</h2>
+            <p>Many deal and store links on this site are paid (affiliate) links, and they’re marked “paid link”. When you buy something through one, Rossen Reports may earn a commission from the store, at no extra cost to you. <strong>As an Amazon Associate, Rossen Reports earns from qualifying purchases.</strong> We also earn from purchases made through our Walmart creator links.</p>
+            <p>Product prices and availability are accurate as of the date and time shown next to them and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of the product.</p>
 
             <h2>What we collect</h2>
             <ul>
@@ -84,7 +58,7 @@ footer { padding: 0 0 48px; color: var(--subtext); font-size: .9375rem; text-ali
             <h2>Other companies’ services</h2>
             <ul>
                 <li><strong>YouTube.</strong> Videos play in YouTube’s privacy-enhanced player, which doesn’t set YouTube cookies until you press play. Once a video plays, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy<span class="sr-only"> (opens in a new tab)</span></a> applies.</li>
-                <li><strong>Product photos</strong> load from Amazon and Walmart, and <strong>fonts and icons</strong> load from Google Fonts and cdnjs. Your browser connects to those services to show them.</li>
+                <li><strong>Product photos</strong> load from Amazon, and <strong>fonts</strong> load from Google Fonts. Your browser connects to those services to show them.</li>
                 <li><strong>Stores and other sites.</strong> Links take you to sites we don’t control, such as Amazon, Walmart, YouTube and government agencies. Their own privacy policies apply there.</li>
             </ul>
 
@@ -99,6 +73,6 @@ footer { padding: 0 0 48px; color: var(--subtext); font-size: .9375rem; text-ali
         </article>
     </div>
 </main>
-<footer><div class="wrap">© 2026 Rossen Reports · <a href="/deals">Deals</a> · <a href="/">Home</a></div></footer>
+<!--INCLUDE:footer-->
 </body>
 </html>
