@@ -368,8 +368,9 @@
       // the ride: left to right, a short turnaround past the right edge, then back right to left, coasting
       // to a stop near the left edge, where he stays parked (and grabbable) for the rest of the visit.
       // Parked, he goes still and nothing runs in the background until someone grabs him.
-      // the whole ride, there and back plus settling, stays under 5 seconds (WCAG 2.2.2)
-      var LEG = W < 600 ? 1.7 : 1.9, TURN = .3, M = W < 600 ? 80 : 110, END = 2 * LEG + TURN, SETTLE = .6;
+      // about 8 seconds there and back: the owner found the earlier 4.7 second ride too fast. That is
+      // over WCAG 2.2.2's 5 second limit for motion with no pause control (owner's call, Dec 1).
+      var LEG = W < 600 ? 3.1 : 3.6, TURN = .3, M = W < 600 ? 80 : 110, END = 2 * LEG + TURN, SETTLE = .6;
       var X0 = -M, X1 = W + M, PARK = W < 600 ? 76 : 120,   // parked well inside the band, never half off the edge
       armR = -2.5, CORE = Toss.CORE;
       var rideT = 0, settle = 0, phi = 0, dphi = 0, xPrev = null, vPrev = 0, last = null, running = true, away = false;
