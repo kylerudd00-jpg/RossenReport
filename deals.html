@@ -40,22 +40,26 @@ ul { padding: 0; list-style: none; }
 .search input::-webkit-search-cancel-button { display: none; }
 .search button { position: absolute; right: 0; top: 0; width: var(--tap-min); height: var(--tap-min); display: grid; place-items: center; border: 0; background: none; border-radius: var(--radius-pill); color: var(--ink); cursor: pointer; }
 .search button .ico { width: 18px; height: 18px; }
-.controls { position: relative; display: flex; align-items: center; gap: var(--space-s); }
+.controls { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
 .controls > * { flex: none; }
 .ctl select, .toggle { min-height: var(--tap-min); border: 1px solid var(--subtext); border-radius: var(--radius-pill); background-color: var(--card); color: var(--ink); font: 600 .9375rem var(--font-sans); cursor: pointer; }
-.ctl select { max-width: 170px; padding: 0 var(--space-s) 0 var(--space-m); }
+.ctl select { max-width: 190px; padding: 0 var(--space-m); }
 .ctl select.is-set { border-color: var(--brand-blue); background-color: #e7eef9; color: #0a4fae; }   /* 6.3:1 */
 .toggle { display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--space-m); }
 .toggle span { font-weight: 400; font-variant-numeric: tabular-nums; }
 .toggle[aria-pressed="true"] { border-color: var(--brand-blue); background: var(--brand-blue); color: var(--card); }
 .ctl-sort { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; color: var(--subtext); }
 @media (max-width: 1180px) { .ctl-sort .sort-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
-/* tablets and phones: search on its own row, then every control in one row that scrolls sideways */
+/* tablets: search on its own row, controls wrap beneath it */
 @media (max-width: 860px) {
     .finder { padding: 8px 0; }
     .finder-row { gap: 6px; }
     .search { flex-basis: 100%; }
-    .controls { flex: 1 1 100%; overflow-x: auto; scrollbar-width: thin; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 2px; }
+    .controls { flex: 1 1 100%; }
+}
+/* phones: every control in one row that scrolls sideways, so the bar stays short */
+@media (max-width: 520px) {
+    .controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 2px; }
 }
 
 /* the disclosure beside the cards, then the grid */
@@ -74,9 +78,10 @@ ul { padding: 0; list-style: none; }
 .save b { font-size: .9375rem; font-weight: 800; }
 .deal-name { margin-top: var(--space-s); font-weight: 600; font-size: .9375rem; line-height: 1.3; min-height: 2.6em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 /* every slot keeps its height whatever the card holds, so names, prices and buttons line up across a row */
-.deal-price { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-s); min-width: 0; margin-top: 6px; font-variant-numeric: tabular-nums; }
-.deal-price > * { flex: none; }
-.deal-price .was { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* price and discount on one line, the old price always on its own line beneath:
+   squeezed beside them it was cut to "$2..." on narrower cards */
+.deal-price { display: grid; grid-template-columns: auto auto 1fr; justify-items: start; align-items: center; gap: 2px var(--space-s); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.deal-price .was, .deal-price .asof { grid-column: 1 / -1; }
 .deal-price .now { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
 .deal-price .off { padding: 2px 7px; border-radius: var(--radius-pill); background: var(--sale-red); color: var(--card); font-size: .8125rem; font-weight: 700; }   /* 5.9:1 */
 .deal-price .was { position: relative; font-size: .8125rem; color: var(--subtext); }
@@ -128,8 +133,6 @@ ul { padding: 0; list-style: none; }
     .deal a { padding: var(--space-s); }
     .deal-price .now { font-size: 1.125rem; }
     /* narrow cards: the was-price takes its own line, the same in every card */
-    .deal-price { display: grid; grid-template-columns: auto auto 1fr; justify-items: start; }
-    .deal-price .was { grid-column: 1 / -1; overflow: visible; }
     .save { width: 46px; height: 46px; }
     .save b { font-size: .8125rem; }
     .fav { top: 8px; right: 8px; }
