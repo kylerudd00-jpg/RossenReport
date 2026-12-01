@@ -4,25 +4,24 @@
  * head, torso, two arms, two legs, each turning on its own pivot; see art/jeff.json). Every pose is drawn
  * live on a canvas, so the art stays crisp at any size and the whole thing weighs ~55 KB.
  *
- * Three gags, each one explains or confirms something (the site's motion rule). (The zip line ride
- * went with the newsletter list it rode above, Dec 1.)
- *   2. RECEIPT   - after the receipt prints, Jeff pops up with a giant pencil and circles "25+". He stays.
- *   3. CLIP THIS - Jeff walks a dashed coupon line along the top of the footer and cuts it. He stays.
- *   4. YOU'RE IN - when a signup succeeds, Jeff pops up next to the confirmation with a thumbs up.
+ * Three gags, each one explains or confirms something (the site's motion rule):
+ *   1. ZIP LINE  - Jeff rides a cable through a strip lower down the page, once, when it scrolls into view.
+ *   2. RECEIPT   - when the About section comes into view, Jeff pops up with a giant pencil and circles "25+". He stays.
+ *   3. YOU'RE IN - when a signup succeeds, Jeff pops up next to the confirmation with a thumbs up.
  *
  * Motion only runs when <html> has the site's `motion` class (prefers-reduced-motion: no-preference).
- * Without it, the gags are drawn in their final, still state.
+ * Without it, gags 2 and 3 are drawn in their final, still state and the zip line is skipped.
  * Every canvas is aria-hidden and ignores the pointer; nothing on the page depends on this script.
  * Every automatic animation finishes within 5 seconds (WCAG 2.2.2), and none passes over a link or control.
  *
  * Usage: <script defer src="jeff/jeff-puppet.js" data-art="jeff/"></script>  plus jeff/jeff-puppet.css
- * Turn a gag off: data-gags="receipt,cut,thumb" (list only the ones you want).
+ * Turn a gag off: data-gags="zip,receipt,thumb" (list only the ones you want).
  */
 (function () {
   'use strict';
   var script = document.currentScript;
   var ART = (script && script.getAttribute('data-art')) || 'jeff/';
-  var GAGS = ((script && script.getAttribute('data-gags')) || 'receipt,cut,thumb').split(/[\s,]+/);
+  var GAGS = ((script && script.getAttribute('data-gags')) || 'zip,receipt,thumb').split(/[\s,]+/);
   var MOTION = document.documentElement.classList.contains('motion');
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   var TAU = Math.PI * 2;
@@ -343,6 +342,114 @@
   })();
   var rT; window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(function () { resizers.forEach(function (f) { f(); }); }, 120); });
 
+  // ================= 1. ZIP LINE, further down the page (and he can be grabbed) =================
+  // Owner, Nov 23: visitors can grab Jeff off the line mid-ride and toss him around the whole screen,
+  // ragdoll style, with no damage. When he comes to rest he stands up, dusts himself off and hops back
+  // on the trolley, and the ride carries on. Only Jeff himself catches the pointer.
+  // Owner, Dec 1: "come out later". The cable runs through a strip laid over the top padding of the
+  // episodes band, well below the first screen (.jeff-zip-strip in index.html; the padding is only
+  // made room for when motion is on, so nothing shifts when he appears). He hangs inside that strip, so he never
+  // passes over a heading, card, link or button. The ride starts once, a beat after the strip is well
+  // into view, and runs under 5 seconds.
+  function gagZip() {
+    var host = document.querySelector('.jeff-zip-strip');
+    if (!host || !MOTION) return;
+    var CABLE = 28;   // the cable's height in the strip (below the band's slanted top edge): room above it for the trolley wheel and his swing
+    var st = new Stage(host, function (h) { return { left: 0, top: 0, width: h.clientWidth, height: h.clientHeight }; }, 'jeff-zip');
+    var sk = new Sticker(430), done = false;
+    resizers.push(function () { st.resize(); if (done) st.clear(); });
+    whenVisible(host, '0px 0px -30% 0px', function () {
+      setTimeout(function () { load().then(run); }, 1000);
+    });
+
+    function run() {
+      // drawn small enough that his feet stay inside the strip (he hangs about 380 * s below the strap)
+      var s = Math.min(st.w < 600 ? .19 : .23, (st.h - CABLE - 8) / 380), W = st.w, strap = 70 * s;
+      // the ride: left to right, a short turnaround past the right edge, then back right to left, coasting
+      // to a stop near the left edge, where he stays parked (and grabbable) for the rest of the visit.
+      // Parked, he goes still and nothing runs in the background until someone grabs him.
+      // the whole ride, there and back plus settling, stays under 5 seconds (WCAG 2.2.2)
+      var LEG = W < 600 ? 1.7 : 1.9, TURN = .3, M = W < 600 ? 80 : 110, END = 2 * LEG + TURN, SETTLE = .6;
+      var X0 = -M, X1 = W + M, PARK = W < 600 ? 76 : 120,   // parked well inside the band, never half off the edge
+      armR = -2.5, CORE = Toss.CORE;
+      var rideT = 0, settle = 0, phi = 0, dphi = 0, xPrev = null, vPrev = 0, last = null, running = true, away = false;
+      function along(u) { return .88 * u + .12 * easeInOut(u); }
+      function coast(u) { return 1 - Math.pow(1 - u, 2.2); }   // decelerates into the parking spot
+      function rideX(t) {
+        if (t < LEG) return [X0 + (X1 - X0) * along(t / LEG), 1];
+        if (t < LEG + TURN) return [X1, -1];
+        return [X1 - (X1 - PARK) * coast(Math.min(1, (t - LEG - TURN) / LEG)), -1];
+      }
+      function rideOpts(x, dir, ph, t) {
+        var cable = CABLE, hand = [x - Math.sin(ph) * strap, cable + 6 + Math.cos(ph) * strap], kick = Math.sin(t * 9);
+        return { cable: cable, hand: hand, o: { s: s, at: hand, anchor: handAt(armR), rot: dir * -.32 + ph, flip: dir < 0,
+          pose: { armR: armR, armL: 1.55 + .28 * Math.sin(t * 10), legL: .45 + .3 * kick, legR: .25 - .3 * kick, head: -.06 + .05 * Math.sin(t * 5) } } };
+      }
+      function trolley(c, x, cable, dir, v, hand) {
+        if (hand) {   // speed lines trail behind him (only while moving), then the strap down to his fist
+          var sp = Math.abs(v);
+          if (sp > 20) { c.save(); c.strokeStyle = 'rgba(22,24,29,.28)'; c.lineCap = 'round'; c.lineWidth = 2;
+            [[26, 70], [52, 48], [78, 60]].forEach(function (q, i) { var y = hand[1] + q[0] * s * 2.2, x0 = hand[0] - dir * (70 * s * 2 + i * 6), l = q[1] * Math.min(1, sp / 500); c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 - dir * l, y); c.stroke(); });
+            c.restore(); }
+          c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, cable + 4); c.lineTo(hand[0], hand[1]); c.stroke();
+        } else {      // empty strap, swinging a little
+          c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, cable + 4); c.lineTo(x + Math.sin(performance.now() / 300) * 4, cable + 4 + strap * .6); c.stroke();
+        }
+        c.lineWidth = 3; c.beginPath(); c.moveTo(x, cable - 6); c.lineTo(x, cable + 5); c.stroke();
+        c.fillStyle = INK; c.beginPath(); c.arc(x, cable - 6, 7, 0, TAU); c.fill();
+        c.strokeStyle = YEL; c.lineWidth = 1.6; var spin = x / 7;
+        for (var i = 0; i < 3; i++) { var a = spin + i * TAU / 3; c.beginPath(); c.moveTo(x, cable - 6); c.lineTo(x + Math.cos(a) * 5, cable - 6 + Math.sin(a) * 5); c.stroke(); }
+      }
+      function wake() { if (!running) { running = true; tPrev = null; requestAnimationFrame(frame); } }
+      function wire(c, cable) {   // the double rule he rides on, edge to edge
+        c.save(); c.strokeStyle = 'rgba(10,15,26,.35)'; c.lineWidth = 1;
+        [-1.5, 1.5].forEach(function (d) { c.beginPath(); c.moveTo(0, cable + d); c.lineTo(W, cable + d); c.stroke(); });
+        c.restore();
+      }
+
+      var handle = Toss.register({
+        home: function () {
+          if (!last) return null;
+          // while he's away, home is the strap at rest; while riding, wherever he is right now
+          var o = away ? rideOpts(last.x, last.dir, 0, rideT >= END ? END : rideT).o : last.o, c = st.toView(toStage(o, CORE));
+          return { x: c[0], y: c[1], s: s * c[2], a: o.rot, flip: o.flip, pose: o.pose, vx: away ? 0 : last.v * c[2] };
+        },
+        away: function (isAway) { away = isAway; if (!isAway) { phi = 0; dphi = 0; xPrev = null; vPrev = 0; } wake(); }
+      });
+      resizers.push(wake);
+
+      var tPrev = null;
+      function frame(now) {
+        var dt = tPrev === null ? 0 : Math.min(.05, (now - tPrev) / 1000); tPrev = now;
+        st.clear(); var c = st.ctx;
+        if (away) {   // the empty trolley waits on the line where he left it
+          var cb = CABLE; wire(c, cb);
+          trolley(c, last.x, cb, last.dir, 0, null);
+          requestAnimationFrame(frame); return;
+        }
+        var parked = rideT >= END;
+        if (!parked) rideT = Math.min(END, rideT + dt); else settle += dt;
+        var rx = rideX(rideT), x = rx[0], dir = rx[1];
+        var v = (xPrev === null || !dt) ? 0 : (x - xPrev) / dt; xPrev = x;
+        var acc = dt ? (v - vPrev) / dt : 0; vPrev = v;
+        // parked, the swing is damped hard so it dies away within SETTLE seconds
+        var w0 = 3.4, zeta = parked ? .9 : .18; dphi += (-w0 * w0 * phi - 2 * zeta * w0 * dphi + acc / 520) * dt; phi += dphi * dt; phi = clamp(phi, -.6, .6);
+        if (parked && settle >= SETTLE) { phi = 0; dphi = 0; }
+        var R0 = rideOpts(x, dir, phi, parked ? END : rideT);   // parked: legs and mic stop wiggling
+        wire(c, R0.cable);
+        trolley(c, x, R0.cable, dir, v, R0.hand);
+        sk.draw(c, R0.o);
+        var bd = rot([1, 0], phi); c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(R0.hand[0] - bd[0] * 9, R0.hand[1] - bd[1] * 9); c.lineTo(R0.hand[0] + bd[0] * 9, R0.hand[1] + bd[1] * 9); c.stroke();
+        last = { o: R0.o, x: x, dir: dir, v: v };
+        handle.place();
+        // parked and the swing has died away: draw nothing more until he is grabbed
+        if (parked && Math.abs(phi) < .003 && Math.abs(dphi) < .003) { running = false; return; }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+  }
+
   // ================= 2. RECEIPT: Jeff circles the total with a giant pencil =================
   function gagReceipt() {
     var host = document.querySelector('.receipts'), tape = host && host.querySelector('.tape'), tot = tape && tape.querySelector('.tot');
@@ -400,12 +507,9 @@
       });
     }
     if (!MOTION) { load().then(still); return; }
-    // start when the receipt has printed (the site arms .tape and adds .in; its print takes ~1.65 s)
-    function armed() { return !tape.classList.contains('armed') || tape.classList.contains('in'); }
-    whenVisible(tape, '0px 0px -15% 0px', function () {
-      load().then(function () {
-        (function wait() { if (!armed()) return setTimeout(wait, 120); setTimeout(run, tape.classList.contains('in') ? 1750 : 300); })();
-      });
+    // the receipt is always there in full (owner, Dec 1); Jeff starts a beat after the section is in view
+    whenVisible(host, '0px 0px -25% 0px', function () {
+      load().then(function () { setTimeout(run, 400); });
     });
     function run() {
       state = 'run';
@@ -436,70 +540,7 @@
     function lerp2(a, b, u) { return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)]; }
   }
 
-  // ================= 3. CLIP THIS: Jeff cuts the coupon line =================
-  function gagCut() {
-    var host = document.querySelector('.closer'); if (!host) return;
-    // room under the cut line for his legs: holding the scissors level raises his hand to shoulder height,
-    // so his feet hang ~58px (desktop) below the line. 36px clipped them at the canvas edge.
-    var CUT_BELOW = 76;
-    var strip = document.createElement('div'); strip.className = 'jeff-cut'; strip.setAttribute('aria-hidden', 'true');
-    host.insertBefore(strip, host.firstChild); host.classList.add('jeff-cut-on');
-    var st = new Stage(strip, function (h) { return { left: 0, top: 0, width: h.clientWidth, height: h.clientHeight }; }, 'jeff-cutline');
-    var sk = new Sticker(540), state = null;
-    function geom() {
-      st.resize();
-      var wrap = host.querySelector('.wrap'), pad = wrap ? parseFloat(getComputedStyle(wrap).paddingLeft) + Math.max(0, (st.w - wrap.clientWidth) / 2) : 24;
-      // edge to edge (owner, Nov 23): the cut runs the full width of the screen; Jeff finishes at the right edge
-      return { s: st.w < 600 ? .26 : .36, x0: 0, x1: st.w - Math.min(24, pad), y: st.h - CUT_BELOW };
-    }
-    function line(c, G, cutTo) {
-      c.save(); c.lineWidth = 2;
-      if (cutTo > G.x0) {   // the cut: a clean dark slit with a paper-light edge under it
-        c.strokeStyle = '#020b20'; c.beginPath(); c.moveTo(G.x0, G.y); c.lineTo(Math.min(cutTo, G.x1), G.y); c.stroke();
-        c.strokeStyle = 'rgba(244,239,227,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(G.x0, G.y + 2); c.lineTo(Math.min(cutTo, G.x1), G.y + 2); c.stroke();
-      }
-      if (cutTo < G.x1) { c.strokeStyle = 'rgba(244,239,227,.6)'; c.lineWidth = 2; c.setLineDash([9, 7]); c.beginPath(); c.moveTo(Math.max(cutTo, G.x0), G.y); c.lineTo(G.x1, G.y); c.stroke(); }
-      c.restore();
-    }
-    function pose(G, X, t, walking, open) {
-      var step = walking ? Math.sin(t * TAU * 1.7) : 0, dir = norm([1, .1]), a = armToward(dir), h = handAt(a);
-      var o = { s: G.s, at: [X, G.y], anchor: [h[0] + dir[0] * 154, h[1] + dir[1] * 154], pose: { armR: a, armL: walking ? -.12 * step : 0, legL: .38 * step, legR: -.38 * step, head: .04 * step, bob: Math.abs(step) * 5 } };
-      o.prop = function (c) { scissors(c, h, dir, open); };
-      return o;   // anchored at the blade tips, which ride the line
-    }
-    // With the page's cut-off flap (data-flap on .closer), the flap's edge is the cut, so don't draw the line.
-    var Gd = null, gone = false;
-    function still() { var G = geom(); Gd = G; st.clear(); if (!host.hasAttribute('data-flap')) line(st.ctx, G, G.x1); if (!gone) sk.draw(st.ctx, pose(G, G.x1, 0, false, .15)); }
-    function tossable() {
-      Toss.register({
-        home: function () { if (!Gd) return null; var o = pose(Gd, Gd.x1, 0, false, .15), c = st.toView(toStage(o, Toss.CORE)); return { x: c[0], y: c[1], s: o.s * c[2], a: o.rot || 0, flip: o.flip, pose: o.pose }; },
-        away: function (a) { gone = a; still(); }   // the cut stays cut while he's away
-      });
-    }
-    resizers.push(function () { if (state === 'done') still(); else if (state === null) { var G = geom(); st.clear(); line(st.ctx, G, G.x0); } });
-    // hook for the 'cut-off flap' upgrade (README): fires once the coupon line is fully cut
-    // lineY is read from the current stage size, not geom(): geom() resizes the canvas, which wiped the
-    // finished cut and Jeff the moment this fired.
-    function cutDone(isStill) { host.classList.add('jeff-cut-done'); host.dispatchEvent(new CustomEvent('jeff:cut', { bubbles: true, detail: { still: isStill, lineY: st.h - CUT_BELOW, strip: strip } })); }
-    if (!MOTION) { load().then(function () { still(); cutDone(true); }); return; }
-    var G0 = geom(); st.clear(); line(st.ctx, G0, G0.x0);
-    whenVisible(strip, '0px 0px -18% 0px', function () { load().then(run); });
-    function run() {
-      state = 'run';
-      // walks at his own pace, but faster on wide screens so the whole cut stays under 5 seconds (WCAG 2.2.2)
-      var G = geom(), speed = Math.max(G.s * 900, (G.x1 - G.x0 + 120) / 4.2), T = (G.x1 - G.x0 + 120) / speed;
-      play(function (t) {
-        G = geom();
-        var X = lerp(G.x0 - 120, G.x1, Math.min(1, t / T)), walking = t < T, snip = .5 + .5 * Math.cos(t * TAU * 3.4);
-        if (!walking) snip = 1 - seg(t, T, T + .25) * .85;
-        st.clear(); line(st.ctx, G, X);
-        sk.draw(st.ctx, pose(G, X, t, walking, walking ? snip : snip));
-        if (t > T + .3) { state = 'done'; still(); cutDone(false); tossable(); return false; }
-      });
-    }
-  }
-
-  // ================= 4. YOU'RE IN: a thumbs up next to every signup confirmation =================
+  // ================= 3. YOU'RE IN: a thumbs up next to every signup confirmation =================
   function gagThumb() {
     var dones = document.querySelectorAll('.signup-done'); if (!dones.length) return;
     function pop(el) {
@@ -535,8 +576,8 @@
   function init() {
     if (!window.CanvasRenderingContext2D || !window.fetch) return;
     var on = function (k) { return GAGS.indexOf(k) >= 0; };
+    try { if (on('zip')) gagZip(); } catch (e) { console.warn('jeff zip', e); }
     try { if (on('receipt')) gagReceipt(); } catch (e) { console.warn('jeff receipt', e); }
-    try { if (on('cut')) gagCut(); } catch (e) { console.warn('jeff cut', e); }
     try { if (on('thumb')) gagThumb(); } catch (e) { console.warn('jeff thumb', e); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

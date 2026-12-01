@@ -57,7 +57,7 @@ const DEFAULT_CONTENT = {
     socialLinks: {
         featured: {
             name: 'YouTube', handle: '@RossenReports',
-            desc: 'New episodes every Wednesday & Friday — subscribe for alerts',
+            desc: 'New episodes Monday, Wednesday, Thursday and Friday. Subscribe for alerts.',
             url: 'https://www.youtube.com/@RossenReports',
         },
         links: [
@@ -225,9 +225,13 @@ function reorderSections(html, order) {
 // partials/name.html, so the header and footer exist once.
 const PARTIALS = path.join(__dirname, 'partials');
 const partialFiles = () => (fs.existsSync(PARTIALS) ? fs.readdirSync(PARTIALS).map(f => path.join(PARTIALS, f)) : []);
+// Styles and scripts get a ?v= that changes with every deploy, so a browser
+// can never pair a new page with a stylesheet it saved earlier.
+const ASSET_VER = (process.env.VERCEL_GIT_COMMIT_SHA || Date.now().toString(36)).slice(-8);
 function readPage(file) {
     return fs.readFileSync(file, 'utf8').replace(/<!--INCLUDE:([\w-]+)-->/g,
-        (m, name) => fs.readFileSync(path.join(PARTIALS, name + '.html'), 'utf8'));
+        (m, name) => fs.readFileSync(path.join(PARTIALS, name + '.html'), 'utf8'))
+        .replace(/((?:href|src)="\/?(?:assets|jeff)\/[\w.-]+\.(?:css|js))"/g, '$1?v=' + ASSET_VER + '"');
 }
 
 // ── /deals: today's Amazon deals ──
@@ -243,25 +247,24 @@ const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, m
 const NOPIC = '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .53.21 1.04.59 1.41l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82ZM6.5 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>';
 const icon = id => `<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${id}"/></svg>`;
 const NEW_TAB = '<span class="sr-only"> (opens in a new tab)</span>';
-const PAID = '<span class="paid">paid link</span>';
 
 // No fresh list (no credentials yet, API down, or the copy is over 24 hours
 // old): no prices and no product photos, just a way to Jeff's Amazon picks.
 function renderNoDeals(opts) {
     const shop = (text, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${amazonDeals.STOREFRONT}" target="_blank" rel="sponsored noopener">${text}${NEW_TAB}</a>`;
     if (opts && opts.topOnly) {
-        return { total: '', cards: `            <li class="deal deal-fallback">${shop(`<span class="deal-name">Shop Jeff’s picks on Amazon</span><span class="deal-store">Amazon storefront</span>${PAID}`)}</li>` };
+        return { total: '', cards: `            <li class="deal deal-fallback">${shop(`<span class="deal-name">Shop Jeff’s picks on Amazon</span><span class="deal-store">Amazon storefront</span>`)}</li>` };
     }
     const section = `        <section class="cat deals-fallback" id="shop-amazon" aria-labelledby="shop-amazon-h">
             <div class="cat-head"><h2 id="shop-amazon-h">Today’s deals are on the way</h2></div>
             <p>We’re refreshing today’s list. In the meantime, browse Jeff’s picks on Amazon.</p>
             <ul class="fallback-cats">
-${amazonDeals.CATEGORIES.map(c => `                <li>${shop(escHtml(c.name))} ${PAID}</li>`).join('\n')}
+${amazonDeals.CATEGORIES.map(c => `                <li>${shop(escHtml(c.name))}</li>`).join('\n')}
             </ul>
         </section>`;
     return fillDealsPage({
-        CHIPS: '', DEALS: section, FEATURED: '', DEAL_COUNT: '', PICK_COUNT: '0', AMAZON_COUNT: '0',
-        PRICES_AT: '', VERIFIED: '', UPDATED_ISO: '', UPDATED: 'recently', BODY_CLASS: 'no-deals',
+        CAT_OPTIONS: '', DEALS: section, DEAL_COUNT: '', PICK_COUNT: '0',
+        PRICES_AT: '', ASOF: '', VERIFIED: '', UPDATED_ISO: '', UPDATED: 'recently', BODY_CLASS: 'no-deals',
     });
 }
 function fillDealsPage(values) {
@@ -276,50 +279,54 @@ function renderDealsPage(doc, opts) {
     const cats = doc.categories
         .map(c => ({ name: c.name, id: 'cat-' + slug(c.name), deals: (c.deals || []).filter(d => amazonDeals.AMAZON_URL.test(d.url)) }))
         .filter(c => c.deals.length);
-    // data-num is a stable index in ranked order (filters and sort use it as a tie-break).
+    // One continuous grid, best first (owner, Dec 1): by the list's site-wide rank (1 = best),
+    // across all categories. A saved list from before ranks existed falls back to the categories
+    // taking turns (each one's best deal, then each one's second best...). data-num is the position
+    // in that order; sorts and filters use it as the tie-break. Category is a filter, not a section.
     const all = [];
-    cats.forEach(c => c.deals.forEach(d => all.push({ d, id: c.id, num: all.length + 1 })));
+    const ranked = cats.every(c => c.deals.every(d => Number.isFinite(Number(d.rank)) && d.rank !== null && d.rank !== ''));
+    if (ranked) {
+        cats.forEach(c => c.deals.forEach(d => all.push({ d, id: c.id })));
+        all.sort((a, b) => Number(a.d.rank) - Number(b.d.rank));
+    } else {
+        for (let r = 0; r < Math.max(0, ...cats.map(c => c.deals.length)); r++) {
+            cats.forEach(c => { if (c.deals[r]) all.push({ d: c.deals[r], id: c.id }); });
+        }
+    }
+    all.forEach((x, n) => { x.num = n + 1; });
     const total = all.length;
-    const chips = ['<button type="button" data-cat="all" aria-pressed="true">All <span>' + total + '</span></button>']
-        .concat(cats.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="false">${escHtml(c.name)} <span>${c.deals.length}</span></button>`))
-        .join('');
+    const catOptions = cats.map(c => `<option value="${c.id}">${escHtml(c.name)} (${c.deals.length})</option>`).join('');
     const pic = (d, eager) => (d.image && amazonDeals.AMAZON_IMG.test(d.image.url)
         ? `<img src="${escHtml(d.image.url)}" alt="" width="${Number(d.image.width) || 500}" height="${Number(d.image.height) || 500}"${eager ? '' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`
         : `<span class="nopic">${NOPIC}</span>`);
     const saved = d => Math.round(d.saved);
     // SAVE sticker (style guide): whole dollars, only when the saving is real money.
     const sticker = d => saved(d) >= 5 ? `<span class="save" aria-hidden="true"><span>Save<br><b>$${saved(d).toLocaleString('en-US')}</b></span></span>` : '';
-    // Amazon requires the time the price was checked right beside it.
+    // One link per card. Read in order: name, price, was, saving, badges, store, new tab, then the
+    // time the price was checked (Amazon requires it beside the price). The paid-link disclosure
+    // sits under the grid and in the footer (owner, Dec 1); every link keeps rel="sponsored".
+    const tags = d => (d.top ? `<span class="pick">${icon('star')}Top pick</span>` : '') + (d.badge ? `<span class="badge">${escHtml(d.badge)}</span>` : '');
     const card = (x, cls, eager) => { const d = x.d; return `            <li class="deal${cls || ''}" data-num="${x.num}" data-asin="${escHtml(d.asin)}" data-price="${Number(d.price)}" data-off="${Number(d.off)}" data-saved="${saved(d)}" data-store="Amazon"${d.top ? ' data-top="1"' : ''} data-cat="${x.id}"><a href="${escHtml(d.url)}" target="_blank" rel="sponsored noopener">
                 <span class="deal-pic">${pic(d, eager)}${sticker(d)}</span>
-                <span class="deal-num">${d.top ? `<span class="pick">${icon('star')}Top pick</span>` : ''}${d.badge ? `<span class="badge">${escHtml(d.badge)}</span>` : ''}</span>
                 <span class="deal-name">${escHtml(d.name)}</span>
-                <span class="deal-price"><span class="now">${money(d.price)}</span><span class="was"><span class="sr-only">${escHtml(d.wasLabel || 'was')} </span>${money(d.was)}</span><span class="off">-${Number(d.off)}%</span></span><span class="asof">as of ${asOf}</span><span class="sr-only">, you save ${money(d.saved)}</span>
+                <span class="deal-price"><span class="now">${money(d.price)}</span><span class="off">-${Number(d.off)}%</span><span class="was"><span class="sr-only">${escHtml(d.wasLabel || 'was')} </span>${money(d.was)}</span></span><span class="sr-only">, you save ${money(d.saved)}</span>
+                <span class="deal-tags">${tags(d)}</span>
                 <span class="deal-store">Buy at Amazon${NEW_TAB}</span>
-                ${PAID}
+                <span class="deal-meta"><span class="asof">as of ${asOf}</span></span>
             </a></li>`; };
-    const sections = cats.map(c => `        <section class="cat" id="${c.id}" data-name="${escHtml(c.name)}" aria-labelledby="${c.id}-h">
-            <div class="cat-head"><h2 id="${c.id}-h">${escHtml(c.name)}</h2><span class="cat-count">${c.deals.length} deals</span></div>
-            <ul class="list">
-${all.filter(x => x.id === c.id).map(x => card(x)).join('\n')}
-            </ul>
-        </section>`).join('\n');
-    // Biggest savings: the five deepest discounts, shown big before the grid.
-    const top = all.slice().sort((a, b) => b.d.off - a.d.off || a.num - b.num).slice(0, 5);
-    const featured = `        <section class="featured" id="biggest" aria-labelledby="biggest-h">
-            <div class="cat-head"><h2 id="biggest-h">Biggest savings</h2><span class="cat-count">Up to ${Number(top[0].d.off)}% off</span></div>
-            <ul class="list feat-list">
-${top.map(x => card(x, ' feat', true)).join('\n')}
-            </ul>
-        </section>`;
-    // The home page shows the same top cards, linking through to /deals.
+    const grid = `        <h2 class="sr-only" id="grid-h">Deals</h2>
+        <ul class="list" id="grid" aria-labelledby="grid-h">
+${all.map((x, n) => card(x, '', n < 10)).join('\n')}
+        </ul>`;
+    // The home page rack: the five best deals by that same order, linking through to /deals.
+    const top = all.slice(0, 5);
     if (opts && opts.topOnly) return { cards: top.map(x => card(x, ' feat')).join('\n'), total: String(total) };
     return fillDealsPage({
-        CHIPS: chips, DEALS: sections, FEATURED: featured,
+        CAT_OPTIONS: catOptions, DEALS: grid,
         DEAL_COUNT: String(total),
         PICK_COUNT: String(all.filter(x => x.d.top).length),
-        AMAZON_COUNT: String(total),
         PRICES_AT: `Prices and availability are accurate as of ${asOf} and are subject to change. Any price and availability information displayed on Amazon.com at the time of purchase will apply to the purchase of this product. `,
+        ASOF: asOf,
         VERIFIED: `<p class="verified">${icon('check')}Prices checked ${asOf}</p>`,
         UPDATED_ISO: escHtml(doc.fetchedAt),
         UPDATED: amazonDeals.formatDay(doc.fetchedAt),
@@ -400,26 +407,26 @@ const serveStatic = express.static(__dirname, {
 app.use((req, res, next) => (req.path === '/' || isPublicFile(req.path) ? serveStatic(req, res, next) : next()));
 
 // ── YOUTUBE CACHE ──
+const youtubeFeed = require('./lib/youtubeFeed');
 const YT_CHANNEL_ID = 'UC7PYy5Tx1WhbnGKc3KJeRKw';
 const YT_CACHE_TTL  = 60 * 60 * 1000; // 1 hour
 let ytCache = { data: null, fetchedAt: 0 };
 
+// Long-form videos plus live and premiere replays; never Shorts (lib/youtubeFeed.js).
 async function fetchYouTubeVideos() {
-    const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${YT_CHANNEL_ID}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) throw new Error(`YouTube RSS ${res.status}`);
-    const xml = await res.text();
-
-    const ids    = [...xml.matchAll(/<yt:videoId>([^<]+)<\/yt:videoId>/g)].map(m => m[1]);
-    const titles = [...xml.matchAll(/<media:title>([^<]+)<\/media:title>/g)].map(m => m[1]);
-    const dates  = [...xml.matchAll(/<published>([^<]+)<\/published>/g)].map(m => m[1]);
-    if (!ids.length) throw new Error('no videos in feed');
-
-    return ids.slice(0, 8).map((id, i) => ({
-        id,
-        title:     titles[i] || 'Episode',
-        published: dates[i + 1] || dates[0] || ''
+    const lists = await Promise.all(youtubeFeed.feedUrls(YT_CHANNEL_ID).map(async (url, i) => {
+        try {
+            const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+            if (!res.ok) throw new Error(`YouTube RSS ${res.status}`);
+            return youtubeFeed.parseFeed(await res.text());
+        } catch (err) {
+            if (i === 0) throw err;  // the videos feed is required; the live one is a bonus
+            return [];
+        }
     }));
+    const videos = youtubeFeed.mergeFeeds(lists);
+    if (!videos.length) throw new Error('no videos in feed');
+    return videos.slice(0, 8);
 }
 
 // Look up a title for a video that isn't in the recent-uploads feed. oEmbed is

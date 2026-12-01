@@ -48,8 +48,8 @@
 
 <script>
 // Motion is opt-in: only for visitors whose OS hasn't asked for reduced motion.
-// Elements are hidden for an entrance only after the script below has armed
-// them, so a failed script never leaves anything invisible.
+// Nothing is ever hidden waiting for an entrance, so a failed script never
+// leaves anything invisible.
 document.documentElement.classList.add('js');
 if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');
 // A refresh opens at the top (owner, Nov 23), unless the address points at a section (#deals etc.).
@@ -137,44 +137,57 @@ p { text-wrap: pretty; }
 
 
 /* ── MID-PAGE SIGNUP: full-bleed yellow ── */
-.band { background: var(--yellow); }
-.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); }
-.band h2 { font-size: clamp(42px, 5.4vw, 72px); }
 
-/* ── WATCH: the TV studio band ── */
-.watch { background-color: var(--navy-deep); background-image: var(--tex-halftone); color: var(--white); }
-.watch .head-xl { color: var(--white); }
-.watch-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
-.player { position: relative; aspect-ratio: 16/9; background: var(--black); }
-.player-thumb { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--black); cursor: pointer; display: block; }
+/* ── WATCH JEFF (Dec 1): long-form episodes only. The newest as a 16:9 poster with
+   its title set large beside it, then the next four as white cards. Every rule
+   for #latest is in this block. ── */
+.watch-lead { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; }
+.player { position: relative; aspect-ratio: 16/9; background: var(--black); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.player-thumb { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: var(--black); cursor: pointer; overflow: hidden; }
 .player-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.player-thumb .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 60px; background: var(--tag-red); display: grid; place-items: center; font-size: 26px; color: var(--white); }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.player-title { margin-top: 14px; font-family: var(--f-head); font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: 1.05; }
-.guide li + li { border-top: 1px solid var(--white-rule); }
-.guide button { width: 100%; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; background: none; border: 0; color: var(--white); text-align: left; cursor: pointer; font: inherit; }
-.guide button img { width: 112px; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--black); }
-.guide button span { font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.guide button small { display: block; margin-top: 4px; font-family: var(--f-label); font-size: 14px; color: var(--white-2); }
-.guide button[aria-current="true"] span { color: var(--yellow); }
-.guide button:hover span { text-decoration: underline; }
-.watch .go { margin-top: 20px; color: var(--yellow); }
-.watch .go:hover { color: var(--white); }
+.player-thumb:focus-visible { outline-offset: 4px; }
+.player .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: clamp(64px, 7vw, 84px); height: clamp(64px, 7vw, 84px); border-radius: 50%; background: var(--yellow); color: var(--navy); display: grid; place-items: center; font-size: clamp(26px, 2.8vw, 34px); box-shadow: 0 4px 18px #0007; transition: scale .15s; }
+.player .play .ico { margin-left: .12em; }
+.player-thumb:hover .play { scale: 1.08; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+/* the starburst sticker on the poster's corner, for episodes under a week old */
+.watch-new { position: absolute; z-index: 1; left: -14px; top: -18px; width: 76px; height: 76px; display: grid; place-items: center; rotate: -10deg; filter: drop-shadow(var(--shadow-sticker)); pointer-events: none; }
+.watch-new::before { content: ""; position: absolute; inset: 0; background: var(--yellow); clip-path: polygon(50% 0%, 61% 15%, 78% 8%, 79% 26%, 96% 30%, 87% 45%, 100% 58%, 83% 66%, 87% 84%, 69% 83%, 60% 100%, 48% 87%, 33% 98%, 28% 80%, 10% 81%, 15% 64%, 0% 54%, 13% 42%, 5% 25%, 23% 23%, 26% 5%, 41% 13%); }
+.watch-new span { position: relative; font: 800 1.375rem/1 var(--font-display); text-transform: uppercase; color: var(--navy); }
+.watch-info { display: grid; gap: 12px; justify-items: start; }
+.watch-when { min-height: 1.5em; font-weight: 600; font-size: 1rem; color: var(--subtext); }
+.watch-title { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+.watch-ad { font-size: .8125rem; font-weight: 600; line-height: 1.5; color: var(--subtext); background: var(--chip); border-radius: var(--radius-pill); padding: 1px 10px; }
+.watch-sub { margin: clamp(32px, 4vw, 48px) 0 16px; font-size: 1.25rem; font-weight: 700; }
+.watch-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.ep-card { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ep-thumb { position: relative; display: block; aspect-ratio: 16/9; background: var(--chip); border-radius: var(--radius-card) var(--radius-card) 0 0; overflow: hidden; }
+.ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ep-text { display: grid; align-content: start; gap: 8px; padding: 12px 14px 16px; min-height: 7.25rem; }
+.ep-title { font-weight: 700; font-size: 1rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ep-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .875rem; color: var(--subtext); }
+.ep-card:hover .ep-title { color: var(--brand-blue); text-decoration: underline; text-underline-offset: 3px; }
+.ep-ph .ep-card { cursor: default; }
+.ep-ph .ep-text::before, .ep-ph .ep-text::after { content: ""; height: 14px; border-radius: 7px; background: var(--chip); }
+.ep-ph .ep-text::after { width: 55%; }
+.watch-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 24px; }
+.watch-all .ico { transition: translate .15s; }
+.watch-all:hover .ico { translate: 3px 0; }
+@media (prefers-reduced-motion: reduce) { .player .play, .watch-all .ico { transition: none; } }
+@media (max-width: 900px) {
+    .watch-lead { grid-template-columns: minmax(0, 1fr); }
+    .watch-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .watch-new { left: -8px; top: -14px; width: 64px; height: 64px; }
+    .watch-new span { font-size: 1.125rem; }
+    .watch-more { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ep-card { flex-direction: row; }
+    .ep-title { font-size: .9375rem; -webkit-line-clamp: 4; }
+    .ep-thumb { flex: 0 0 38%; aspect-ratio: auto; min-height: 84px; border-radius: var(--radius-card) 0 0 var(--radius-card); }
+    .ep-text { min-height: 0; padding: 10px 12px; }
+}
 
-/* ── SCAM ALERTS ── */
-.alerts-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin-bottom: 18px; }
-.alerts-top h2 { font-size: clamp(44px, 6vw, 80px); }
-.alert-filters { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.alert-filter { font-family: var(--f-label); font-weight: 700; font-size: 15px; padding: 6px 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--press-2); cursor: pointer; }
-.alert-filter:hover { color: var(--press); }
-.alert-filter[aria-pressed="true"] { color: var(--press); border-bottom-color: var(--press); }
-.alert-list li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--rule); }
-.alert-meta { font-family: var(--f-mono); font-size: 14px; color: var(--press-2); display: flex; flex-direction: column; gap: 2px; }
-.alert-cat { font-family: var(--f-label); font-weight: 800; font-size: 14px; color: var(--tag-red); }
-.alert-title { font-weight: 700; font-size: 22px; line-height: 1.25; }
-.alert-title a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.alerts-more { margin-top: 18px; border: 0; background: none; cursor: pointer; color: var(--navy); }
-.alerts-foot { margin-top: 18px; font-family: var(--f-label); font-size: 13px; color: var(--press-2); }
 
 /* ── THE RECEIPTS ── */
 .receipts { background-color: var(--navy); background-image: var(--tex-halftone); color: var(--white); }
@@ -224,11 +237,6 @@ p { text-wrap: pretty; }
 /* ── YOUR WEEK WITH JEFF (in the yellow band) ──
    Borrowed concept: say exactly what arrives and when. Knowing the cadence
    up front is what makes a free signup feel safe. */
-.week { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin-top: 8px; border-top: 2px solid var(--press); }
-.week li { padding-top: 14px; }
-.week-when { display: block; font-family: var(--f-label); font-weight: 700; font-size: 15px; }
-.week-what { display: block; font-family: var(--f-head); font-weight: 800; font-size: 26px; line-height: 1.05; text-transform: uppercase; color: var(--navy); margin-top: 4px; }
-.week-today { color: var(--navy); } /* real text, not ::after, so it is read and copied; 9:1 on yellow */
 
 /* social proof inside the TV lower third: a real, live number */
 .lower-third > span b { color: var(--yellow); font-weight: 800; }
@@ -241,9 +249,6 @@ p { text-wrap: pretty; }
 .motion .lower-third > b { animation-delay: .5s; }
 .motion .lower-third > span { animation-delay: .65s; }
 @keyframes lt-in { from { clip-path: inset(0 100% 0 0); transform: translateX(-12px); } to { clip-path: inset(0 0 0 0); transform: none; } }
-/* the receipt prints, top to bottom, in steps like a register */
-.motion .tape.armed { clip-path: inset(0 0 100% 0); }
-.motion .tape.armed.in { clip-path: inset(0 0 0 0); transition: clip-path 1.5s steps(14, end) .15s; }
 /* a confirmation arrives rather than appears */
 
 /* ── TYPE: broadcast on phones, price card on desktop (owner's choice) ── */
@@ -255,29 +260,19 @@ p { text-wrap: pretty; }
     }
     /* Alfa Slab One has a single heavy weight; asking for 800/900 would make the
        browser fake-bold it. */
-    .head-xl, .lower-third > b, .week-what, .player-title, .compact h2, .work b { font-weight: 400; letter-spacing: -.01em; }
+    .head-xl, .lower-third > b, .player-title, .compact h2, .work b { font-weight: 400; letter-spacing: -.01em; }
     .hero h1 { font-size: clamp(46px, 7vw, 104px); line-height: 1; }
     .hero .wrap { min-height: calc(100svh / .9 - 79px); }
     body { font-size: 17px; }
 }
 
-/* ── THE CUT (jeff:cut from jeff-puppet.js) ──
-   Jeff's scissors slice the page edge to edge. Everything below the cut drops
-   a little, and bare white paper shows in the gap, with sloppy, cartoon-inked
-   ragged edges. Decoration only: aria-hidden, no pointer, no layout shift
-   (the drop is a transform). */
-.jeff-gap { position: absolute; left: 0; width: 100%; z-index: 2; pointer-events: none; }
-.closer.jeff-dropped > .wrap { will-change: transform; }
-@media print { .jeff-gap { display: none !important; } .closer > .wrap { transform: none !important; } }
 
-@media print { .armed { opacity: 1 !important; clip-path: none !important; transform: none !important; } }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 980px) {
-    .watch-grid, .receipts .wrap, .band .wrap, .compact .wrap { grid-template-columns: minmax(0, 1fr); }
+    .receipts .wrap, .compact .wrap { grid-template-columns: minmax(0, 1fr); }
     .work { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .tape { max-width: 420px; }
-    .week { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 }
 @media (max-width: 860px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -287,8 +282,6 @@ p { text-wrap: pretty; }
     body { font-size: 17px; }
     .lower-third { left: -8px; right: 8px; }
     .lower-third > b { font-size: 26px; }
-    .alert-list li { grid-template-columns: 1fr; gap: 6px; }
-    .alert-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
     .tape { font-size: 13px; padding: 22px 16px 30px; }
     .tape dt { white-space: normal; }
 }
@@ -307,11 +300,11 @@ p { text-wrap: pretty; }
 .hero :focus-visible { outline-color: var(--yellow); }
 
 /* type: sans, bold, sentence case, deals-page sizes */
-.head-xl, .compact h2, .work b, .player-title, .week-what { font-family: var(--f-sans) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink); line-height: 1.2 !important; }
-.section > .wrap > h2.head-xl, .alerts-top h2, .band h2, .receipts .head-xl, .compact h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem) !important; }
+.head-xl, .compact h2, .work b, .player-title { font-family: var(--f-sans) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink); line-height: 1.2 !important; }
+.section > .wrap > h2.head-xl, .alerts-top h2, .receipts .head-xl, .compact h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem) !important; }
 /* section titles get the deals page's yellow highlighter stroke */
-.section h2.head-xl, .band h2, .compact h2 { position: relative; display: inline-block; z-index: 0; }
-.section h2.head-xl::after, .band h2::after, .compact h2::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: .12em; height: .32em; border-radius: var(--radius-pill); background: var(--yellow); opacity: .85; transform: rotate(-1.5deg); z-index: -1; }
+.section h2.head-xl, .compact h2 { position: relative; display: inline-block; z-index: 0; }
+.section h2.head-xl::after, .compact h2::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: .12em; height: .32em; border-radius: var(--radius-pill); background: var(--yellow); opacity: .85; transform: rotate(-1.5deg); z-index: -1; }
 .section, .compact { padding: clamp(32px, 4vw, 48px) 0; border: 0 !important; }
 
 /* links */
@@ -335,40 +328,56 @@ p { text-wrap: pretty; }
 .shops a { color: var(--brand-blue); }
 
 /* YouTube band: a white card instead of full-bleed yellow */
-.band { background: none; padding: 0 0 8px; }
-.band .wrap { padding-top: 0; padding-bottom: 0; }
-.band .wrap { background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); padding: clamp(24px, 3vw, 32px); max-width: calc(1240px - 2 * var(--gutter)); margin: 0 auto; width: calc(100% - 2 * var(--gutter)); }
-.week { border-top: 1px solid var(--line); }
-.week-what { font-size: 1.125rem !important; color: var(--ink); }
-.week-today { color: var(--brand-blue); font-weight: 600; }
 
 /* watch, receipts, follow, work: light sections with white cards */
 .watch, .receipts { background: none; color: var(--ink); }
 .watch .head-xl, .receipts .head-xl { color: var(--ink); }
-.player, .player-thumb, .player-thumb img, .player iframe { border-radius: var(--radius-card); }
-.player-thumb .play { border-radius: 14px; }
-.player-title { font-size: 1.25rem !important; }
-.guide { background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); padding: 8px 16px 16px; }
-.guide li + li { border-top-color: var(--line); }
-.guide button { color: var(--ink); }
-.guide button img { border-radius: var(--radius-inner); }
-.guide button small { color: var(--subtext); }
-.guide button[aria-current="true"] span { color: var(--brand-blue); font-weight: 600; }
-.watch .go { color: var(--brand-blue); margin-left: 0; }
-.watch .go:hover { color: var(--navy); }
 .receipts blockquote { color: var(--subtext); }
 .tape { border-radius: var(--radius-inner) var(--radius-inner) 0 0; box-shadow: var(--shadow-card); }
 
-/* scam alerts: chips and white cards, like the deals finder */
-.alert-filters { gap: 8px; }
-.alert-filter { min-height: 44px; padding: 0 16px; border: 0 !important; border-radius: var(--radius-pill); background: var(--blue-tint); color: var(--brand-blue); font: 600 .9375rem/1 var(--f-sans); }
-.alert-filter:hover { color: var(--navy); }
-.alert-filter[aria-pressed="true"] { background: var(--brand-blue); color: var(--card); }
-.alert-list { display: grid; gap: 12px; }
-.alert-list li { padding: 16px 20px; border: 0; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); }
-.alert-meta { font-family: var(--f-sans); }
-.alert-title { font-size: 1.125rem; font-weight: 600; }
-.alerts-more { color: var(--brand-blue); }
+/* ══ SCAM ALERTS AND RECALLS (section#alerts): all of its rules live here ══
+   One lead story with weight, then a dense list in one white card with a rule
+   between rows. Every row says what it is in words: scams in warning red with
+   the triangle, recalls in navy with the return arrow. Colour only repeats it.
+   Red #C3102D on white 6.1:1, navy 13.4:1, subtext 8.3:1. */
+.alerts-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.alert-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.alert-filter { min-height: var(--tap-min); padding: 0 18px; border: 0; border-radius: var(--radius-pill); background: var(--card); box-shadow: inset 0 0 0 1px #0b2c6b33; color: var(--navy); font: 600 .9375rem/1 var(--f-sans); cursor: pointer; }
+.alert-filter:hover { background: var(--blue-tint); }
+.alert-filter[aria-pressed="true"] { background: var(--navy); color: var(--card); box-shadow: none; }
+.alerts-status:not(:empty) { margin: 0; padding: 20px 24px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); color: var(--subtext); }
+.alerts-body { display: grid; gap: 16px; }
+/* the lead wears the site's striped blue band (white on it 6.6:1); its label is
+   a yellow sticker (navy on yellow 10.6:1). Headline left, summary right. */
+.alert-lead { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px 40px; align-items: end; padding: 24px 28px 28px; border-radius: var(--radius-card); background: var(--brand-blue) repeating-linear-gradient(135deg, var(--stripe) 0 1.5px, transparent 1.5px 22px); color: var(--card); box-shadow: var(--shadow-card); }
+.alert-lead .alert-line { grid-column: 1 / -1; justify-content: flex-start; color: var(--on-band); }
+.alert-lead .alert-kind { padding: 6px 10px 5px; border-radius: 6px; background: var(--yellow); color: var(--navy); font: 800 1rem/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; box-shadow: var(--shadow-sticker); rotate: -2deg; }
+.alert-lead.is-recall .alert-kind { background: var(--card); }
+.alert-lead h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.15; }
+.alert-sum { margin: 0; color: var(--on-band); }
+/* the rest: one white card, two columns of rows on wide screens */
+.alert-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; list-style: none; margin: 0; padding: 4px 28px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); }
+.alert-list li { padding: 14px 0; border-top: 1px solid var(--line); }
+.alert-list li:nth-child(-n+2) { border-top: 0; }
+.alert-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; margin: 0; font-size: .875rem; line-height: 1.4; color: var(--subtext); }
+.alert-kind { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--tag-red); }
+.alert-kind .ico { width: 1.15em; height: 1.15em; }
+.is-recall .alert-kind { color: var(--navy); }
+.alert-title { margin: 4px 0 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+.alert-lead a, .alert-title a { color: var(--ink); text-decoration: none; }
+.alert-lead a { color: var(--card); }
+.alert-title a:hover { color: var(--brand-blue); }
+.alert-lead a:hover, .alert-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.alerts-more { display: inline-flex; align-items: center; min-height: var(--tap-min); margin-top: 8px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--brand-blue); text-decoration: underline; text-underline-offset: 4px; }
+.alerts-foot { margin: 8px 0 0; font-size: .875rem; color: var(--subtext); }
+.alerts-foot a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 600; color: var(--brand-blue); text-underline-offset: 3px; }
+@media (max-width: 900px) {
+    .alert-lead { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .alert-lead h3 { margin-top: 8px; }
+    .alert-list { grid-template-columns: minmax(0, 1fr); padding: 4px 24px; }
+    .alert-list li:nth-child(2) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 520px) { .alert-lead { padding: 20px 16px; } .alert-list { padding: 4px 16px; } }
 
 .link-list, .work { font-family: var(--f-sans); font-weight: 600; }
 .link-list { gap: 12px; font-size: 1.0625rem; }
@@ -382,16 +391,15 @@ p { text-wrap: pretty; }
 .bottom-nav { background: var(--navy); }
 
 /* week strip: modern icon tiles in the deals app's tinted style, not engravings */
-.week-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px; border-radius: 14px; background: var(--blue-tint); color: var(--brand-blue); font-size: 22px; }
-.week li[data-day] .week-icon { background: #c41e2a14; color: var(--tag-red); }
 /* the highlighter hugs the heading text, not the whole grid cell */
-.band h2 { justify-self: start; }
 
 /* ── HOME DEALS: the /deals "Biggest savings" cards, same markup and look ── */
 .home-deals { --space-xs: 4px; --space-s: 8px; --space-m: 12px; --space-l: 16px; --sale-red: var(--tag-red); --brand-navy: var(--navy); --brand-yellow: var(--yellow); margin-bottom: clamp(40px, 5vw, 56px); }
 .hd-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
 .hd-head h2.head-xl { margin-bottom: 0 !important; }
-.home-deals .list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+/* position: relative keeps the cards' screen-reader-only text inside the rack when it scrolls
+   sideways; without it that text escaped the scroller and widened the whole page */
+.home-deals .list { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .home-deals .deal a { display: flex; flex-direction: column; height: 100%; padding: 12px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); text-decoration: none; }
 .home-deals .deal-pic { position: relative; aspect-ratio: 1; border-radius: var(--radius-inner); background: var(--card); overflow: hidden; display: grid; place-items: center; }
 .home-deals .deal-pic img { position: absolute; top: 40px; left: 12px; width: calc(100% - 24px); height: calc(100% - 52px); object-fit: contain; display: block; }
@@ -400,7 +408,6 @@ p { text-wrap: pretty; }
 .home-deals .save::before { content: ""; position: absolute; inset: 0; background: var(--yellow); clip-path: polygon(50% 0%, 58.7% 11.9%, 71.7% 4.9%, 74.9% 19.3%, 89.6% 18.5%, 86.8% 32.9%, 100% 39.5%, 90.1% 50%, 100% 60.5%, 86.8% 67.1%, 89.6% 81.5%, 74.9% 80.7%, 71.7% 95.1%, 58.7% 88.1%, 50% 100%, 41.3% 88.1%, 28.3% 95.1%, 25.1% 80.7%, 10.4% 81.5%, 13.2% 67.1%, 0% 60.5%, 9.9% 50%, 0% 39.5%, 13.2% 32.9%, 10.4% 18.5%, 25.1% 19.3%, 28.3% 4.9%, 41.3% 11.9%); }
 .home-deals .save span { position: relative; font: 800 .8125rem/1 var(--f-display); text-transform: uppercase; color: var(--navy); text-align: center; }
 .home-deals .save b { font-size: 1.1875rem; font-weight: 800; }
-.home-deals .deal-num { margin-top: 12px; font-size: .875rem; font-weight: 600; color: var(--subtext); font-variant-numeric: tabular-nums; }
 .home-deals .deal-name { margin: 4px 0 12px; font-weight: 600; font-size: 1.0625rem; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .home-deals .deal-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
 .home-deals .deal-price .now { flex-basis: 100%; font-size: 1.75rem; line-height: 1.2; font-weight: 700; }
@@ -435,10 +442,9 @@ p { text-wrap: pretty; }
 .lower-third > span { font-size: .8125rem; padding: 5px 14px; }
 .seen { margin-top: 16px; font-size: .9375rem; }
 
-.circular { padding-top: clamp(16px, 2vw, 24px) !important; }
+.circular { padding-top: clamp(16px, 2vw, 24px) !important; padding-bottom: var(--space-l) !important; }
 .home-deals { margin-bottom: clamp(32px, 4vw, 48px); }
 .hd-head { margin-bottom: 2px; }
-.home-deals .paid-note { margin-bottom: 8px; font-size: .8125rem; }
 /* rack cards: a shorter photo than /deals so the price is in the first screen */
 .home-deals .deal a { padding: 10px; }
 .home-deals .deal-pic { aspect-ratio: auto; height: clamp(100px, 15vh, 140px); }
@@ -446,22 +452,68 @@ p { text-wrap: pretty; }
 .home-deals .save { width: 56px; height: 56px; left: 0; top: 0; }
 .home-deals .save span { font-size: .6875rem; }
 .home-deals .save b { font-size: 1rem; }
-.home-deals .deal-num { margin-top: 8px; font-size: .8125rem; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.home-deals .deal-num:empty { display: none; }
+.home-deals .deal-tags { display: block; height: 1.4em; line-height: 1.4; margin-top: 4px; font-size: .8125rem; font-weight: 600; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-deals .pick .ico { width: .95em; height: .95em; margin-right: 2px; vertical-align: -.12em; }
 .home-deals .badge { color: var(--tag-red); }
 .home-deals .pick + .badge::before { content: " · "; color: var(--subtext); }
-.home-deals .deal-name { margin: 2px 0 6px; font-size: 1rem; -webkit-line-clamp: 2; line-clamp: 2; }
+.home-deals .deal-name { margin: 8px 0 6px; min-height: 2.6em; font-size: 1rem; -webkit-line-clamp: 2; line-clamp: 2; }
 .home-deals .deal-price { margin-bottom: 2px; }
 .home-deals .deal-price .now { font-size: 1.375rem; }
-.home-deals .deal-price + .asof { display: block; margin-bottom: 8px; }
-.home-deals .deal-store { min-height: 40px; }
-.home-deals .paid { margin-top: 4px; text-align: center; }
-/* the store links under the rack: one "(paid links)" label for the row */
-.shops { margin-top: 0; }
-.shops .paid-inline { font-size: .875rem; font-weight: 600; color: var(--subtext); }   /* 7.5:1 on the page gray */
+/* the time stamp on one small line above the button */
+.home-deals .deal-meta { order: 8; display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: auto; padding-top: 6px; font-size: .75rem; color: var(--subtext); }
+.home-deals .deal-store { order: 9; min-height: 40px; margin-top: 8px; }
+/* the store links under the rack */
+.shops { margin-top: calc(-1 * var(--space-l)); padding-bottom: var(--space-s); }
 .shops li + li::before { content: "·"; margin-right: 22px; color: var(--subtext); }
 .shops ul { gap: 6px 0; }
 .shops li { display: flex; align-items: baseline; margin-right: 22px; }
+
+/* ── NEW EPISODES (owner, Dec 1): the four show days as tickets on the brand band. Friday, the
+   deal show, is the yellow ticket with the starburst; a "Today" or "Next up" tag marks the coming
+   episode. Jeff's zip line (jeff-puppet.js) rides across the band's top padding. ── */
+.band { position: relative; margin-top: 8px; padding-bottom: calc(var(--space-xl) + var(--band-cut)); background: var(--brand-blue) repeating-linear-gradient(135deg, var(--stripe) 0 1.5px, transparent 1.5px 22px); color: var(--card); clip-path: polygon(0 var(--band-cut), 100% 0, 100% calc(100% - var(--band-cut)), 0 100%); }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head btn" "note btn" "week week"; align-items: center; gap: 2px var(--space-xxl); padding-top: calc(var(--space-xl) + var(--band-cut)); }
+.band h2 { grid-area: head; margin: 0; font: 700 clamp(1.5rem, 2.6vw, 2.125rem)/1.25 var(--font-sans); color: var(--card); text-wrap: balance; }
+.band .mark { color: var(--navy); background: var(--yellow); border-radius: 6px; padding: 0 .12em; }
+.band .btn { grid-area: btn; justify-self: end; }
+.band-note { grid-area: note; margin: 0; color: var(--on-band); font-size: 1rem; font-weight: 600; }
+/* each day is a ticket: the day on a stub, a perforation, then the show; notches cut where they meet */
+.week { grid-area: week; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-l); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.week li { --stub: 5rem; position: relative; isolation: isolate; display: grid; grid-template-columns: var(--stub) minmax(0, 1fr); align-items: center; min-height: 72px; color: var(--navy); }   /* navy on white 13:1, on yellow 10.6:1 */
+.week li::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-inner); background: linear-gradient(#0b2c6b59 50%, transparent 0) calc(var(--stub) - 1px) 0 / 2px 8px repeat-y, var(--card);
+    -webkit-mask: radial-gradient(circle 7px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 7px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.week .day { font: 800 2.25rem/1 var(--font-display); text-transform: uppercase; text-align: center; letter-spacing: .02em; }
+.week .show { padding: var(--space-s) var(--space-m) var(--space-s) var(--space-l); font-weight: 700; line-height: 1.2; }
+.week .flagship::before { background-color: var(--yellow); }
+/* Friday's starburst: navy with yellow text (10.6:1), so it shows on the yellow ticket */
+.ep-tag { position: absolute; top: -20px; right: -8px; display: grid; place-items: center; width: 62px; height: 62px; transform: rotate(-10deg); filter: drop-shadow(var(--shadow-sticker)); }
+.ep-tag::before { content: ""; position: absolute; inset: 0; background: var(--navy); clip-path: polygon(50% 0%, 58.7% 11.9%, 71.7% 4.9%, 74.9% 19.3%, 89.6% 18.5%, 86.8% 32.9%, 100% 39.5%, 90.1% 50%, 100% 60.5%, 86.8% 67.1%, 89.6% 81.5%, 74.9% 80.7%, 71.7% 95.1%, 58.7% 88.1%, 50% 100%, 41.3% 88.1%, 28.3% 95.1%, 25.1% 80.7%, 10.4% 81.5%, 13.2% 67.1%, 0% 60.5%, 9.9% 50%, 0% 39.5%, 13.2% 32.9%, 10.4% 18.5%, 25.1% 19.3%, 28.3% 4.9%, 41.3% 11.9%); }
+.ep-tag span { position: relative; width: 46px; font: 800 .8125rem/1 var(--font-display); text-transform: uppercase; text-align: center; color: var(--yellow); }
+/* "Today" or "Next up" (set by the script), a tab on the ticket's top edge */
+.ep-when { position: absolute; left: var(--space-m); top: -11px; padding: 1px 9px; border-radius: var(--radius-pill); background: var(--navy); color: var(--card); font-size: .75rem; font-weight: 700; line-height: 1.5; }
+/* narrower: the stub sits on top, so the show name has the ticket's full width */
+@media (max-width: 1199px) {
+    .week li { --stub: 3.25rem; grid-template-columns: minmax(0, 1fr); align-items: stretch; align-content: start; }
+    .week li::before { background: linear-gradient(90deg, #0b2c6b59 50%, transparent 0) 0 calc(var(--stub) - 1px) / 8px 2px repeat-x, var(--card);
+        -webkit-mask: radial-gradient(circle 7px at 0 var(--stub), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% var(--stub), #0000 98%, #000) right / 51% 100% no-repeat;
+        mask: radial-gradient(circle 7px at 0 var(--stub), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% var(--stub), #0000 98%, #000) right / 51% 100% no-repeat; }
+    .week .day { display: flex; align-items: flex-end; height: var(--stub); padding: 0 var(--space-l) 6px; font-size: 2rem; }
+    .week .show { padding: var(--space-s) var(--space-l) var(--space-m); }
+}
+@media (max-width: 640px) {
+    .band .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "note" "week" "btn"; }
+    .band .btn { justify-self: stretch; margin-top: var(--space-xl); }
+    .week { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-m); margin-top: var(--space-l); }
+    .week .day, .week .show { padding-left: var(--space-m); padding-right: var(--space-m); }
+    .ep-tag { top: -16px; right: -6px; width: 54px; height: 54px; }
+    .ep-tag span { width: 40px; font-size: .75rem; }
+}
+/* the zip line (jeff-puppet.js) rides across the band's top padding, above the heading; it is
+   only made roomier when motion is on, and Jeff is drawn small enough to fit inside it */
+.jeff-zip-strip { display: none; }
+.motion .jeff-zip-strip { display: block; position: absolute; left: 0; right: 0; top: 0; height: 100px; }
+.motion .band .wrap { padding-top: 104px; }
 
 /* the lower third: Jeff's combined following and the platforms it's on */
 .lower-third > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -496,7 +548,6 @@ p { text-wrap: pretty; }
 .home-deals .deal-fallback a { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 20px 24px; background: var(--brand-blue) repeating-linear-gradient(135deg, var(--stripe) 0 1.5px, transparent 1.5px 22px); color: var(--card); }
 .home-deals .deal-fallback .deal-name { flex: 1 1 260px; margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; -webkit-line-clamp: unset; line-clamp: none; }
 .home-deals .deal-fallback .deal-store { margin: 0; padding: 0 24px; min-height: 52px; border-radius: var(--radius-card); background: var(--yellow); color: var(--navy); font-size: 1.0625rem; }
-.home-deals .deal-fallback .paid { flex-basis: 100%; margin: 0; text-align: left; color: var(--on-band); }
 .home-deals .deal-fallback a:hover .deal-store { background: var(--yellow); color: var(--navy); filter: brightness(.95); }
 
 @media (max-width: 860px) {
@@ -578,7 +629,6 @@ p { text-wrap: pretty; }
         <div class="deals-row" id="dealsRow">
         <div class="home-deals">
             <div class="hd-head"><h2 class="head-xl" id="dealsTitle">Top deals right now</h2><a class="go" href="/deals">See all deals</a></div>
-            <p class="paid-note">Paid links: as an Amazon Associate, Rossen Reports earns from qualifying purchases.</p>
             <ul class="list feat-list">
 <!--HOME_DEALS-->
             </ul>
@@ -593,7 +643,7 @@ p { text-wrap: pretty; }
         </aside>
         </div>
         <div class="shops" id="shop" tabindex="-1">
-            <span id="shopLabel">Shop with Jeff <span class="paid-inline">(paid links)</span>:</span>
+            <span id="shopLabel">Shop with Jeff:</span>
             <ul id="shopList" aria-labelledby="shopLabel">
                 <li><a href="https://www.amazon.com/shop/jeffrossen" target="_blank" rel="sponsored noopener">Amazon<span class="sr-only"> (opens in a new tab)</span></a></li>
                 <li><a href="https://www.walmart.com/creator/storefront?creator=rossenreports" target="_blank" rel="sponsored noopener">Walmart<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -602,21 +652,19 @@ p { text-wrap: pretty; }
     </div>
 </section>
 
-<!-- ── MID-PAGE YOUTUBE BAND ── -->
-<section class="band" id="subscribe" tabindex="-1" aria-labelledby="bandTitle">
+<!-- ── NEW EPISODES: the four show days as tickets ── -->
+<section class="band on-dark" id="subscribe" tabindex="-1" aria-labelledby="bandTitle">
+    <div class="jeff-zip-strip" aria-hidden="true"></div>
     <div class="wrap">
-        <h2 class="head-xl" id="bandTitle">New episodes every week</h2>
-        <div>
-            <p class="yt-ctas">
-                <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
-            </p>
-        </div>
-        <ul class="week" id="week" aria-label="What you get each week">
-            <li><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tag"/></svg></span><span class="week-when">Every week</span><span class="week-what">New deals</span></li>
-            <li data-day="3"><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span><span class="week-when">Wednesday</span><span class="week-what">New episode</span></li>
-            <li data-day="5"><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span><span class="week-when">Friday</span><span class="week-what">New episode</span></li>
-            <li><span class="week-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#alert"/></svg></span><span class="week-when">Every day</span><span class="week-what">Scam alerts, updated</span></li>
-        </ul>
+        <h2 id="bandTitle">New episodes <span class="mark">four days</span> a week</h2>
+        <p class="band-note">Fresh deals daily. Scam and recall alerts daily.</p>
+        <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+        <ol class="week" id="week" aria-label="New episodes on YouTube">
+            <li data-day="1"><span class="day" aria-hidden="true">Mon</span><span class="sr-only">Monday:</span> <span class="show">In-store deals</span></li>
+            <li data-day="3"><span class="day" aria-hidden="true">Wed</span><span class="sr-only">Wednesday:</span> <span class="show">Scam alert</span></li>
+            <li data-day="4"><span class="day" aria-hidden="true">Thu</span><span class="sr-only">Thursday:</span> <span class="show">In-store deals</span></li>
+            <li data-day="5" class="flagship"><span class="day" aria-hidden="true">Fri</span><span class="sr-only">Friday:</span> <span class="show">The deal show</span> <span class="ep-tag"><span>Must see</span></span></li>
+        </ol>
     </div>
 </section>
 
@@ -624,24 +672,30 @@ p { text-wrap: pretty; }
 <section class="section watch" id="latest" tabindex="-1" aria-labelledby="watchTitle">
     <div class="wrap">
         <h2 class="head-xl" id="watchTitle">Watch Jeff</h2>
-        <div class="watch-grid">
-            <div>
-                <div class="player" id="videoWrap">
-                    <button type="button" class="player-thumb" id="videoThumb" aria-describedby="thumbTitle">
-                        <img id="thumbImg" src="https://img.youtube.com/vi/pVH0evvebRw/maxresdefault.jpg" alt="">
-                        <span class="play" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
-                        <span class="sr-only">Play video</span>
-                    </button>
-                    <iframe id="latestVideo" title="Rossen Reports video player" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <p class="player-title" id="thumbTitle">Latest episode</p>
+        <div class="watch-lead">
+            <div class="player" id="videoWrap">
+                <span class="watch-new" id="watchNew" aria-hidden="true" hidden><span>New</span></span>
+                <button type="button" class="player-thumb" id="videoThumb" aria-describedby="thumbTitle">
+                    <img id="thumbImg" src="https://img.youtube.com/vi/pVH0evvebRw/maxresdefault.jpg" alt="">
+                    <span class="play" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
+                    <span class="sr-only">Play episode</span>
+                </button>
+                <iframe id="latestVideo" title="Rossen Reports video player" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="guide">
-                <h3 class="sr-only">Recent episodes</h3>
-                <ol id="episodeRow"></ol>
-                <a class="go" href="https://www.youtube.com/@RossenReports" target="_blank" rel="noopener noreferrer">All episodes on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+            <div class="watch-info">
+                <p class="watch-when" id="watchWhen"></p>
+                <h3 class="watch-title" id="thumbTitle">Latest episode</h3>
+                <p class="watch-ad" id="watchAd" hidden>Sponsored</p>
             </div>
         </div>
+        <h3 class="watch-sub" id="moreTitle">More episodes</h3>
+        <ol class="watch-more" id="episodeRow" aria-labelledby="moreTitle" aria-busy="true">
+            <li class="ep-ph" aria-hidden="true"><span class="ep-card"><span class="ep-thumb"></span><span class="ep-text"></span></span></li>
+            <li class="ep-ph" aria-hidden="true"><span class="ep-card"><span class="ep-thumb"></span><span class="ep-text"></span></span></li>
+            <li class="ep-ph" aria-hidden="true"><span class="ep-card"><span class="ep-thumb"></span><span class="ep-text"></span></span></li>
+            <li class="ep-ph" aria-hidden="true"><span class="ep-card"><span class="ep-thumb"></span><span class="ep-text"></span></span></li>
+        </ol>
+        <a class="go watch-all" href="https://www.youtube.com/@RossenReports/videos" target="_blank" rel="noopener noreferrer">All episodes on YouTube<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
 </section>
 
@@ -649,13 +703,18 @@ p { text-wrap: pretty; }
 <section class="section alerts" id="alerts" tabindex="-1" aria-labelledby="alertsHeading">
     <div class="wrap">
         <div class="alerts-top">
-            <h2 class="head-xl" id="alertsHeading">Scam alerts</h2>
+            <h2 class="head-xl" id="alertsHeading">Scam alerts and recalls</h2>
             <div class="alert-filters" id="alertsFilters"></div>
         </div>
-        <p class="sr-only" id="alertsStatus" role="status">Loading the latest alerts…</p>
-        <ul class="alert-list" id="alertsList"></ul>
-        <button type="button" class="go alerts-more" id="alertsMore" hidden aria-controls="alertsList"></button>
-        <p class="alerts-foot" id="alertsFoot"></p>
+        <p class="alerts-status" id="alertsStatus" role="status">Loading the latest alerts…</p>
+        <div class="alerts-body" id="alertsBody" hidden>
+            <article class="alert-lead on-dark" id="alertsLead"></article>
+            <div>
+                <ul class="alert-list" id="alertsList"></ul>
+                <button type="button" class="go alerts-more" id="alertsMore" hidden aria-controls="alertsList"></button>
+            </div>
+        </div>
+        <p class="alerts-foot" id="alertsFoot"><a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer">Report a scam to the FTC<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
 </section>
 
@@ -725,17 +784,17 @@ function onReady(fn) {
     else fn();
 }
 
-// ── YOUR WEEK: mark today if it's an episode day ──
+// ── THE SHOW DAYS: tag today's episode, or the next one (real text, so it is read out and not shown by colour alone) ──
 (function () {
-    var d = new Date().getDay();
+    var d = new Date().getDay(), pick = null, wait = 7;
     Array.prototype.forEach.call(document.querySelectorAll('#week [data-day]'), function (li) {
-        if (Number(li.getAttribute('data-day')) === d) {
-            var t = document.createElement('span');
-            t.className = 'week-today';
-            t.textContent = ', today';
-            li.querySelector('.week-when').appendChild(t);
-        }
+        var n = (Number(li.getAttribute('data-day')) - d + 7) % 7;
+        if (n < wait) { wait = n; pick = li; }
     });
+    var t = document.createElement('span');
+    t.className = 'ep-when';
+    t.textContent = wait ? 'Next up' : 'Today';
+    pick.appendChild(t);
 })();
 
 // A live region ignores a write identical to its text, and one filled in the same
@@ -755,7 +814,7 @@ function setStatus(node, msg) {
             // DealSeek is no longer a storefront, even if a saved list still has it.
             deals = deals.filter(function (d) { return !/dealseek\.com/i.test(d.href || ''); });
             if (!deals.length) return;
-            // The row's "(paid links)" label covers these; store links carry rel="sponsored".
+            // Store links are paid links: rel="sponsored" (the footer carries the disclosure).
             list.innerHTML = deals.map(function (d) {
                 var url = safeUrl(d.href);
                 if (!url) return '';
@@ -789,66 +848,106 @@ function setStatus(node, msg) {
         thumbImg.src = (usePoster && poster) ? poster : 'https://img.youtube.com/vi/' + id + '/maxresdefault.jpg';
     }
 
-    function show(id, name, usePoster) {
-        latestId = id;
-        setThumb(id, usePoster);
-        title.textContent = name;
+    var when = document.getElementById('watchWhen');
+    var ad = document.getElementById('watchAd');
+    var sticker = document.getElementById('watchNew');
+    var more = document.getElementById('moreTitle');
+    var videos = [];
+
+    // Display only: drop leading emoji and trailing hashtags, but keep the
+    // disclosure. A #ad or paid-partner tag becomes a plain "Sponsored" label.
+    function clean(v) {
+        var tags = (v.title.match(/(\s+#\w+)+\s*$/) || [''])[0];
+        return {
+            title: v.title.slice(0, v.title.length - tags.length).replace(/^[^\p{L}\p{N}"'“(]+/u, '').trim() || v.title,
+            sponsored: /#(ad|sponsored)\b/i.test(v.title) || /#\w*partner\b/i.test(tags)
+        };
+    }
+    function days(iso) { return (Date.now() - Date.parse(iso)) / 86400000; }
+    function ago(iso) {
+        var d = Math.floor(days(iso));
+        if (!isFinite(d) || d < 0) return '';
+        if (d === 0) return 'Today';
+        if (d === 1) return 'Yesterday';
+        if (d < 7) return d + ' days ago';
+        if (d < 28) return Math.floor(d / 7) === 1 ? '1 week ago' : Math.floor(d / 7) + ' weeks ago';
+        return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function stamp(iso) { var t = ago(iso); return t ? '<time datetime="' + esc(iso) + '">' + t + '</time>' : ''; }
+
+    function show(v, usePoster) {
+        var c = clean(v);
+        latestId = v.id;
+        setThumb(v.id, usePoster);
+        title.textContent = c.title;
+        when.innerHTML = stamp(v.published);
+        ad.hidden = !c.sponsored;
+        sticker.hidden = !(days(v.published) < 7);
         iframe.hidden = true;
         iframe.src = '';
         thumbBtn.hidden = false;
-        Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) {
-            if (b.getAttribute('data-id') === id) b.setAttribute('aria-current', 'true');
-            else b.removeAttribute('aria-current');
-        });
     }
 
-    thumbBtn.addEventListener('click', function () {
+    function play() {
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(latestId) + '?autoplay=1&rel=0';
         iframe.title = title.textContent ? 'Video: ' + title.textContent : 'Rossen Reports video player';
         iframe.hidden = false;
         thumbBtn.hidden = true;
         iframe.focus();
-    });
-
-    function fmt(str) {
-        var d = new Date(str);
-        return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
+    thumbBtn.addEventListener('click', play);
+
+    // The cards are always the other four: picking one swaps it into the player.
+    function renderCards() {
+        var rest = videos.filter(function (v) { return v.id !== latestId; }).slice(0, 4);
+        row.innerHTML = rest.map(function (v) {
+            var c = clean(v);
+            return '<li><button type="button" class="ep-card" data-id="' + esc(v.id) + '">' +
+                '<span class="ep-thumb"><img src="https://img.youtube.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>' +
+                '<span class="ep-text"><span class="ep-title">' + esc(c.title) + '</span>' +
+                '<span class="ep-meta">' + stamp(v.published) + (c.sponsored ? '<span class="watch-ad">Sponsored</span>' : '') + '</span></span>' +
+                '</button></li>';
+        }).join('');
+        row.removeAttribute('aria-busy');
+        row.hidden = more.hidden = !rest.length;
+    }
+    row.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-id]');
+        if (!b) return;
+        var v = videos.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
+        show(v, v === videos[0]);
+        renderCards();
+        play();
+    });
 
     fetch('/api/youtube')
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
         .then(function (data) {
             poster = /^https:\/\//.test(data.featuredPoster || '') ? data.featuredPoster : '';
-            var videos = (data.videos || []).filter(function (v) { return /^[\w-]{6,20}$/.test(v.id || ''); }).slice(0, 5);
-            if (!videos.length) return;
-            row.innerHTML = videos.map(function (v) {
-                return '<li><button type="button" data-id="' + esc(v.id) + '">' +
-                    '<img src="https://img.youtube.com/vi/' + esc(v.id) + '/mqdefault.jpg" alt="" loading="lazy" width="96" height="54">' +
-                    '<span>' + esc(v.title) + '<small>' + esc(fmt(v.published)) + '</small></span>' +
-                    '</button></li>';
-            }).join('');
-            Array.prototype.forEach.call(row.querySelectorAll('button'), function (b, i) {
-                b.addEventListener('click', function () {
-                    show(videos[i].id, videos[i].title, false);
-                    thumbBtn.focus();
-                });
-            });
-            show(videos[0].id, videos[0].title, true);
+            videos = (data.videos || []).filter(function (v) { return /^[\w-]{6,20}$/.test(v.id || '') && typeof v.title === 'string'; }).slice(0, 5);
+            if (videos.length) show(videos[0], true);
+            renderCards();
         })
-        .catch(function () { /* the default episode stays */ });
+        // the default episode stays; the empty card slots go
+        .catch(renderCards);
 })();
 
-// ── SCAM ALERTS: live federal and state consumer warnings ──
+// ── SCAM ALERTS AND RECALLS: live federal and state consumer warnings ──
 (function () {
     var list = document.getElementById('alertsList');
+    var lead = document.getElementById('alertsLead');
+    var body = document.getElementById('alertsBody');
     var status = document.getElementById('alertsStatus');
     var foot = document.getElementById('alertsFoot');
     var filters = document.getElementById('alertsFilters');
     var more = document.getElementById('alertsMore');
-    var SHORT = 3;
+    var SHORT = 6;                  // list rows under the lead story before "Show all"
     var expanded = false;
     var allAlerts = [];
-    var activeCat = 'All';
+    var activeCat = 'all';          // all, scams or recalls
+    var KINDS = [['all', 'All'], ['scams', 'Scams'], ['recalls', 'Recalls']];
+    var ICON_SCAM = '<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#alert"/></svg>';
+    var ICON_RECALL = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="fill:none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v4h4"/></svg>';
     var renderSig = null, filterSig = null, footSig = null, newestUrl = null, loaded = false, boxSig = null;
     var box = document.getElementById('feedBox'), boxList = document.getElementById('feedList'), row = document.getElementById('dealsRow');
 
@@ -865,56 +964,71 @@ function setStatus(node, msg) {
         return '';
     }
     function announce(msg) { setStatus(status, msg); }
-    function countLabel(n) { return n === 1 ? '1 current scam alert' : n + ' current scam alerts'; }
+    function countLabel(n) { return n === 1 ? '1 current alert' : n + ' current alerts'; }
+    function isRecall(a) { return a.category === 'Recall'; }
     function visible() {
-        return activeCat === 'All' ? allAlerts : allAlerts.filter(function (a) { return a.category === activeCat; });
+        if (activeCat === 'all') return allAlerts;
+        return allAlerts.filter(function (a) { return isRecall(a) === (activeCat === 'recalls'); });
+    }
+    // Shows the state in words while there is nothing to list; once alerts are
+    // on the page it stays as the screen-reader-only live region.
+    function showStatus(msg) {
+        status.className = 'alerts-status';
+        status.textContent = msg;
+        body.hidden = true;
+        more.hidden = true;
+        filters.innerHTML = '';
     }
 
-    function renderFoot(data) {
-        var srcs = (data.sources || []).filter(function (s, i, arr) { return arr.indexOf(s) === i; });
-        var sig = srcs.join('|');
-        if (sig === footSig) return;     // rewriting would drop focus on the FTC link
-        footSig = sig;
-        // Short names keep the attribution to one line.
-        var shortSrc = [], states = false;
-        srcs.forEach(function (s) {
-            var n = { 'Federal Trade Commission': 'FTC', 'Consumer Financial Protection Bureau': 'CFPB', 'U.S. Department of Justice': 'DOJ', 'U.S. Consumer Product Safety Commission': 'CPSC' }[s];
-            if (n) shortSrc.push(n); else if (/Attorney General/.test(s)) states = true; else shortSrc.push(s);
-        });
-        if (states) shortSrc.push('state attorneys general');
-        var srcText = shortSrc.length > 1 ? shortSrc.slice(0, -1).join(', ') + ' and ' + shortSrc[shortSrc.length - 1] : shortSrc.join('');
+    // Names only the agencies actually in the list, in a fixed order.
+    function renderFoot() {
+        var agencies = allAlerts.map(function (a) { return a.agency; });
+        var names = ['FTC', 'CFPB', 'CPSC', 'DOJ'].filter(function (n) { return agencies.indexOf(n) !== -1; });
+        if (agencies.some(function (n) { return names.indexOf(n) === -1; })) names.push('state attorneys general');
+        var srcText = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names.join('');
+        if (srcText === footSig) return;     // rewriting would drop focus on the FTC link
+        footSig = srcText;
         foot.innerHTML = (srcText ? 'From the ' + esc(srcText) + '. ' : '') +
             '<a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer">Report a scam to the FTC' + NEW_TAB + '</a>';
+    }
+
+    // Label, then source and relative date: the same line on the lead and every row.
+    function line(a) {
+        var when = relative(a.published) || shortDate(a.published);
+        return '<p class="alert-line"><span class="alert-kind">' + (isRecall(a) ? ICON_RECALL : ICON_SCAM) + esc(a.category || 'Scam alert') + '</span>' +
+            '<span>' + esc(a.agency || '') + (a.agency && when ? ' · ' : '') + '<time datetime="' + esc(a.published) + '">' + esc(when) + '</time></span></p>';
+    }
+    function link(a) {
+        var url = safeUrl(a.url);
+        var name = esc(a.title) || 'Read this consumer alert';
+        return url ? '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + NEW_TAB + '</a>' : name;
     }
 
     // Keyed to feed identity plus what is shown, so a quiet refresh never rebuilds
     // the list under a keyboard user (2.4.3).
     function render() {
         var shown = visible();
-        var cut = expanded ? shown : shown.slice(0, SHORT);
-        var sig = activeCat + '|' + expanded + '|' + cut.map(function (a) { return a.url + '|' + a.published; }).join('~');
+        var top = shown[0], rest = shown.slice(1);
+        var cut = expanded ? rest : rest.slice(0, SHORT);
+        var sig = activeCat + '|' + expanded + '|' + shown.slice(0, cut.length + 1).map(function (a) { return a.url + '|' + a.published + '|' + a.category; }).join('~');
         if (sig !== renderSig) {
             renderSig = sig;
-            var hadFocus = list.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
+            var hadFocus = body.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
+            lead.className = 'alert-lead on-dark' + (top && isRecall(top) ? ' is-recall' : '');
+            lead.innerHTML = top ? line(top) + '<h3>' + link(top) + '</h3>' + (top.summary ? '<p class="alert-sum">' + esc(top.summary) + '</p>' : '') : '';
             list.innerHTML = cut.map(function (a) {
-                var url = safeUrl(a.url);
-                var name = esc(a.title) || 'Read this consumer alert';
-                var head = url ? '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + NEW_TAB + '</a>' : name;
-                return '<li class="alert-item">' +
-                    '<div class="alert-meta"><span class="alert-cat">' + esc(a.category || 'Alert') + '</span>' +
-                    '<time datetime="' + esc(a.published) + '">' + esc(relative(a.published) || shortDate(a.published)) + '</time>' +
-                    '<span>' + esc(a.agency || '') + '</span></div>' +
-                    '<div><h3 class="alert-title">' + head + '</h3>' +
-                    '</div></li>';
+                return '<li' + (isRecall(a) ? ' class="is-recall"' : '') + '>' + line(a) + '<h3 class="alert-title">' + link(a) + '</h3></li>';
             }).join('');
+            list.hidden = !cut.length;
+            body.hidden = !top;
             if (hadFocus !== null) {
                 var back = null;
-                Array.prototype.forEach.call(list.querySelectorAll('a'), function (l) { if (l.getAttribute('href') === hadFocus) back = l; });
+                Array.prototype.forEach.call(body.querySelectorAll('a'), function (l) { if (l.getAttribute('href') === hadFocus) back = l; });
                 if (back) back.focus();
                 else { list.setAttribute('tabindex', '-1'); list.focus(); }
             }
         }
-        if (shown.length > SHORT) {
+        if (rest.length > SHORT) {
             more.hidden = false;
             more.textContent = expanded ? 'Show fewer alerts' : 'Show all ' + shown.length + ' alerts';
             more.setAttribute('aria-expanded', String(expanded));
@@ -952,24 +1066,20 @@ function setStatus(node, msg) {
     more.addEventListener('click', function () {
         expanded = !expanded;
         render();
-        announce(expanded ? 'Showing all ' + visible().length + ' alerts' : 'Showing the newest ' + SHORT + ' alerts');
+        announce(expanded ? 'Showing all ' + visible().length + ' alerts' : 'Showing the newest ' + (SHORT + 1) + ' alerts');
     });
 
+    // All, Scams, Recalls: only when there are both kinds and more than fit up front.
     function buildFilters() {
-        var cats = ['All'];
-        allAlerts.forEach(function (a) { if (a.category && cats.indexOf(a.category) === -1) cats.push(a.category); });
-        if (cats.length < 3) { filters.innerHTML = ''; filterSig = null; return; }
-        function count(c) { return c === 'All' ? allAlerts.length : allAlerts.filter(function (a) { return a.category === c; }).length; }
-        var sig = cats.map(function (c) { return c + ':' + count(c); }).join('|');
-        if (sig === filterSig) return;
-        filterSig = sig;
-        var focused = document.activeElement && document.activeElement.classList &&
-            document.activeElement.classList.contains('alert-filter') ? document.activeElement.getAttribute('data-cat') : null;
+        var recalls = allAlerts.filter(isRecall).length;
+        var on = recalls > 0 && recalls < allAlerts.length && allAlerts.length > SHORT + 1;
+        if (!on) { activeCat = 'all'; filters.innerHTML = ''; filterSig = null; return; }
+        if (filterSig === 'on') return;
+        filterSig = 'on';
         filters.setAttribute('role', 'group');
-        filters.setAttribute('aria-label', 'Filter alerts by category');
-        filters.innerHTML = cats.map(function (c) {
-            return '<button type="button" class="alert-filter" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' +
-                esc(c) + ' (' + count(c) + ')</button>';
+        filters.setAttribute('aria-label', 'Show scams, recalls or both');
+        filters.innerHTML = KINDS.map(function (k) {
+            return '<button type="button" class="alert-filter" data-cat="' + k[0] + '" aria-pressed="' + (k[0] === activeCat) + '">' + k[1] + '</button>';
         }).join('');
         Array.prototype.forEach.call(filters.querySelectorAll('.alert-filter'), function (btn) {
             btn.addEventListener('click', function () {
@@ -979,18 +1089,9 @@ function setStatus(node, msg) {
                 });
                 render();
                 var n = visible().length;
-                announce(activeCat === 'All' ? 'Showing all categories, ' + n + ' alerts' : 'Showing ' + n + ' ' + activeCat + ' ' + (n === 1 ? 'alert' : 'alerts'));
+                announce(activeCat === 'all' ? 'Showing all ' + n + ' alerts' : 'Showing ' + n + ' ' + (activeCat === 'recalls' ? (n === 1 ? 'recall' : 'recalls') : (n === 1 ? 'scam alert' : 'scam alerts')));
             });
         });
-        // Matched by property, not an interpolated selector: a quote in a category
-        // name would make the selector throw.
-        if (focused) {
-            var again = null;
-            Array.prototype.forEach.call(filters.querySelectorAll('.alert-filter'), function (b) {
-                if (b.getAttribute('data-cat') === focused) again = b;
-            });
-            (again || filters.querySelector('.alert-filter')).focus();
-        }
     }
 
     function load(isRefresh) {
@@ -1002,22 +1103,22 @@ function setStatus(node, msg) {
                 settled = true; clearTimeout(slow);
                 if (!data || !data.alerts) throw new Error('malformed');
                 var alerts = data.alerts;
-                if (!alerts.length) { if (!isRefresh) status.textContent = 'No new alerts right now. Check back soon.'; return; }
+                if (!alerts.length) { if (!loaded) showStatus('No new alerts right now. Check back soon.'); return; }
                 allAlerts = alerts;
-                if (activeCat !== 'All' && !alerts.some(function (a) { return a.category === activeCat; })) activeCat = 'All';
                 buildFilters();
                 render();
                 renderBox();
-                renderFoot(data);
+                renderFoot();
                 loaded = true;
                 var top = alerts[0].url;
+                status.className = 'sr-only';
                 if (!isRefresh) status.textContent = countLabel(alerts.length);
-                else if (top !== newestUrl) announce('New scam alert published. ' + countLabel(alerts.length));
+                else if (top !== newestUrl) announce('New alert published. ' + countLabel(alerts.length));
                 newestUrl = top;
             })
             .catch(function () {
                 settled = true; clearTimeout(slow);
-                if (!loaded) status.textContent = 'Alerts are unavailable right now. Please try again later.';
+                if (!loaded) showStatus('Alerts are unavailable right now. Please try again later.');
             });
     }
     load(false);
@@ -1094,77 +1195,6 @@ setInterval(applyLiveStats, 5 * 60 * 1000);
         .catch(function () { /* static markup stays */ })
         .finally(applyLiveStats);
 })();
-
-// ── MOTION: entrances that explain something ──
-// Arm and observe in the same pass: nothing is hidden unless it is also being
-// watched, and without IntersectionObserver nothing is ever hidden at all.
-(function () {
-    if (!document.documentElement.classList.contains('motion') || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-    }, { rootMargin: '0px 0px -15% 0px' });
-    function arm(el) { if (el && !el.classList.contains('armed')) { el.classList.add('armed'); io.observe(el); } }
-    arm(document.querySelector('.tape'));
-})();
-
-// ── THE CUT: the page splits along Jeff's line and the lower half drops ──
-document.querySelector('.closer').addEventListener('jeff:cut', function (e) {
-    var d = e.detail || {}, strip = d.strip, closer = e.currentTarget, lower = closer.querySelector(':scope > .wrap');
-    if (!strip || strip.querySelector('.jeff-gap')) return;
-    var cv = document.createElement('canvas');
-    cv.className = 'jeff-gap';
-    cv.setAttribute('aria-hidden', 'true');
-    strip.appendChild(cv);                       // z-index 2: under Jeff's canvas (3), so he stays on top
-    closer.classList.add('jeff-dropped');
-    var DPR = Math.min(2, window.devicePixelRatio || 1);
-
-    // One sloppy cut, shared by both edges so the halves look like they came apart:
-    // uneven zigzags (6-22px apart, +-3px), the lower edge a touch out of step.
-    function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-    function edge(w, amp, seed) {
-        var pts = [], x = 0, i = 0;
-        while (x < w + 22) { pts.push([x, (rnd(i + seed) - .5) * 2 * amp + (rnd(i * 3 + seed) > .86 ? amp * 1.2 : 0)]); x += 6 + rnd(i * 7 + seed) * 16; i++; }
-        return pts;
-    }
-    var w = 0, top = [], bot = [], AMP = 3.2, GAP = 14;
-    function build() {
-        w = strip.clientWidth; var phone = w < 600;
-        AMP = phone ? 2.6 : 3.4; GAP = phone ? 10 : 14;
-        top = edge(w, AMP, 1); bot = top.map(function (p, i) { return [p[0] + (rnd(i + 9) - .5) * 3, p[1] + (rnd(i + 5) - .5) * AMP * .9]; });
-    }
-    function draw(g) {   // g: current gap in px
-        var pad = AMP * 2 + 4, h = Math.ceil(g + pad * 2);
-        cv.style.top = (d.lineY - pad) + 'px'; cv.style.height = h + 'px';
-        cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
-        var c = cv.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h);
-        if (g < .5) return;
-        function path(pts, dy) { pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1] + dy); else c.moveTo(p[0], p[1] + dy); }); }
-        // the white paper between the halves
-        c.beginPath(); path(top, pad); for (var i = bot.length - 1; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1] + pad + g); c.closePath();
-        c.fillStyle = '#FBFAF6'; c.fill();
-        // the upper half's shadow falling on the paper
-        c.save(); c.clip(); c.strokeStyle = 'rgba(7,27,69,.28)'; c.lineWidth = 5; c.beginPath(); path(top, pad + 3); c.stroke(); c.restore();
-        // inked edges, the cartoon way: a heavy black keyline on each cut
-        c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = '#0a0f1a'; c.lineWidth = 2.6;
-        c.beginPath(); path(top, pad); c.stroke();
-        c.beginPath(); path(bot, pad + g); c.stroke();
-    }
-    function setDrop(g) { lower.style.transform = g ? 'translateY(' + g.toFixed(2) + 'px)' : ''; draw(g); }
-    build();
-    window.addEventListener('resize', function () { build(); setDrop(GAP); });
-    if (d.still) { setDrop(GAP); return; }       // reduced motion: the end state, no movement
-    // the drop: a quick fall with a little bounce, like every stop in the films
-    var t0 = null;
-    requestAnimationFrame(function step(now) {
-        if (t0 === null) t0 = now;
-        var u = Math.min(1, (now - t0) / 520), c1 = 1.9, c3 = c1 + 1;
-        var e = 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);   // ease-out-back
-        setDrop(GAP * e);
-        if (u < 1) requestAnimationFrame(step);
-    });
-});
 </script>
 <script defer src="jeff/jeff-puppet.js" data-art="jeff/"></script>
 </body>
