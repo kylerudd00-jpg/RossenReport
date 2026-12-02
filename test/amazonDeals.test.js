@@ -202,13 +202,27 @@ test('cards carry the sponsored rel, time stamp and escaped names', () => {
 test('the grid and the home rack follow the site-wide rank when the list has one', () => {
     const doc = freshDoc();
     const deals = doc.categories[0].deals;
-    deals.forEach((d, i) => { d.rank = deals.length - i; });      // reverse the saved order
+    deals.forEach((d, i) => { d.rank = deals.length - i; d.price = 100; });      // reverse the saved order; nothing cheap
     const want = deals.slice().sort((a, b) => a.rank - b.rank).map(d => d.asin);
     const order = h => [...h.matchAll(/data-num="(\d+)" data-asin="(\w+)"/g)].map(m => [Number(m[1]), m[2]]);
     const grid = order(renderDealsPage(doc));
     assert.deepEqual(grid.map(x => x[1]), want);
     assert.deepEqual(grid.map(x => x[0]), want.map((_, i) => i + 1));
     assert.deepEqual(order(renderDealsPage(doc, { topOnly: true }).cards).map(x => x[1]), want.slice(0, 6));
+});
+
+test('the home rack leads with cheap, deeply discounted deals, two per category at most', () => {
+    const doc = freshDoc();
+    const one = doc.categories[0].deals[0];
+    const deals = [1, 2, 3, 4, 5].map(i => Object.assign({}, one, { asin: 'B0TEST000' + i }));
+    doc.categories = [{ name: doc.categories[0].name, deals }];
+    deals.forEach((d, i) => { d.rank = i + 1; d.price = 100; d.off = 50; });
+    const cheap = deals.slice(-3);                       // the three worst-ranked are the impulse buys
+    cheap.forEach(d => { d.price = 19.99; });
+    const got = [...renderDealsPage(doc, { topOnly: true }).cards.matchAll(/data-asin="(\w+)"/g)].map(m => m[1]);
+    assert.deepEqual(got.slice(0, 2), cheap.slice(0, 2).map(d => d.asin));   // third is over the category cap
+    assert.equal(got[2], deals[0].asin);                                     // then the best overall
+    assert.equal(got.length, Math.min(6, deals.length));
 });
 
 test('a link that is not Amazon\'s never reaches the page', () => {

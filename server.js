@@ -320,8 +320,12 @@ function renderDealsPage(doc, opts) {
         <ul class="list" id="grid" aria-labelledby="grid-h">
 ${all.map((x, n) => card(x, '', n < 2)).join('\n')}
         </ul>`;
-    // The home page rack: the six best deals by that same order (phones show six, wider screens five), linking through to /deals.
-    const top = all.slice(0, 6);
+    // The home page rack (phones show six, wider screens five): impulse buys first (owner, Dec 1).
+    // Cheap and deeply discounted, best-ranked first, at most two from one category so it is not
+    // all board games; any places left go to the best deals overall.
+    const perCat = {};
+    const impulse = all.filter(x => Number(x.d.price) <= 50 && Number(x.d.off) >= 35 && (perCat[x.id] = (perCat[x.id] || 0) + 1) <= 2);
+    const top = impulse.concat(all.filter(x => !impulse.includes(x))).slice(0, 6);
     if (opts && opts.topOnly) return { cards: top.map((x, n) => card(x, ' feat', n < 2)).join('\n'), total: String(total) };
     return fillDealsPage({
         CAT_OPTIONS: catOptions, DEALS: grid,
