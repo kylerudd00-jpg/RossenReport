@@ -299,7 +299,7 @@ function renderDealsPage(doc, opts) {
     const total = all.length;
     const catOptions = cats.map(c => `<option value="${c.id}">${escHtml(c.name)} (${c.deals.length})</option>`).join('');
     const pic = (d, eager) => (d.image && amazonDeals.AMAZON_IMG.test(d.image.url)
-        ? `<img src="${escHtml(d.image.url)}" alt="" width="${Number(d.image.width) || 500}" height="${Number(d.image.height) || 500}"${eager ? '' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`
+        ? `<img src="${escHtml(d.image.url)}" alt="" width="${Number(d.image.width) || 500}" height="${Number(d.image.height) || 500}"${eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer">`
         : `<span class="nopic">${NOPIC}</span>`);
     const saved = d => Math.round(d.saved);
     // SAVE sticker (style guide): whole dollars, only when the saving is real money.
@@ -318,11 +318,11 @@ function renderDealsPage(doc, opts) {
             </a></li>`; };
     const grid = `        <h2 class="sr-only" id="grid-h">Deals</h2>
         <ul class="list" id="grid" aria-labelledby="grid-h">
-${all.map((x, n) => card(x, '', n < 10)).join('\n')}
+${all.map((x, n) => card(x, '', n < 2)).join('\n')}
         </ul>`;
     // The home page rack: the six best deals by that same order (phones show six, wider screens five), linking through to /deals.
     const top = all.slice(0, 6);
-    if (opts && opts.topOnly) return { cards: top.map(x => card(x, ' feat')).join('\n'), total: String(total) };
+    if (opts && opts.topOnly) return { cards: top.map((x, n) => card(x, ' feat', n < 2)).join('\n'), total: String(total) };
     return fillDealsPage({
         CAT_OPTIONS: catOptions, DEALS: grid,
         DEAL_COUNT: String(total),

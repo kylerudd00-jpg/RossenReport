@@ -49,6 +49,40 @@ ul { padding: 0; list-style: none; }
 .toggle[aria-pressed="true"] { border-color: var(--brand-blue); background: var(--brand-blue); color: var(--card); }
 .ctl-sort { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; color: var(--subtext); }
 @media (max-width: 1180px) { .ctl-sort .sort-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.filters { display: contents; }
+.ctl-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── phones: a Filters button and Sort under the search box; the filters open in a bottom sheet
+   (the script moves .filters into it and adds .has-sheet), the active ones show as chips ── */
+.has-sheet .controls { flex-wrap: nowrap; overflow: visible; margin: 0; padding: 0; }
+.has-sheet .fbtn { justify-content: center; gap: 0; padding: 0 var(--space-l); white-space: pre; }
+.has-sheet .ctl-sort { flex: 1 1 auto; min-width: 0; }
+.has-sheet .ctl-sort select { width: 100%; max-width: none; }
+.sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 85vh; max-height: 85svh; margin: 0; padding: 0; border: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--card); color: var(--ink); box-shadow: 0 -8px 24px #0b2c6b26; }
+.sheet[open] { display: flex; flex-direction: column; }
+.sheet::backdrop { background: #0a0f1a80; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-s) var(--space-s) var(--space-s) var(--space-l); border-bottom: 1px solid var(--line); }
+.sheet-head h2 { font-size: 1.125rem; }
+.sheet-x { width: var(--tap-min); height: var(--tap-min); display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.sheet-x .ico { width: 20px; height: 20px; }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-l); }
+.sheet .filters { display: grid; gap: var(--space-l); }
+.sheet .ctl { display: grid; gap: 6px; }
+.sheet .ctl-lbl { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: .9375rem; font-weight: 600; }
+.sheet .ctl select { width: 100%; max-width: none; }
+.sheet .toggle { justify-content: flex-start; padding: 0 var(--space-l); }
+.sheet-foot { display: flex; gap: var(--space-s); padding: var(--space-m) var(--space-l) calc(var(--space-m) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.sheet-foot .btn { flex: 1 1 0; min-height: var(--tap-min); padding: 0 var(--space-m); font-size: 1rem; }
+.sheet-foot .btn-2 { flex: 0 0 auto; }
+html:has(.sheet[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+    .sheet[open] { animation: sheet-up .18s ease-out; }
+    @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: var(--space-s); }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px; border: 1px solid var(--brand-blue); border-radius: var(--radius-pill); background: #e7eef9; color: #0a4fae; font: 600 .875rem var(--font-sans); cursor: pointer; }
+.chip .ico { width: 14px; height: 14px; }
+
 /* tablets: search on its own row, controls wrap beneath it */
 @media (max-width: 860px) {
     .finder { padding: 8px 0; }
@@ -183,14 +217,23 @@ ul { padding: 0; list-style: none; }
                 <button type="button" id="qClear" aria-label="Clear search" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button>
             </div>
             <div class="controls">
-                <label class="ctl"><span class="sr-only">Category</span>
+                <button type="button" class="toggle fbtn" id="fBtn" aria-haspopup="dialog" aria-controls="filterSheet" hidden>Filters<span id="fCount"></span></button>
+                <!-- phones: the filters below move into this sheet; wider screens keep them inline -->
+                <dialog class="sheet" id="filterSheet" aria-labelledby="sheetTitle">
+                    <div class="sheet-head"><h2 id="sheetTitle">Filters</h2><button type="button" class="sheet-x" id="sheetX" aria-label="Close filters"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button></div>
+                    <div class="sheet-body" id="sheetBody"></div>
+                    <div class="sheet-foot"><button type="button" class="btn btn-2" id="sheetClear">Clear all</button><button type="button" class="btn" id="sheetDone">Show deals</button></div>
+                </dialog>
+                <div class="filters" id="filters">
+                <label class="ctl"><span class="ctl-lbl">Category</span>
                     <select id="fCat"><option value="all">All categories</option><!--CAT_OPTIONS--></select></label>
-                <label class="ctl"><span class="sr-only">Discount</span>
+                <label class="ctl"><span class="ctl-lbl">Discount</span>
                     <select id="fOff"><option value="0">Any discount</option><option value="20">20%+ off</option><option value="40">40%+ off</option><option value="50">50%+ off</option></select></label>
-                <label class="ctl"><span class="sr-only">Price</span>
+                <label class="ctl"><span class="ctl-lbl">Price</span>
                     <select id="fPrice"><option value="0">Any price</option><option value="25">Under $25</option><option value="50">Under $50</option><option value="100">Under $100</option></select></label>
                 <button type="button" class="toggle" id="pickChip" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#star"/></svg>Top picks</button>
                 <button type="button" class="toggle" id="savedChip" aria-pressed="false" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"/></svg>Saved <span id="savedCount">0</span></button>
+                </div>
                 <label class="ctl ctl-sort"><span class="sort-lbl">Sort</span>
                     <select id="sort">
                         <option value="num">Best deals first</option>
@@ -201,6 +244,7 @@ ul { padding: 0; list-style: none; }
             </div>
         </div>
     </div>
+    <div class="wrap chips" id="chips" hidden></div>
     <p class="sr-only" id="dealStatus" role="status"></p>
 
     <div class="wrap" id="dealList">
@@ -229,6 +273,9 @@ ul { padding: 0; list-style: none; }
     var sortSel = document.getElementById('sort'), pickChip = document.getElementById('pickChip');
     var empty = document.getElementById('empty'), status = document.getElementById('dealStatus');
     var statusT = null, onlyPicks = false, onlySaved = false;
+    var bar = document.querySelector('.finder'), filters = document.getElementById('filters'), chips = document.getElementById('chips');
+    var fBtn = document.getElementById('fBtn'), fCount = document.getElementById('fCount'), sheet = document.getElementById('filterSheet'), sheetDone = document.getElementById('sheetDone');
+    var phone = matchMedia('(max-width: 640px)');
 
     // Folds accents and curly quotes so "lancome" finds Lancôme.
     function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").toLowerCase(); }
@@ -264,7 +311,59 @@ ul { padding: 0; list-style: none; }
         empty.hidden = total > 0;
         document.getElementById('emptyQ').textContent = q.value.trim() ? 'No deals match “' + q.value.trim() + '”.' : 'No deals match these filters.';
         if (announce) say((total === 1 ? '1 deal shown' : total + ' deals shown') + (by === 'off' ? ', biggest % off first' : by === 'saved' ? ', most money saved first' : by === 'price' ? ', lowest price first' : ''));
+        syncSheet(total);
     }
+
+    // ── PHONES: the filters open in a bottom sheet; the active ones show as chips under the bar ──
+    // Each entry: the filter's name and how to switch it off.
+    function active() {
+        var a = [];
+        if (fCat.selectedIndex > 0) a.push([catName[fCat.value], function () { fCat.value = 'all'; }]);
+        [fOff, fPrice].forEach(function (s) { if (s.selectedIndex > 0) a.push([s.options[s.selectedIndex].text, function () { s.selectedIndex = 0; }]); });
+        if (onlyPicks) a.push(['Top picks', function () { onlyPicks = false; pickChip.setAttribute('aria-pressed', 'false'); }]);
+        if (onlySaved) a.push(['Saved', function () { onlySaved = false; savedChip.setAttribute('aria-pressed', 'false'); syncSaved(); }]);
+        return a;
+    }
+    function syncSheet(total) {
+        var a = active(), on = bar.classList.contains('has-sheet');
+        fCount.textContent = a.length ? ' (' + a.length + ')' : '';
+        sheetDone.textContent = total === 1 ? 'Show 1 deal' : 'Show ' + total + ' deals';
+        chips.textContent = '';
+        if (on) a.forEach(function (x) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'chip';
+            b.setAttribute('aria-label', 'Remove filter: ' + x[0]);
+            b.textContent = x[0];
+            b.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg>');
+            b.addEventListener('click', function () {
+                x[1](); apply(true);
+                (chips.querySelector('.chip') || fBtn).focus();   // don't drop focus with the chip
+            });
+            chips.appendChild(b);
+        });
+        chips.hidden = !chips.firstChild;
+    }
+    // Phones get the sheet (the same controls, moved into it); wider screens keep them inline.
+    function place() {
+        var on = phone.matches && !!sheet.showModal;
+        if (!on && sheet.open) sheet.close();
+        if (on) document.getElementById('sheetBody').appendChild(filters);
+        else sheet.parentNode.insertBefore(filters, sheet.nextSibling);
+        fBtn.hidden = !on;
+        bar.classList.toggle('has-sheet', on);
+        apply(false);
+    }
+    fBtn.addEventListener('click', function () { sheet.showModal(); });
+    document.getElementById('sheetX').addEventListener('click', function () { sheet.close(); });
+    sheetDone.addEventListener('click', function () { sheet.close(); });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });   // a tap on the backdrop
+    sheet.addEventListener('close', function () { if (!fBtn.hidden) fBtn.focus(); });
+    document.getElementById('sheetClear').addEventListener('click', function () {
+        fCat.value = 'all'; fOff.value = '0'; fPrice.value = '0';
+        onlyPicks = false; onlySaved = false;
+        pickChip.setAttribute('aria-pressed', 'false'); savedChip.setAttribute('aria-pressed', 'false');
+        syncSaved(); apply(true);
+    });
     q.addEventListener('input', function () { apply(true); });
     [fCat, fOff, fPrice, sortSel].forEach(function (s) { s.addEventListener('change', function () { apply(true); }); });
     pickChip.addEventListener('click', function () {
@@ -310,7 +409,8 @@ ul { padding: 0; list-style: none; }
         apply(true); syncSaved();
     });
     syncSaved();
-    apply(false);
+    phone.addEventListener('change', place);
+    place();
 
     // SAVE stickers pop in as their card scrolls into view (motion only).
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
