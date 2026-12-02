@@ -275,6 +275,8 @@ function fillDealsPage(values) {
 function renderDealsPage(doc, opts) {
     if (!doc) return renderNoDeals(opts);
     const asOf = amazonDeals.formatAsOf(doc.fetchedAt);
+    // On /deals phone cards the day is hidden: the header pill and the disclosure carry the full stamp.
+    const asOfCard = asOf.replace(/, (.*)$/, '<span class="asof-day">, $1</span>');
     // Links and photos are checked again here: only Amazon's own reach the page.
     const cats = doc.categories
         .map(c => ({ name: c.name, id: 'cat-' + slug(c.name), deals: (c.deals || []).filter(d => amazonDeals.AMAZON_URL.test(d.url)) }))
@@ -312,14 +314,14 @@ function renderDealsPage(doc, opts) {
                 <span class="deal-price"><span class="now">${money(d.price)}</span><span class="off">-${Number(d.off)}%</span><span class="was"><span class="sr-only">${escHtml(d.wasLabel || 'was')} </span>${money(d.was)}</span></span><span class="sr-only">, you save ${money(d.saved)}</span>
                 <span class="deal-tags">${tags(d)}</span>
                 <span class="deal-store">Buy at Amazon${NEW_TAB}</span>
-                <span class="deal-meta"><span class="asof">as of ${asOf}</span></span>
+                <span class="deal-meta"><span class="asof">as of ${asOfCard}</span></span>
             </a></li>`; };
     const grid = `        <h2 class="sr-only" id="grid-h">Deals</h2>
         <ul class="list" id="grid" aria-labelledby="grid-h">
 ${all.map((x, n) => card(x, '', n < 10)).join('\n')}
         </ul>`;
-    // The home page rack: the five best deals by that same order, linking through to /deals.
-    const top = all.slice(0, 5);
+    // The home page rack: the six best deals by that same order (phones show six, wider screens five), linking through to /deals.
+    const top = all.slice(0, 6);
     if (opts && opts.topOnly) return { cards: top.map(x => card(x, ' feat')).join('\n'), total: String(total) };
     return fillDealsPage({
         CAT_OPTIONS: catOptions, DEALS: grid,

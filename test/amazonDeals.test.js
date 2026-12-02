@@ -185,7 +185,7 @@ test('cards carry the sponsored rel, time stamp and escaped names', () => {
         assert.match(c, /rel="sponsored noopener"/);
         assert.doesNotMatch(c, /noreferrer/);
         assert.match(c, /<span class="deal-price">.*<span class="now">\$[\d.,]+<\/span>/);
-        assert.match(c, /<span class="deal-meta"><span class="asof">as of 3:05 PM ET, Dec 1<\/span><\/span>/);
+        assert.match(c, /<span class="deal-meta"><span class="asof">as of 3:05 PM ET<span class="asof-day">, Dec 1<\/span><\/span><\/span>/);
         assert.match(c, /data-num="\d+" data-asin="\w+" data-price="[\d.]+" data-off="\d+" data-saved="\d+" data-store="Amazon"/);
         for (const [, href] of c.matchAll(/href="([^"]+)"/g)) {
             assert.ok(href.startsWith('https://www.amazon.com/') || href.startsWith('/assets/icons.svg#'), href);
@@ -208,7 +208,7 @@ test('the grid and the home rack follow the site-wide rank when the list has one
     const grid = order(renderDealsPage(doc));
     assert.deepEqual(grid.map(x => x[1]), want);
     assert.deepEqual(grid.map(x => x[0]), want.map((_, i) => i + 1));
-    assert.deepEqual(order(renderDealsPage(doc, { topOnly: true }).cards).map(x => x[1]), want.slice(0, 5));
+    assert.deepEqual(order(renderDealsPage(doc, { topOnly: true }).cards).map(x => x[1]), want.slice(0, 6));
 });
 
 test('a link that is not Amazon\'s never reaches the page', () => {

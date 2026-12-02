@@ -21,6 +21,8 @@ p, ul { margin: 0 0 var(--space-m); }
 article ul { padding-left: 1.25em; }
 article li { margin-bottom: 6px; }
 @media (max-width: 600px) { article { padding: var(--space-xl) var(--space-l); } h1 { font-size: 1.75rem; } }
+/* phones: the page is the card, so the text gets the full width */
+@media (max-width: 640px) { main { padding: 0; } main .wrap { padding: 0; } article { border-radius: 0; box-shadow: none; } h2 { margin-top: var(--space-xl); } }
 /* Page-to-page slide: this page comes in from the right (the home page
    mirrors it). Browsers without view transitions just navigate as before. */
 @media (prefers-reduced-motion: no-preference) {
@@ -44,7 +46,7 @@ article li { margin-bottom: 6px; }
             <p>Rossen Reports (rossenreports.com) shares Jeff Rossen’s deals, videos and scam alerts. You can use the whole site without an account, and we don’t ask for your name, email or any other personal details.</p>
 
             <h2>Paid links</h2>
-            <p>Many deal and store links on this site are paid (affiliate) links, and they’re marked “paid link”. When you buy something through one, Rossen Reports may earn a commission from the store, at no extra cost to you. <strong>As an Amazon Associate, Rossen Reports earns from qualifying purchases.</strong> We also earn from purchases made through our Walmart creator links.</p>
+            <p>Many deal and store links on this site are paid (affiliate) links. When you buy something through one, Rossen Reports may earn a commission from the store, at no extra cost to you. <strong>As an Amazon Associate, Rossen Reports earns from qualifying purchases.</strong> We also earn from purchases made through our Walmart creator links.</p>
             <p>Product prices and availability are accurate as of the date and time shown next to them and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of the product.</p>
 
             <h2>What we collect</h2>

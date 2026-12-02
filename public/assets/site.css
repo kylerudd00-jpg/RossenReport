@@ -72,8 +72,7 @@ main:focus { outline: none; }
 .mast nav a:hover, .mast nav a[aria-current] { color: var(--brand-blue); }
 .mast nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .mast .btn { min-height: var(--tap-min); padding: 0 var(--space-l); font-size: 1rem; }
-/* phones: the masthead keeps the logo and Subscribe; home has its bottom nav,
-   the other pages a Home button */
+/* phones: the masthead keeps the logo and Subscribe, and the other pages a Home button */
 @media (max-width: 640px) { .mast nav { display: none; } }
 @media (min-width: 641px) { .mast .btn-2 { display: none; } }
 /* very narrow windows: the logo and Subscribe are enough */
@@ -106,6 +105,10 @@ main:focus { outline: none; }
 .site-foot a:not(.btn):hover, .site-foot a:not(.btn):focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .site-foot .affil { margin: var(--space-xs) 0 0; font-size: .8125rem; line-height: 1.45; color: var(--on-band); }   /* 12.6:1 on navy */
 @media (max-width: 640px) {
+    /* phones: Subscribe is already in the masthead, so the footer keeps only the newsletter line */
+    .site-foot { margin-top: var(--space-xxl); padding-top: var(--space-l); }
+    .foot-head, .site-foot .foot-btn { display: none; }
+    .foot-bottom img { display: none; }
     .foot-top { flex-direction: column; align-items: flex-start; }
     .foot-cta { align-items: flex-start; }
     .foot-bottom { flex-direction: column; align-items: flex-start; padding-top: var(--space-m); }
