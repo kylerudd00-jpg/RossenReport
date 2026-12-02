@@ -596,13 +596,6 @@ app.get('/api/cron/amazon-deals', wrap(async (req, res) => {
     }
 }));
 
-// Temporary: a page for testing which tags make Messages animate a link preview. Remove once settled.
-const previewTest = tags => (req, res) => res.set('Cache-Control', 'no-store').type('html').send(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Rossen Reports preview test</title>` +
-    `<meta property="og:title" content="Rossen Reports preview test"><meta property="og:type" content="video.other">${tags}</head><body><a href="/">Rossen Reports</a></body></html>`);
-const OGV = `<meta property="og:video" content="${SITE}/og-preview-2.mp4"><meta property="og:video:url" content="${SITE}/og-preview-2.mp4"><meta property="og:video:secure_url" content="${SITE}/og-preview-2.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">`;
-app.get('/preview-test-b', previewTest(OGV + `<meta property="og:image" content="${SITE}/og-preview-2.jpg"><meta name="twitter:card" content="player"><meta name="twitter:player:stream" content="${SITE}/og-preview-2.mp4"><meta name="twitter:player:stream:content_type" content="video/mp4"><meta name="twitter:player:width" content="1200"><meta name="twitter:player:height" content="630">`));
-
 // Anything no route or file matched.
 app.use(notFound);
 
