@@ -347,7 +347,7 @@
   // ragdoll style, with no damage. When he comes to rest he stands up, dusts himself off and hops back
   // on the trolley, and the ride carries on. Only Jeff himself catches the pointer.
   // Owner, Dec 1: "come out later". The cable runs through a strip laid over the top padding of the
-  // episodes band, well below the first screen (.jeff-zip-strip in index.html; the padding is only
+  // "Watch Jeff" section, well below the first screen (.jeff-zip-strip in index.html; the padding is only
   // made room for when motion is on, so nothing shifts when he appears). He hangs inside that strip, so he never
   // passes over a heading, card, link or button. The ride starts once, a beat after the strip is well
   // into view, and runs under 5 seconds.

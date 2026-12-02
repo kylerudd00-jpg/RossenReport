@@ -8,19 +8,24 @@
     <link rel="canonical" href="https://www.rossenreports.com/deals">
     <meta property="og:title" content="Today’s best Amazon deals from Jeff Rossen">
     <meta property="og:description" content="The day’s biggest Amazon price drops, updated every day, by category.">
-    <meta property="og:image" content="https://www.rossenreports.com/og-preview.jpg">
+    <meta property="og:image" content="https://www.rossenreports.com/og-preview-2.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Rossen Reports: Never pay full price again, with Jeff Rossen">
-    <meta property="og:video" content="https://www.rossenreports.com/og-preview.mp4">
-    <meta property="og:video:secure_url" content="https://www.rossenreports.com/og-preview.mp4">
+    <meta property="og:video" content="https://www.rossenreports.com/og-preview-2.mp4">
+    <meta property="og:video:url" content="https://www.rossenreports.com/og-preview-2.mp4">
+    <meta property="og:video:secure_url" content="https://www.rossenreports.com/og-preview-2.mp4">
     <meta property="og:video:type" content="video/mp4">
     <meta property="og:video:width" content="1200">
     <meta property="og:video:height" content="630">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="video.other">
     <meta property="og:url" content="https://www.rossenreports.com/deals">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.rossenreports.com/og-preview.jpg">
+    <meta name="twitter:card" content="player">
+    <meta name="twitter:player:stream" content="https://www.rossenreports.com/og-preview-2.mp4">
+    <meta name="twitter:player:stream:content_type" content="video/mp4">
+    <meta name="twitter:player:width" content="1200">
+    <meta name="twitter:player:height" content="630">
+    <meta name="twitter:image" content="https://www.rossenreports.com/og-preview-2.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
@@ -91,6 +96,7 @@ html:has(.sheet[open]) { overflow: hidden; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: var(--space-s); }
 .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px; border: 1px solid var(--brand-blue); border-radius: var(--radius-pill); background: #e7eef9; color: #0a4fae; font: 600 .875rem var(--font-sans); cursor: pointer; }
 .chip .ico { width: 14px; height: 14px; }
+.chip[data-cat] { border-color: var(--cat); background: color-mix(in srgb, var(--cat) var(--tint), var(--card)); color: var(--ink); }
 
 /* tablets: search on its own row, controls wrap beneath it */
 @media (max-width: 860px) {
@@ -194,6 +200,28 @@ html:has(.sheet[open]) { overflow: hidden; }
     .deal-store { min-height: 40px; margin-top: 6px; white-space: nowrap; }
     .disclosure { margin-top: var(--space-xl); }
 }
+/* phones (owner, Dec 2): compact cards three across, so six fill the first screen: photo with the
+   % off flag and the heart, name, price, was, time. The whole card is the link ("Buy at Amazon"
+   stays in its name; the title band says Amazon). */
+@media (max-width: 640px) {
+    .list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .deal a { padding: 6px; border-radius: 12px; }
+    .deal-pic { aspect-ratio: auto; height: 96px; border-radius: 8px; }
+    .deal-pic img { width: 88%; height: 88%; }
+    .save, .deal-tags, .asof-day { display: none; }
+    .deal-store { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .deal-name { margin-top: 6px; min-height: 2.5em; font-size: .8125rem; line-height: 1.25; }
+    .deal-price { margin-top: 2px; }
+    .deal-price .now { font-size: 1.0625rem; }
+    .deal-price .off { position: absolute; left: 6px; top: 6px; border-radius: 8px 0 8px 0; padding: 2px 6px; }
+    .deal-meta { padding-top: 2px; }
+    .asof { font-size: .6875rem; }
+    /* the heart: 32px in the photo's corner, with a 44px hit area */
+    .fav { top: 8px; right: 8px; width: 32px; height: 32px; }
+    .fav::after { content: ""; position: absolute; inset: -6px; }
+    .fav .ico { width: 16px; height: 16px; }
+}
+@media (max-width: 359px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-height: 500px) { .finder { position: static; } }
 @media print { .finder { display: none; } }
 /* Page-to-page slide: this page comes in from the right (the home page
@@ -327,7 +355,7 @@ html:has(.sheet[open]) { overflow: hidden; }
     // Each entry: the filter's name and how to switch it off.
     function active() {
         var a = [];
-        if (fCat.selectedIndex > 0) a.push([catName[fCat.value], function () { fCat.value = 'all'; }]);
+        if (fCat.selectedIndex > 0) a.push([catName[fCat.value], function () { fCat.value = 'all'; }, fCat.value]);
         [fOff, fPrice].forEach(function (s) { if (s.selectedIndex > 0) a.push([s.options[s.selectedIndex].text, function () { s.selectedIndex = 0; }]); });
         if (onlyPicks) a.push(['Top picks', function () { onlyPicks = false; pickChip.setAttribute('aria-pressed', 'false'); }]);
         if (onlySaved) a.push(['Saved', function () { onlySaved = false; savedChip.setAttribute('aria-pressed', 'false'); syncSaved(); }]);
@@ -341,6 +369,7 @@ html:has(.sheet[open]) { overflow: hidden; }
         if (on) a.forEach(function (x) {
             var b = document.createElement('button');
             b.type = 'button'; b.className = 'chip';
+            if (x[2]) b.dataset.cat = x[2];   // the category chip wears its category colour
             b.setAttribute('aria-label', 'Remove filter: ' + x[0]);
             b.textContent = x[0];
             b.insertAdjacentHTML('beforeend', '<svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg>');

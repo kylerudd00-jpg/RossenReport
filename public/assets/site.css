@@ -42,7 +42,7 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625re
 a { color: inherit; }
 img { max-width: 100%; }
 main:focus { outline: none; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 :focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
 .on-dark :focus-visible { outline-color: var(--brand-yellow); }
@@ -93,7 +93,6 @@ main:focus { outline: none; }
 .foot-cta { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-xs); }
 /* sized like the header's Subscribe; colours set here too so it never depends on .btn alone */
 .site-foot .foot-btn { min-height: var(--tap-min); padding: 0 var(--space-l); font-size: 1rem; background: var(--brand-yellow); color: var(--brand-navy); }
-.substack-note { margin: 0; font-size: .9375rem; color: var(--on-band); }
 .foot-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-xl); padding-top: var(--space-s); }
 .foot-bottom img { height: 32px; width: auto; display: block; }
 .foot-bottom nav, .foot-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-l); margin: 0; padding: 0; list-style: none; }
@@ -101,19 +100,45 @@ main:focus { outline: none; }
 .foot-meta li { display: flex; align-items: center; min-height: var(--tap-min); font-size: .9375rem; color: var(--on-band); }
 /* one link style for the whole footer: no underline at rest, underline on hover and focus */
 .site-foot a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--card); font-size: .9375rem; font-weight: 600; text-decoration: none; }
-.substack-note a:not(.btn) { min-height: 0; display: inline; }
 .site-foot a:not(.btn):hover, .site-foot a:not(.btn):focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .site-foot .affil { margin: var(--space-xs) 0 0; font-size: .8125rem; line-height: 1.45; color: var(--on-band); }   /* 12.6:1 on navy */
 @media (max-width: 640px) {
-    /* phones: Subscribe is already in the masthead, so the footer keeps only the newsletter line */
+    /* phones: the footer keeps the newsletter button, links and disclosure */
     .site-foot { margin-top: var(--space-xxl); padding-top: var(--space-l); }
-    .foot-head, .site-foot .foot-btn { display: none; }
+    .foot-head { display: none; }
     .foot-bottom img { display: none; }
     .foot-top { flex-direction: column; align-items: flex-start; }
     .foot-cta { align-items: flex-start; }
     .foot-bottom { flex-direction: column; align-items: flex-start; padding-top: var(--space-m); }
     .foot-meta { margin-left: 0; }
 }
+
+/* ── DEAL COLOURS (owner, Dec 2): each category gets an accent, used only as a soft tint behind
+   the product photo (the photo multiplies onto it, so its white background takes the tint) and on the
+   category filter chip. No text sits on the accents themselves. To turn the tints off, set --tint: 0%
+   (or add class="no-tint" to <html>). ── */
+:root {
+    --tint: 13%;
+    --cat-tech: #1f6feb;      /* electric blue */
+    --cat-tv: #7c3aed;        /* purple */
+    --cat-audio: #06b6d4;     /* cyan */
+    --cat-appliance: #f97316; /* orange */
+    --cat-home: #16a34a;      /* green */
+    --cat-beauty: #c026d3;    /* fuchsia */
+    --cat-clothing: #e11d48;  /* rose */
+    --cat-toys: #eab308;      /* sunny yellow */
+}
+.no-tint { --tint: 0%; }
+[data-cat="cat-smart-home-and-tech"] { --cat: var(--cat-tech); }
+[data-cat="cat-tvs-and-home-theater"] { --cat: var(--cat-tv); }
+[data-cat="cat-headphones-and-speakers"] { --cat: var(--cat-audio); }
+[data-cat="cat-small-appliances"] { --cat: var(--cat-appliance); }
+[data-cat="cat-home"] { --cat: var(--cat-home); }
+[data-cat="cat-beauty-and-personal-care"] { --cat: var(--cat-beauty); }
+[data-cat="cat-clothing-and-footwear"] { --cat: var(--cat-clothing); }
+[data-cat="cat-toys-and-games"] { --cat: var(--cat-toys); }
+.deal .deal-pic { background: var(--card); background: color-mix(in srgb, var(--cat, var(--brand-blue)) var(--tint), var(--card)); }
+.deal .deal-pic img { mix-blend-mode: multiply; }
 
 /* ── affiliate disclosure beside the deal cards, and the card labels the server adds ── */
 .paid-note { margin: 0 0 var(--space-m); font-size: .875rem; line-height: 1.4; color: var(--subtext); }

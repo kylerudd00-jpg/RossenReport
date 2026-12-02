@@ -44,7 +44,7 @@ const DEFAULT_CONTENT = {
     // `order` instead would leave keyboard and screen-reader users navigating a
     // different sequence from the one everyone else sees.
     // 'home' is deliberately absent: the hero is always first.
-    sectionOrder: ['deals', 'subscribe', 'latest', 'alerts', 'about', 'follow'],
+    sectionOrder: ['deals', 'latest', 'alerts', 'about', 'follow'],
 
     // 'auto' tracks the newest upload on the channel. 'manual' pins a specific
     // video, for when the newest upload isn't the one to lead with.
@@ -320,13 +320,13 @@ function renderDealsPage(doc, opts) {
         <ul class="list" id="grid" aria-labelledby="grid-h">
 ${all.map((x, n) => card(x, '', n < 2)).join('\n')}
         </ul>`;
-    // The home page rack (phones show six, wider screens five): impulse buys first (owner, Dec 1).
+    // The home page rack, six deals: impulse buys first (owner, Dec 1).
     // Cheap and deeply discounted, best-ranked first, at most two from one category so it is not
     // all board games; any places left go to the best deals overall.
     const perCat = {};
     const impulse = all.filter(x => Number(x.d.price) <= 50 && Number(x.d.off) >= 35 && (perCat[x.id] = (perCat[x.id] || 0) + 1) <= 2);
     const top = impulse.concat(all.filter(x => !impulse.includes(x))).slice(0, 6);
-    if (opts && opts.topOnly) return { cards: top.map((x, n) => card(x, ' feat', n < 2)).join('\n'), total: String(total) };
+    if (opts && opts.topOnly) return { cards: top.map((x, n) => card(x, ' feat', n < 2)).join('\n'), total: String(total), asOf };
     return fillDealsPage({
         CAT_OPTIONS: catOptions, DEALS: grid,
         DEAL_COUNT: String(total),
@@ -393,6 +393,7 @@ app.get(['/', '/index.html'], async (req, res, next) => {
             try { t = renderDealsPage(doc, { topOnly: true }); }
             catch (e) { console.error('home deals:', e.message); t = renderDealsPage(null, { topOnly: true }); }
             return html.replace('<!--HOME_DEALS-->', t.cards)
+                .replace('<!--HOME_ASOF-->', t.asOf ? 'Amazon prices as of ' + t.asOf : '')
                 .replace('<!--BODY_CLASS-->', doc ? '' : 'no-deals');
         }, doc ? doc.fetchedAt : 'none'));
     } catch (e) {
@@ -595,13 +596,12 @@ app.get('/api/cron/amazon-deals', wrap(async (req, res) => {
     }
 }));
 
-// Temporary: two pages for testing which tags make Messages animate a link preview. Remove once settled.
+// Temporary: a page for testing which tags make Messages animate a link preview. Remove once settled.
 const previewTest = tags => (req, res) => res.set('Cache-Control', 'no-store').type('html').send(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Rossen Reports preview test</title>` +
     `<meta property="og:title" content="Rossen Reports preview test"><meta property="og:type" content="video.other">${tags}</head><body><a href="/">Rossen Reports</a></body></html>`);
-const OGV = `<meta property="og:video" content="${SITE}/og-preview.mp4"><meta property="og:video:url" content="${SITE}/og-preview.mp4"><meta property="og:video:secure_url" content="${SITE}/og-preview.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">`;
-app.get('/preview-test-a', previewTest(OGV));      // video only, no image
-app.get('/preview-test-b', previewTest(OGV + `<meta property="og:image" content="${SITE}/og-preview.jpg"><meta name="twitter:card" content="player"><meta name="twitter:player:stream" content="${SITE}/og-preview.mp4"><meta name="twitter:player:stream:content_type" content="video/mp4"><meta name="twitter:player:width" content="1200"><meta name="twitter:player:height" content="630">`));
+const OGV = `<meta property="og:video" content="${SITE}/og-preview-2.mp4"><meta property="og:video:url" content="${SITE}/og-preview-2.mp4"><meta property="og:video:secure_url" content="${SITE}/og-preview-2.mp4"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">`;
+app.get('/preview-test-b', previewTest(OGV + `<meta property="og:image" content="${SITE}/og-preview-2.jpg"><meta name="twitter:card" content="player"><meta name="twitter:player:stream" content="${SITE}/og-preview-2.mp4"><meta name="twitter:player:stream:content_type" content="video/mp4"><meta name="twitter:player:width" content="1200"><meta name="twitter:player:height" content="630">`));
 
 // Anything no route or file matched.
 app.use(notFound);

@@ -14,22 +14,27 @@
     <link rel="stylesheet" href="jeff/jeff-puppet.css">
     <meta property="og:title" content="Never pay full price again: Jeff Rossen's weekly deals">
     <meta property="og:description" content="Consumer journalist Jeff Rossen finds the deals worth your money. Promo codes, price drops and shopping tricks, free every week.">
-    <meta property="og:image" content="https://www.rossenreports.com/og-preview.jpg">
+    <meta property="og:image" content="https://www.rossenreports.com/og-preview-2.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Rossen Reports: Never pay full price again, with Jeff Rossen">
-    <meta property="og:video" content="https://www.rossenreports.com/og-preview.mp4">
-    <meta property="og:video:secure_url" content="https://www.rossenreports.com/og-preview.mp4">
+    <meta property="og:video" content="https://www.rossenreports.com/og-preview-2.mp4">
+    <meta property="og:video:url" content="https://www.rossenreports.com/og-preview-2.mp4">
+    <meta property="og:video:secure_url" content="https://www.rossenreports.com/og-preview-2.mp4">
     <meta property="og:video:type" content="video/mp4">
     <meta property="og:video:width" content="1200">
     <meta property="og:video:height" content="630">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="video.other">
     <meta property="og:site_name" content="Rossen Reports">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="player">
+    <meta name="twitter:player:stream" content="https://www.rossenreports.com/og-preview-2.mp4">
+    <meta name="twitter:player:stream:content_type" content="video/mp4">
+    <meta name="twitter:player:width" content="1200">
+    <meta name="twitter:player:height" content="630">
     <meta name="twitter:site" content="@jeffrossen">
     <meta name="twitter:title" content="Never pay full price again: Jeff Rossen's weekly deals">
     <meta name="twitter:description" content="Promo codes, price drops and smart-shopping tricks from consumer journalist Jeff Rossen.">
-    <meta name="twitter:image" content="https://www.rossenreports.com/og-preview.jpg">
+    <meta name="twitter:image" content="https://www.rossenreports.com/og-preview-2.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -393,9 +398,9 @@ p { text-wrap: pretty; }
 .hd-head h2.head-xl { margin-bottom: 0 !important; }
 /* position: relative keeps the cards' screen-reader-only text inside the rack when it scrolls
    sideways; without it that text escaped the scroller and widened the whole page */
-.home-deals .list { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.home-deals .list { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .home-deals .deal a { display: flex; flex-direction: column; height: 100%; padding: 12px; background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-card), 0 0 0 .5px var(--card-edge); text-decoration: none; }
-.home-deals .deal-pic { position: relative; aspect-ratio: 1; border-radius: var(--radius-inner); background: var(--card); overflow: hidden; display: grid; place-items: center; }
+.home-deals .deal-pic { position: relative; aspect-ratio: 1; border-radius: var(--radius-inner); overflow: hidden; display: grid; place-items: center; }
 .home-deals .deal-pic img { position: absolute; top: 40px; left: 12px; width: calc(100% - 24px); height: calc(100% - 52px); object-fit: contain; display: block; }
 .home-deals .nopic { position: absolute; inset: 0; display: grid; place-items: center; background: var(--blue-tint); color: var(--brand-blue); }
 .home-deals .save { position: absolute; left: 4px; top: 2px; width: 70px; height: 70px; display: grid; place-items: center; transform: rotate(-10deg); filter: drop-shadow(1px 3px 0 #0000002e); }
@@ -424,7 +429,7 @@ p { text-wrap: pretty; }
 /* ── FIRST SCREEN (owner, Dec 1): the hero takes the top part of a laptop screen and
    the "Top deals right now" rack shows beneath it, photos, names and prices in view
    before any scrolling. ── */
-.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 2.6vw, 32px); padding-bottom: calc(clamp(20px, 2.6vw, 32px) + var(--band-cut)); }
+.hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(220px, 260px); gap: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 2.6vw, 32px); padding-bottom: calc(clamp(20px, 2.6vw, 32px) + var(--band-cut)); }
 .hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem) !important; }
 .hero-lede { margin: 12px 0 20px; max-width: 62ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .hero .yt-ctas { gap: 12px 24px; }
@@ -462,52 +467,14 @@ p { text-wrap: pretty; }
 .shops ul { gap: 6px 0; }
 .shops li { display: flex; align-items: baseline; margin-right: 22px; }
 
-/* ── NEW EPISODES (owner, Dec 1): the four show days as tickets on the brand band. Friday, the
-   deal show, is the yellow ticket with the starburst; a "Today" or "Next up" tag marks the coming
-   episode. Jeff's zip line (jeff-puppet.js) rides across the band's top padding. ── */
-.band { position: relative; margin-top: 8px; padding-bottom: calc(var(--space-xl) + var(--band-cut)); background: var(--brand-blue) repeating-linear-gradient(135deg, var(--stripe) 0 1.5px, transparent 1.5px 22px); color: var(--card); clip-path: polygon(0 var(--band-cut), 100% 0, 100% calc(100% - var(--band-cut)), 0 100%); }
-.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head btn" "note btn" "week week"; align-items: center; gap: 2px var(--space-xxl); padding-top: calc(var(--space-xl) + var(--band-cut)); }
-.band h2 { grid-area: head; margin: 0; font: 700 clamp(1.5rem, 2.6vw, 2.125rem)/1.25 var(--font-sans); color: var(--card); text-wrap: balance; }
-.band .mark { color: var(--navy); background: var(--yellow); border-radius: 6px; padding: 0 .12em; }
-.band .btn { grid-area: btn; justify-self: end; }
-.band-note { grid-area: note; margin: 0; color: var(--on-band); font-size: 1rem; font-weight: 600; }
-/* each day is a ticket: the day on a stub, a perforation, then the show; notches cut where they meet */
-.week { grid-area: week; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-l); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
-.week li { --stub: 5rem; position: relative; isolation: isolate; display: grid; grid-template-columns: var(--stub) minmax(0, 1fr); align-items: center; min-height: 72px; color: var(--navy); }   /* navy on white 13:1, on yellow 10.6:1 */
-.week li::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-inner); background: linear-gradient(#0b2c6b59 50%, transparent 0) calc(var(--stub) - 1px) 0 / 2px 8px repeat-y, var(--card);
-    -webkit-mask: radial-gradient(circle 7px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-    mask: radial-gradient(circle 7px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
-.week .day { font: 800 2.25rem/1 var(--font-display); text-transform: uppercase; text-align: center; letter-spacing: .02em; }
-.week .show { padding: var(--space-s) var(--space-m) var(--space-s) var(--space-l); font-weight: 700; line-height: 1.2; }
-.week .flagship::before { background-color: var(--yellow); }
-/* Friday's starburst: navy with yellow text (10.6:1), so it shows on the yellow ticket */
-.ep-tag { position: absolute; top: -20px; right: -8px; display: grid; place-items: center; width: 62px; height: 62px; transform: rotate(-10deg); filter: drop-shadow(var(--shadow-sticker)); }
-.ep-tag::before { content: ""; position: absolute; inset: 0; background: var(--navy); clip-path: polygon(50% 0%, 58.7% 11.9%, 71.7% 4.9%, 74.9% 19.3%, 89.6% 18.5%, 86.8% 32.9%, 100% 39.5%, 90.1% 50%, 100% 60.5%, 86.8% 67.1%, 89.6% 81.5%, 74.9% 80.7%, 71.7% 95.1%, 58.7% 88.1%, 50% 100%, 41.3% 88.1%, 28.3% 95.1%, 25.1% 80.7%, 10.4% 81.5%, 13.2% 67.1%, 0% 60.5%, 9.9% 50%, 0% 39.5%, 13.2% 32.9%, 10.4% 18.5%, 25.1% 19.3%, 28.3% 4.9%, 41.3% 11.9%); }
-.ep-tag span { position: relative; width: 46px; font: 800 .8125rem/1 var(--font-display); text-transform: uppercase; text-align: center; color: var(--yellow); }
-/* "Today" or "Next up" (set by the script), a tab on the ticket's top edge */
-.ep-when { position: absolute; left: var(--space-m); top: -11px; padding: 1px 9px; border-radius: var(--radius-pill); background: var(--navy); color: var(--card); font-size: .75rem; font-weight: 700; line-height: 1.5; }
-/* narrower: the stub sits on top, so the show name has the ticket's full width */
-@media (max-width: 1199px) {
-    .week li { --stub: 3.25rem; grid-template-columns: minmax(0, 1fr); align-items: stretch; align-content: start; }
-    .week li::before { background: linear-gradient(90deg, #0b2c6b59 50%, transparent 0) 0 calc(var(--stub) - 1px) / 8px 2px repeat-x, var(--card);
-        -webkit-mask: radial-gradient(circle 7px at 0 var(--stub), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% var(--stub), #0000 98%, #000) right / 51% 100% no-repeat;
-        mask: radial-gradient(circle 7px at 0 var(--stub), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% var(--stub), #0000 98%, #000) right / 51% 100% no-repeat; }
-    .week .day { display: flex; align-items: flex-end; height: var(--stub); padding: 0 var(--space-l) 6px; font-size: 2rem; }
-    .week .show { padding: var(--space-s) var(--space-l) var(--space-m); }
-}
-@media (max-width: 640px) {
-    .band .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "note" "week" "btn"; }
-    .band .btn { justify-self: stretch; margin-top: var(--space-xl); }
-    .week { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-m); margin-top: var(--space-l); }
-    .week .day, .week .show { padding-left: var(--space-m); padding-right: var(--space-m); }
-    .ep-tag { top: -16px; right: -6px; width: 54px; height: 54px; }
-    .ep-tag span { width: 40px; font-size: .75rem; }
-}
-/* the zip line (jeff-puppet.js) rides across the band's top padding, above the heading; it is
-   only made roomier when motion is on, and Jeff is drawn small enough to fit inside it */
+/* the zip line (jeff-puppet.js) rides across a strip at the top of "Watch Jeff", above the heading;
+   the room is only made when motion is on (not on phones), and Jeff is drawn small enough to fit */
+.watch { position: relative; }
 .jeff-zip-strip { display: none; }
-.motion .jeff-zip-strip { display: block; position: absolute; left: 0; right: 0; top: 0; height: 100px; }
-.motion .band .wrap { padding-top: 104px; }
+@media (min-width: 641px) {
+    .motion .jeff-zip-strip { display: block; position: absolute; left: 0; right: 0; top: 0; height: 100px; }
+    .motion .watch { padding-top: 104px; }
+}
 
 /* the lower third: Jeff's combined following and the platforms it's on */
 .lower-third > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -571,41 +538,69 @@ p { text-wrap: pretty; }
     .receipts .wrap { grid-template-columns: minmax(0, 1fr) 360px; padding-right: calc(var(--gutter) + 130px); }
 }
 
-/* the rack's "See all deals" button and its sixth card are for phones only */
+/* ── RACK (owner, Dec 2): six across on wide screens, a bold red percent-off pill, and the time the
+   Amazon prices were checked under the heading ── */
+.hd-asof { flex: 1 1 auto; font-size: .875rem; color: var(--subtext); }
+.hd-asof:empty { display: none; }
+.home-deals .deal-price .off { padding: 1px 7px; border-radius: var(--radius-pill); background: var(--tag-red); color: var(--card); font-size: .8125rem; }   /* 6.2:1 */
+.home-deals .deal-pic { height: clamp(100px, 13vh, 130px); }
+.home-deals .deal-name { font-size: .9375rem; }
+.home-deals .deal-price .now { font-size: 1.25rem; }
+.home-deals .save { width: 50px; height: 50px; }
+.home-deals .save span { font-size: .625rem; }
+.home-deals .save b { font-size: .875rem; }
+.home-deals .deal-store { min-height: 36px; font-size: .875rem; }
+/* the full time stamp is under the heading, so the cards show the time of day only */
+.home-deals .asof-day { display: none; }
+/* laptops: five across, so the cards keep room beside the alerts box */
+@media (min-width: 1101px) and (max-width: 1360px) {
+    .home-deals .list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .home-deals .feat:nth-child(6) { display: none; }
+}
+/* short laptop screens: a shorter hero, so a full row of deals shows before any scrolling */
+@media (min-width: 861px) and (max-height: 820px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) 200px; padding-top: 20px; padding-bottom: calc(16px + var(--band-cut)); }
+    .hero-lede { margin: 8px 0 8px; }
+    #seenLabel, .seen, .lt-icons { display: none; }
+}
+/* the rack's "See all deals" button is for phones only */
 .hd-all { display: none; }
-@media (min-width: 641px) { .home-deals .feat:nth-child(6) { display: none; } }
 
-/* ══ PHONES (owner, Dec 2): designed for the phone, not the desktop page stacked. A short
-   hero strip, then six deals two across, a short alerts box, and slimmer sections after. ══ */
+/* ══ PHONES (owner, Dec 2): designed for the phone, not the desktop page stacked. A one-line
+   hero, then six compact deals three across (the whole first screen), a short alerts box,
+   and slimmer sections after. ══ */
 @media (max-width: 640px) {
-    /* hero: one line and Jeff's face, nothing the masthead already has */
-    .hero .wrap { display: block; padding-top: var(--space-l); padding-bottom: calc(var(--space-l) + var(--band-cut)); }
-    .hero h1 { font-size: clamp(1.625rem, 7.6vw, 2rem) !important; }
+    /* hero: one line and Jeff's face with his name, nothing the masthead already has */
+    .hero .wrap { display: block; padding-top: var(--space-m); padding-bottom: calc(var(--space-m) + var(--band-cut)); }
+    .hero h1 { font-size: clamp(1.25rem, 5.6vw, 1.625rem) !important; }
     .hero-lede, .hero .yt-ctas, #seenLabel, .seen, .lt-icons { display: none; }
-    .hero .wrap > div + div { margin-top: var(--space-m); }
-    .anchor { max-width: none; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
-    .anchor img { width: 52px; border-radius: 50%; }
+    .hero .wrap > div + div { margin-top: var(--space-s); }
+    .anchor { max-width: none; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-s); }
+    .anchor img { width: 40px; border-radius: 50%; }
     .lower-third { justify-self: start; }
-    .lower-third > b { font-size: 18px; padding: 4px 10px 2px; }
-    .lower-third > span { font-size: .8125rem; padding: 3px 10px; }
+    .lower-third > b { font-size: 15px; padding: 3px 8px 1px; }
+    .lower-third > span { font-size: .8125rem; padding: 2px 8px; }
 
-    /* deals: six cards, two across, then a full-width button */
-    .circular { padding-top: var(--space-l) !important; }
-    .hd-head { margin-bottom: var(--space-m); }
+    /* deals: six compact cards, three across: photo, % off, name, price, was, time; the whole card
+       is the link ("Buy at Amazon" stays in its name), then a full-width button */
+    .circular { padding-top: var(--space-m) !important; }
+    .hd-head { gap: 0 8px; margin-bottom: var(--space-s); }
     .hd-head .go { display: none; }
+    .hd-asof { flex-basis: 100%; font-size: .8125rem; }
     .home-deals { margin-bottom: var(--space-l); }
-    .home-deals .list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; padding: 0; margin: 0; gap: var(--space-s); }
-    .home-deals .deal a { padding: var(--space-s); }
-    .home-deals .deal-pic { height: 116px; }
-    .home-deals .save { width: 46px; height: 46px; }
-    .home-deals .save span { font-size: .625rem; }
-    .home-deals .save b { font-size: .8125rem; }
-    .home-deals .deal-name { margin: 6px 0 4px; font-size: .9375rem; }
-    .home-deals .deal-price { gap: 2px 6px; }
-    .home-deals .deal-price .now { font-size: 1.1875rem; }
-    .home-deals .deal-price .was, .home-deals .deal-price .off { font-size: .8125rem; }
-    .home-deals .deal-store { min-height: 40px; white-space: nowrap; font-size: .875rem; }
-    .home-deals .deal-tags, .home-deals .asof, .ep-when { font-size: .8125rem; }
+    .home-deals .list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; padding: 0; margin: 0; gap: 6px; }
+    .home-deals .deal a { position: relative; padding: 6px; border-radius: 12px; }
+    .home-deals .deal-pic { height: 96px; border-radius: 8px; }
+    .home-deals .deal-pic img { top: 4px; left: 4px; width: calc(100% - 8px); height: calc(100% - 8px); }
+    .home-deals .save, .home-deals .deal-tags, .home-deals .asof-day { display: none; }
+    .home-deals .deal-store { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .home-deals .deal-name { margin: 6px 0 2px; min-height: 2.5em; font-size: .8125rem; line-height: 1.25; }
+    .home-deals .deal-price { gap: 0 6px; margin: 0; }
+    .home-deals .deal-price .now { font-size: 1.0625rem; }
+    .home-deals .deal-price .was { font-size: .8125rem; }
+    .home-deals .deal-price .off { position: absolute; left: 6px; top: 6px; border-radius: 8px 0 8px 0; padding: 2px 6px; }
+    .home-deals .deal-meta { padding-top: 2px; }
+    .home-deals .asof { font-size: .6875rem; }
     .hd-all { display: flex; width: 100%; margin-top: var(--space-m); }
     .no-deals .hd-all { display: none; }
     .home-deals .deal-fallback a { padding: var(--space-l); }
@@ -618,14 +613,6 @@ p { text-wrap: pretty; }
     #feedList li:nth-child(n+4) { display: none; }
     .shops { margin-top: 0; }
     .shops a { padding: 10px 0; }
-
-    /* episodes band: the schedule only (Subscribe is in the masthead), no zip-line padding */
-    .motion .jeff-zip-strip { display: none; }
-    .band .wrap, .motion .band .wrap { padding-top: calc(var(--space-xl) + var(--band-cut)); }
-    .band { padding-bottom: calc(var(--space-l) + var(--band-cut)); }
-    .band-note, .band .btn { display: none; }
-    .week .day { font-size: 1.625rem; }
-    .week li { --stub: 2.75rem; min-height: 0; }
 
     /* watch: the newest episode, then the others in a row that scrolls sideways */
     .watch-info { gap: 4px; margin-top: 2px; }
@@ -655,7 +642,8 @@ p { text-wrap: pretty; }
     .link-list a { justify-content: center; min-height: 48px; padding: 0; }
     .link-list .ll-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-@media (max-width: 340px) { .home-deals .deal-store { white-space: normal; text-align: center; } }
+/* very narrow phones: two across */
+@media (max-width: 359px) { .home-deals .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Page-to-page slide. Coming home slides the other way from going out to
    /deals or /privacy, so it reads as going back. Browsers without view
@@ -680,7 +668,6 @@ p { text-wrap: pretty; }
             <h1 class="head-xl" id="heroTitle">Never pay <span class="mark">full price</span> again.</h1>
             <p class="hero-lede" id="heroTagline">Jeff Rossen tracks down the deals worth your money, plus the recalls and scams to watch for. Free.</p>
             <p class="yt-ctas">
-                <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
                 <a class="go" href="#latest">Watch the latest episode</a>
             </p>
             <h2 class="sr-only" id="seenLabel">As seen on</h2>
@@ -701,7 +688,7 @@ p { text-wrap: pretty; }
     <div class="wrap">
         <div class="deals-row" id="dealsRow">
         <div class="home-deals">
-            <div class="hd-head"><h2 class="head-xl" id="dealsTitle">Top deals right now</h2><a class="go" href="/deals">See all deals</a></div>
+            <div class="hd-head"><h2 class="head-xl" id="dealsTitle">Top deals right now</h2><p class="hd-asof"><!--HOME_ASOF--></p><a class="go" href="/deals">See all deals</a></div>
             <ul class="list feat-list">
 <!--HOME_DEALS-->
             </ul>
@@ -726,31 +713,16 @@ p { text-wrap: pretty; }
     </div>
 </section>
 
-<!-- ── NEW EPISODES: the four show days as tickets ── -->
-<section class="band on-dark" id="subscribe" tabindex="-1" aria-labelledby="bandTitle">
-    <div class="jeff-zip-strip" aria-hidden="true"></div>
-    <div class="wrap">
-        <h2 id="bandTitle">New episodes <span class="mark">four days</span> a week</h2>
-        <p class="band-note">Fresh deals daily. Scam and recall alerts daily.</p>
-        <a class="btn" href="https://www.youtube.com/@RossenReports?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="ico ico-yt" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#youtube"/></svg>Subscribe on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
-        <ol class="week" id="week" aria-label="New episodes on YouTube">
-            <li data-day="1"><span class="day" aria-hidden="true">Mon</span><span class="sr-only">Monday:</span> <span class="show">In-store deals</span></li>
-            <li data-day="3"><span class="day" aria-hidden="true">Wed</span><span class="sr-only">Wednesday:</span> <span class="show">Scam alert</span></li>
-            <li data-day="4"><span class="day" aria-hidden="true">Thu</span><span class="sr-only">Thursday:</span> <span class="show">In-store deals</span></li>
-            <li data-day="5" class="flagship"><span class="day" aria-hidden="true">Fri</span><span class="sr-only">Friday:</span> <span class="show">The deal show</span> <span class="ep-tag"><span>Must see</span></span></li>
-        </ol>
-    </div>
-</section>
-
 <!-- ── WATCH ── -->
 <section class="section watch" id="latest" tabindex="-1" aria-labelledby="watchTitle">
+    <div class="jeff-zip-strip" aria-hidden="true"></div>
     <div class="wrap">
         <h2 class="head-xl" id="watchTitle">Watch Jeff</h2>
         <div class="watch-lead">
             <div class="player" id="videoWrap">
                 <span class="watch-new" id="watchNew" aria-hidden="true" hidden><span>New</span></span>
                 <button type="button" class="player-thumb" id="videoThumb" aria-describedby="thumbTitle">
-                    <img id="thumbImg" src="/og-preview.jpg" alt="">
+                    <img id="thumbImg" src="/og-preview-2.jpg" alt="">
                     <span class="play" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
                     <span class="sr-only">Play episode</span>
                 </button>
@@ -851,18 +823,6 @@ function onReady(fn) {
     else fn();
 }
 
-// ── THE SHOW DAYS: tag today's episode, or the next one (real text, so it is read out and not shown by colour alone) ──
-(function () {
-    var d = new Date().getDay(), pick = null, wait = 7;
-    Array.prototype.forEach.call(document.querySelectorAll('#week [data-day]'), function (li) {
-        var n = (Number(li.getAttribute('data-day')) - d + 7) % 7;
-        if (n < wait) { wait = n; pick = li; }
-    });
-    var t = document.createElement('span');
-    t.className = 'ep-when';
-    t.textContent = wait ? 'Next up' : 'Today';
-    pick.appendChild(t);
-})();
 
 // A live region ignores a write identical to its text, and one filled in the same
 // tick it appears announces nothing. Clear, then set on a delay.
@@ -1202,7 +1162,7 @@ function setStatus(node, msg) {
         Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (s) {
             if (s.offsetTop <= mid) active = s.id;
         });
-        if (active === 'subscribe' || active === 'home') active = active === 'home' ? null : 'deals';
+        if (active === 'home') active = null;
         if (active === 'follow') active = 'about';
         Array.prototype.forEach.call(hnav, function (a) {
             if (active && a.getAttribute('data-section') === active) a.setAttribute('aria-current', 'location');
