@@ -168,6 +168,9 @@ p { text-wrap: pretty; }
 .watch-info { display: grid; gap: 12px; justify-items: start; }
 .watch-when { min-height: 1.5em; font-weight: 600; font-size: 1rem; color: var(--subtext); }
 .watch-title { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+.watch-count { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.watch-count span { display: grid; justify-items: center; gap: 4px; font-size: .75rem; font-weight: 600; color: var(--subtext); }
+.watch-count b { min-width: 2.4ch; padding: 6px 8px 8px; border-radius: 10px; background: var(--navy); color: #fff; font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; text-align: center; }
 .watch-ad { font-size: .8125rem; font-weight: 600; line-height: 1.5; color: var(--subtext); background: var(--chip); border-radius: var(--radius-pill); padding: 1px 10px; }
 .watch-sub { margin: clamp(32px, 4vw, 48px) 0 16px; font-size: 1.25rem; font-weight: 700; }
 .watch-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
@@ -724,13 +727,14 @@ p { text-wrap: pretty; }
                 <button type="button" class="player-thumb" id="videoThumb" aria-describedby="thumbTitle">
                     <img id="thumbImg" src="/og-preview-2.jpg" alt="">
                     <span class="play" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></span>
-                    <span class="sr-only">Play episode</span>
+                    <span class="sr-only" id="playLabel">Play episode</span>
                 </button>
                 <iframe id="latestVideo" title="Rossen Reports video player" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <div class="watch-info">
                 <p class="watch-when" id="watchWhen"></p>
                 <h3 class="watch-title" id="thumbTitle">Latest episode</h3>
+                <p class="watch-count" id="watchCount" role="timer" aria-label="Time until premiere" hidden></p>
                 <p class="watch-ad" id="watchAd" hidden>Sponsored</p>
             </div>
         </div>
@@ -902,14 +906,43 @@ function setStatus(node, msg) {
     }
     function stamp(iso) { var t = ago(iso); return t ? '<time datetime="' + esc(iso) + '">' + t + '</time>' : ''; }
 
+    // A premiere that hasn't started: when it starts, and a clock counting down to it.
+    var count = document.getElementById('watchCount');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no ticking seconds
+    var tick;
+    function upcoming(v) { return Date.parse(v.premiereAt) > Date.now(); }
+    function startsAt(v) {
+        var d = new Date(v.premiereAt);
+        return '<time datetime="' + esc(v.premiereAt) + '">' + d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) +
+            ' at ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</time>';
+    }
+    function countdown(v) {
+        clearInterval(tick);
+        count.hidden = !upcoming(v);
+        if (count.hidden) return;
+        function draw() {
+            var s = Math.floor((Date.parse(v.premiereAt) - Date.now()) / 1000);
+            if (s <= 0) { clearInterval(tick); count.hidden = true; when.textContent = 'Premiering now'; document.getElementById('playLabel').textContent = 'Play episode'; sticker.firstChild.textContent = 'New'; return; }
+            var parts = [[Math.floor(s / 86400), 'days'], [Math.floor(s / 3600) % 24, 'hrs'], [Math.floor(s / 60) % 60, 'min']];
+            if (!calm) parts.push([s % 60, 'sec']);
+            if (!parts[0][0]) parts.shift();
+            count.innerHTML = parts.map(function (p) { return '<span><b>' + String(p[0]).padStart(2, '0') + '</b> ' + p[1] + '</span>'; }).join('');
+        }
+        draw();
+        tick = setInterval(draw, calm ? 30000 : 1000);
+    }
+
     function show(v, usePoster) {
         var c = clean(v);
         latestId = v.id;
         setThumb(v.id, usePoster);
         title.textContent = c.title;
-        when.innerHTML = stamp(v.published);
+        when.innerHTML = upcoming(v) ? 'Premieres ' + startsAt(v) : stamp(v.published);
         ad.hidden = !c.sponsored;
         sticker.hidden = !(days(v.published) < 7);
+        sticker.firstChild.textContent = upcoming(v) ? 'Soon' : 'New';
+        document.getElementById('playLabel').textContent = upcoming(v) ? 'Open premiere' : 'Play episode';
+        countdown(v);
         iframe.hidden = true;
         iframe.src = '';
         thumbBtn.hidden = false;
@@ -932,7 +965,7 @@ function setStatus(node, msg) {
             return '<li><button type="button" class="ep-card" data-id="' + esc(v.id) + '">' +
                 '<span class="ep-thumb"><img src="https://img.youtube.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span>' +
                 '<span class="ep-text"><span class="ep-title">' + esc(c.title) + '</span>' +
-                '<span class="ep-meta">' + stamp(v.published) + (c.sponsored ? '<span class="watch-ad">Sponsored</span>' : '') + '</span></span>' +
+                '<span class="ep-meta">' + (upcoming(v) ? 'Premieres ' + startsAt(v) : stamp(v.published)) + (c.sponsored ? '<span class="watch-ad">Sponsored</span>' : '') + '</span></span>' +
                 '</button></li>';
         }).join('');
         row.removeAttribute('aria-busy');

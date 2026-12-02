@@ -432,7 +432,19 @@ async function fetchYouTubeVideos() {
     }));
     const videos = youtubeFeed.mergeFeeds(lists);
     if (!videos.length) throw new Error('no videos in feed');
-    return videos.slice(0, 8);
+    const top = videos.slice(0, 8);
+    // A premiere that hasn't started yet gets its start time, for the countdown.
+    // Only the newest few from the live and premiere feed are worth checking.
+    const liveIds = new Set(lists[1].map(v => v.id));
+    await Promise.all(top.slice(0, 3).filter(v => liveIds.has(v.id)).map(async v => {
+        try {
+            const res = await fetch('https://www.youtube.com/watch?v=' + v.id,
+                { headers: { 'accept-language': 'en-US' }, signal: AbortSignal.timeout(6000) });
+            const at = res.ok ? youtubeFeed.parsePremiere(await res.text()) : '';
+            if (at) v.premiereAt = at;
+        } catch (_) { /* no countdown; the video still shows */ }
+    }));
+    return top;
 }
 
 // Look up a title for a video that isn't in the recent-uploads feed. oEmbed is

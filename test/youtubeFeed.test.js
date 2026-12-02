@@ -33,3 +33,10 @@ test('merges newest first without duplicates', () => {
     assert.equal(merged[0].id, '2GoOnkLWLcY');  // the Cyber Monday live replay, Nov 30
     for (let i = 1; i < merged.length; i++) assert.ok(merged[i - 1].published >= merged[i].published);
 });
+
+test('reads a premiere start time only while it is still upcoming', () => {
+    const page = up => `{"isUpcoming":${up},"scheduledStartTime":"1796248800"}`;
+    assert.equal(yt.parsePremiere(page(true)), '2026-12-02T22:00:00.000Z');
+    assert.equal(yt.parsePremiere(page(false)), '');
+    assert.equal(yt.parsePremiere('<html>an ordinary video</html>'), '');
+});
